@@ -271,6 +271,31 @@ $Figuras = @(
 
   @{ Html = 'disciplinas/fisica_1_mecanica/apresentacoes/energia-mecanica/index.html'
      Perfil = 'apresentacao'
+     Slug = 'trabalho-energia/34-os-28-blocos'
+     Resumo = 'Os blocos de Feynman: uma crianca brinca com 28 blocos e a mae anota a contagem de cada dia, sempre 28.' }
+
+  @{ Html = 'disciplinas/fisica_1_mecanica/apresentacoes/energia-mecanica/index.html'
+     Perfil = 'apresentacao'
+     Slug = 'trabalho-energia/35-bloco-embaixo-do-tapete'
+     Resumo = 'Animacao: um bloco desliza e some embaixo do tapete, onde fica marcado por um calombo.' }
+
+  @{ Html = 'disciplinas/fisica_1_mecanica/apresentacoes/energia-mecanica/index.html'
+     Perfil = 'apresentacao'
+     Slug = 'trabalho-energia/36-blocos-pela-janela'
+     Resumo = 'Animacao: dois blocos saem do quarto pela janela aberta e caem na grama.' }
+
+  @{ Html = 'disciplinas/fisica_1_mecanica/apresentacoes/energia-mecanica/index.html'
+     Perfil = 'apresentacao'
+     Slug = 'trabalho-energia/37-o-amigo-traz-blocos'
+     Resumo = 'Animacao: um amigo entra pela porta com dois blocos, deixa os dois ao lado da pilha de 28 e vai embora.' }
+
+  @{ Html = 'disciplinas/fisica_1_mecanica/apresentacoes/energia-mecanica/index.html'
+     Perfil = 'apresentacao'
+     Slug = 'trabalho-energia/38-roda-desequilibrada'
+     Resumo = 'Animacao: a roda desequilibrada, moto perpetuo com pesos em dobradicas, recebe um empurrao, balanca e para.' }
+
+  @{ Html = 'disciplinas/fisica_1_mecanica/apresentacoes/energia-mecanica/index.html'
+     Perfil = 'apresentacao'
      Slug = 'trabalho-energia/4-cadeia-de-transformacoes'
      Resumo = 'Cadeia de transformacoes de energia em cinco etapas: o Sol emite energia luminosa, a planta a guarda como energia quimica, o alimento leva essa energia quimica ao corpo, e o corpo a transforma na energia cinetica da bicicleta, com uma parte saindo como energia termica.' }
 

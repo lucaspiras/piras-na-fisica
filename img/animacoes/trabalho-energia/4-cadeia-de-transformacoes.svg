@@ -401,6 +401,31 @@
     .fga-fluxo      { fill: none; stroke: var(--figa-trab); stroke-width: 5; stroke-dasharray: 12 10; animation: fga-flui 1.4s linear infinite; }
     .fga-fluxo-agua { fill: none; stroke: var(--figa-agua); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 16 18; animation: fga-flui 1s linear infinite; }
     .fga-fluxo-claro { fill: none; stroke: var(--figa-branco); stroke-width: 3; stroke-opacity: .7; stroke-dasharray: 12 10; animation: fga-flui 1.4s linear infinite; }
+    .fga-cubo-a     { fill: var(--figa-sol); stroke: var(--figa-contorno); stroke-width: 1.5; }
+    .fga-cubo-b     { fill: var(--figa-carro); stroke: var(--figa-contorno); stroke-width: 1.5; }
+    .fga-cubo-c     { fill: var(--figa-bloco-b); stroke: var(--figa-contorno); stroke-width: 1.5; }
+    .fga-cubo-d     { fill: var(--figa-folha); stroke: var(--figa-contorno); stroke-width: 1.5; }
+    .fga-caderno    { fill: var(--figa-branco); stroke: var(--figa-texto); stroke-width: 2.5; }
+    .fga-tapete     { fill: var(--figa-sofa); stroke: var(--figa-sofa-b); stroke-width: 2; stroke-linejoin: round; }
+    .fga-franja     { fill: none; stroke: var(--figa-sofa-b); stroke-width: 2; stroke-linecap: round; }
+    .fga-parede     { fill: var(--figa-concreto); stroke: var(--figa-apoio); stroke-width: 2; }
+    .fga-grama      { fill: var(--figa-folha); fill-opacity: .3; }
+    .fga-vao        { fill: var(--figa-barra); stroke: var(--figa-apoio); stroke-width: 3; }
+    .fga-porta      { fill: var(--figa-caixa); stroke: var(--figa-caixa-b); stroke-width: 2.5; stroke-linejoin: round; }
+    .fga-pessoa-2   { fill: none; stroke: var(--figa-veloc); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    .fga-dia-1      { animation: fga-dia-1 9s ease-in-out infinite; }
+    .fga-dia-2      { animation: fga-dia-2 9s ease-in-out infinite; }
+    .fga-dia-3      { animation: fga-dia-3 9s ease-in-out infinite; }
+    .fga-bloco-vai  { animation: fga-bloco-vai 7s ease-in-out infinite; }
+    .fga-calombo    { animation: fga-calombo 7s ease-in-out infinite; }
+    .fga-voa-1      { animation: fga-voa-1 7s ease-in-out infinite; }
+    .fga-voa-2      { animation: fga-voa-2 7s ease-in-out infinite; }
+    .fga-amigo      { animation: fga-amigo 10s ease-in-out infinite; }
+    .fga-trazidos   { animation: fga-trazidos 10s ease-in-out infinite; }
+    .fga-aro        { fill: none; stroke: var(--figa-fio); stroke-width: 6; }
+    .fga-raio-roda  { fill: none; stroke: var(--figa-apoio); stroke-width: 3; }
+    .fga-suporte    { fill: none; stroke: var(--figa-apoio); stroke-width: 8; stroke-linecap: round; }
+    .fga-gira-para  { transform-box: view-box; transform-origin: 260px 230px; animation: fga-gira-para 8s ease-in-out infinite; }
     .fga-t          { font-family: var(--figa-fonte-t); font-size: 20px; font-weight: 600; fill: var(--figa-texto); }
     .fga-rot        { font-family: var(--figa-fonte-t); font-size: 17px; fill: var(--figa-rotulo); }
     .fga-rot-claro  { font-family: var(--figa-fonte-t); font-size: 17px; fill: var(--figa-rotulo-claro); }
@@ -498,6 +523,76 @@
       to { stroke-dashoffset: -44; }
     }
 
+    @keyframes fga-dia-1 {
+      0%, 6%    { opacity: 0; }
+      12%, 92%  { opacity: 1; }
+      100%      { opacity: 0; }
+    }
+
+    @keyframes fga-dia-2 {
+      0%, 26%   { opacity: 0; }
+      32%, 92%  { opacity: 1; }
+      100%      { opacity: 0; }
+    }
+
+    @keyframes fga-dia-3 {
+      0%, 46%   { opacity: 0; }
+      52%, 92%  { opacity: 1; }
+      100%      { opacity: 0; }
+    }
+
+    @keyframes fga-bloco-vai {
+      0%, 8%    { transform: translateX(0); opacity: 1; }
+      34%       { transform: translateX(96px); opacity: 1; }
+      35%, 100% { transform: translateX(96px); opacity: 0; }
+    }
+
+    @keyframes fga-calombo {
+      0%, 34%   { transform: translateX(-122px); opacity: 0; }
+      35%       { transform: translateX(-122px); opacity: 1; }
+      62%, 94%  { transform: translateX(0); opacity: 1; }
+      100%      { transform: translateX(0); opacity: 0; }
+    }
+
+    @keyframes fga-voa-1 {
+      0%, 12%   { transform: translate(0, 0); opacity: 1; }
+      30%       { transform: translate(130px, -130px); }
+      48%, 94%  { transform: translate(230px, 0); opacity: 1; }
+      100%      { transform: translate(230px, 0); opacity: 0; }
+    }
+
+    @keyframes fga-voa-2 {
+      0%, 28%   { transform: translate(0, 0); opacity: 1; }
+      46%       { transform: translate(105px, -130px); }
+      64%, 94%  { transform: translate(245px, 0); opacity: 1; }
+      100%      { transform: translate(245px, 0); opacity: 0; }
+    }
+
+    @keyframes fga-amigo {
+      0%        { transform: translateX(300px); opacity: 0; }
+      8%        { transform: translateX(300px); opacity: 1; }
+      35%, 55%  { transform: translateX(0); opacity: 1; }
+      85%       { transform: translateX(300px); opacity: 1; }
+      92%, 100% { transform: translateX(300px); opacity: 0; }
+    }
+
+    @keyframes fga-trazidos {
+      0%        { transform: translate(300px, -45px); opacity: 0; }
+      8%        { transform: translate(300px, -45px); opacity: 1; }
+      35%       { transform: translate(0, -45px); }
+      42%, 94%  { transform: translate(0, 0); opacity: 1; }
+      100%      { transform: translate(0, 0); opacity: 0; }
+    }
+
+    @keyframes fga-gira-para {
+      0%, 8%    { transform: rotate(0deg); }
+      24%       { transform: rotate(32deg); }
+      38%       { transform: rotate(-15deg); }
+      50%       { transform: rotate(8deg); }
+      60%       { transform: rotate(-3deg); }
+      68%, 100% { transform: rotate(0deg); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .fga-tilt, .fga-desce { animation: none; }
       .fga-tilt  { transform: rotate(-27deg); }
@@ -515,6 +610,13 @@
       .fga-forca-mola  { transform: scaleX(-1); }
       .fga-ponto-anda  { transform: translate(580px, -360px); }
       .fga-sobe-rapido, .fga-sobe-lento { transform: translate(330px, -280px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fga-dia-1, .fga-dia-2, .fga-dia-3, .fga-bloco-vai, .fga-calombo, .fga-voa-1, .fga-voa-2, .fga-amigo, .fga-trazidos, .fga-gira-para { animation: none; }
+      .fga-bloco-vai   { opacity: 0; }
+      .fga-voa-1       { transform: translate(230px, 0); }
+      .fga-voa-2       { transform: translate(245px, 0); }
     }
   ]]></style>
   <circle class="fga-no" cx="130" cy="165" r="108"/>
