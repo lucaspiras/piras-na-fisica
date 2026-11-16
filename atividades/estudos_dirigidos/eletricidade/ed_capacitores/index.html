@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/img/icons/favicon-16.png">
+  <link rel="apple-touch-icon" href="/img/icons/apple-touch-icon.png">
+  <meta name="description" content="Estudo dirigido de capacitores: o que é um capacitor, como ele se carrega, capacitância, dielétrico, energia armazenada, usos no cotidiano e o capacitor junto com resistores no circuito, com problemas resolvidos e questões de verificação.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Capacitores — Estudo Dirigido">
+  <meta property="og:description" content="Duas placas e um isolante: o componente que guarda carga e energia elétrica para devolvê-las quando o circuito pede.">
+  <meta property="og:image" content="https://pirasnafisica.com.br/img/og-logo.jpg">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://pirasnafisica.com.br/atividades/estudos_dirigidos/eletricidade/ed_capacitores/">
+  <title>Capacitores — Estudo Dirigido</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TY56KM22X8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TY56KM22X8');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght0,400;0,700;0,900;1,400;1,900&family=Poppins:wght300;400;500;600&family=Space+Mono:wght400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <noscript><style>.topic{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+  <a href="#topicos" class="skip-link">Ir para o conteúdo</a>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-deco">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-orb orb-3"></div>
+      <div class="wave-line"></div>
+      <div class="wave-line"></div>
+      <div class="wave-line"></div>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span class="tag-dot"></span>
+          Física · Eletricidade · Ensino Médio
+        </div>
+        <h1 class="hero-title">
+          <em>Capacitores</em>
+        </h1>
+        <p class="hero-sub">O resistor transforma energia elétrica em calor e não guarda nada. O capacitor faz o contrário: guarda carga e energia para devolvê-las depois, às vezes em um milésimo de segundo.</p>
+        <a href="#topicos" class="hero-cta">Começar o estudo ↓</a>
+      </div>
+      <div class="hero-visual">
+        <div class="energy-card"><div class="ec-icon yellow">🥪</div><div><div class="ec-name">O capacitor</div><div class="ec-desc">Duas placas e um isolante</div></div></div>
+        <div class="energy-card"><div class="ec-icon orange">🔋</div><div><div class="ec-name">A carga</div><div class="ec-desc">+q numa placa, −q na outra</div></div></div>
+        <div class="energy-card"><div class="ec-icon deep">📦</div><div><div class="ec-name">Capacitância</div><div class="ec-desc">C = q / U, em farads</div></div></div>
+        <div class="energy-card"><div class="ec-icon purple">⚡</div><div><div class="ec-name">Energia</div><div class="ec-desc">E<sub>pe</sub> = C · U² / 2</div></div></div>
+        <div class="energy-card"><div class="ec-icon green">📸</div><div><div class="ec-name">Usos</div><div class="ec-desc">Flash, desfibrilador, tela, filtro</div></div></div>
+        <div class="energy-card"><div class="ec-icon lime">⏱️</div><div><div class="ec-name">Com resistores</div><div class="ec-desc">Carregar leva tempo: R · C</div></div></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SUMÁRIO -->
+  <nav class="sumario" id="topicos">
+    <div class="sumario-inner">
+      <a href="../../../../index.html" class="sum-logo-link" aria-label="Piras na Física">
+        <img src="../../../../img/files/piras_na_fisica_logo_transparente.png" alt="Logo Piras na Física" class="sum-logo" />
+      </a>
+      <div class="sum-divider"></div>
+      <span class="sum-label">Tópicos</span>
+      <ol class="sum-list">
+        <li><a href="#t1">O capacitor</a></li>
+        <li><a href="#t2">Carga e descarga</a></li>
+        <li><a href="#t3">Capacitância</a></li>
+        <li><a href="#t4">Energia</a></li>
+        <li><a href="#t5">Usos</a></li>
+        <li><a href="#t6">Com resistores</a></li>
+        <li><a href="#t7">Problemas</a></li>
+        <li><a href="#t8">Síntese</a></li>
+      </ol>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- ============ TÓPICO 1 ============ -->
+    <section class="topic" id="t1">
+      <div class="topic-header">
+        <span class="topic-num">01</span>
+        <h2>O que é um capacitor</h2>
+      </div>
+      <div class="topic-body">
+        <p>Um <strong>capacitor</strong> é um componente feito de dois condutores separados por um material isolante. Os condutores se chamam <em>armaduras</em> ou placas, e o isolante entre eles se chama <strong>dielétrico</strong>. A função do conjunto é armazenar carga elétrica, e com ela energia, para liberá-las quando o circuito precisar.</p>
+
+        <figure class="fbd-figure">
+          <svg class="fig" data-avulso="capacitores/1-placas-e-simbolo" viewBox="0 0 720 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dois painéis. À esquerda, um capacitor de placas paralelas visto de lado: uma placa vermelha com carga positiva e uma placa azul com carga negativa, separadas por uma distância d e por uma camada de isolante. Setas horizontais entre as placas indicam o campo elétrico, que vai da placa positiva para a negativa. À direita, o símbolo do capacitor nos esquemas: duas barras paralelas de mesmo tamanho, com um fio saindo de cada uma.">
+            <defs>
+              <marker id="cp1-seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path class="fig-p-tensao" d="M0,0 L10,5 L0,10 z"/>
+              </marker>
+            </defs>
+
+            <!-- ============ PAINEL A — as placas ============ -->
+            <text class="fig-tit" x="20" y="26">O CAPACITOR DE PLACAS PARALELAS</text>
+
+            <path class="fig-fio" d="M40,155 L110,155"/>
+            <path class="fig-fio" d="M250,155 L320,155"/>
+
+            <rect class="fig-dieletrico" x="122" y="70" width="116" height="170"/>
+            <rect class="fig-placa-pos" x="110" y="70" width="12" height="170" rx="2"/>
+            <rect class="fig-placa-neg" x="238" y="70" width="12" height="170" rx="2"/>
+
+            <text class="fig-sinal-pos" x="116" y="58" text-anchor="middle">+q</text>
+            <text class="fig-sinal-neg" x="244" y="58" text-anchor="middle">−q</text>
+
+            <!-- cargas nas faces internas -->
+            <text class="fig-sinal-pos" x="134" y="96" text-anchor="middle">+</text>
+            <text class="fig-sinal-pos" x="134" y="136" text-anchor="middle">+</text>
+            <text class="fig-sinal-pos" x="134" y="176" text-anchor="middle">+</text>
+            <text class="fig-sinal-pos" x="134" y="216" text-anchor="middle">+</text>
+            <text class="fig-sinal-neg" x="226" y="96" text-anchor="middle">−</text>
+            <text class="fig-sinal-neg" x="226" y="136" text-anchor="middle">−</text>
+            <text class="fig-sinal-neg" x="226" y="176" text-anchor="middle">−</text>
+            <text class="fig-sinal-neg" x="226" y="216" text-anchor="middle">−</text>
+
+            <!-- campo entre as placas -->
+            <path class="fig-v-campo" d="M148,112 L210,112" marker-end="url(#cp1-seta)"/>
+            <path class="fig-v-campo" d="M148,152 L210,152" marker-end="url(#cp1-seta)"/>
+            <path class="fig-v-campo" d="M148,192 L210,192" marker-end="url(#cp1-seta)"/>
+
+            <!-- cota da distância -->
+            <path class="fig-guia" d="M122,256 L238,256"/>
+            <path class="fig-fio-fino" d="M122,250 L122,262"/>
+            <path class="fig-fio-fino" d="M238,250 L238,262"/>
+            <text class="fig-m" x="180" y="276" text-anchor="middle">d</text>
+
+            <text class="fig-m-peq fig-peq" x="40" y="146">fio</text>
+            <text class="fig-m-peq fig-peq" x="300" y="146">fio</text>
+            <text class="fig-t-nota" x="20" y="296">O isolante impede que a carga passe de uma placa à outra.</text>
+
+            <!-- divisor -->
+            <line class="fig-divisor" x1="360" y1="14" x2="360" y2="286"/>
+
+            <!-- ============ PAINEL B — o símbolo ============ -->
+            <text class="fig-tit-ok" x="392" y="26">O SÍMBOLO</text>
+
+            <path class="fig-fio-fino" d="M420,155 L520,155"/>
+            <path class="fig-placa-simb" d="M520,110 L520,200"/>
+            <path class="fig-placa-simb" d="M544,110 L544,200"/>
+            <path class="fig-fio-fino" d="M544,155 L650,155"/>
+            <text class="fig-m" x="532" y="96" text-anchor="middle">C</text>
+            <text class="fig-m-peq" x="532" y="228" text-anchor="middle">duas barras de mesmo tamanho</text>
+
+            <text class="fig-t-rot" x="532" y="258" text-anchor="middle">Não confundir com a pilha: lá as barras</text>
+            <text class="fig-t-rot" x="532" y="274" text-anchor="middle">têm tamanhos diferentes.</text>
+          </svg>
+          <figcaption><strong>Duas placas e um isolante.</strong> Carregado, o capacitor tem carga <span class="leg-pos">positiva</span> numa placa e <span class="leg-neg">negativa</span> na outra, de mesmo valor. Entre elas aparece um campo elétrico, e é nesse campo que a energia fica guardada. No esquema, tudo isso vira duas barras paralelas iguais.</figcaption>
+        </figure>
+
+        <p>O formato da figura, duas placas planas e paralelas, é o mais simples de estudar, e é o que se usa nas contas. Os capacitores reais variam muito na aparência, mas por dentro repetem a mesma ideia de dois condutores e um isolante.</p>
+
+        <div class="energy-grid">
+          <div class="eg-card">
+            <span class="eg-icon">🫙</span>
+            <div class="eg-name">Eletrolítico</div>
+            <div class="eg-desc">Cilindro com folhas de alumínio enroladas. Capacitância alta e polaridade marcada.</div>
+          </div>
+          <div class="eg-card">
+            <span class="eg-icon">🟠</span>
+            <div class="eg-name">Cerâmico</div>
+            <div class="eg-desc">Pequeno disco com cerâmica como isolante. Capacitância baixa, sem polaridade.</div>
+          </div>
+          <div class="eg-card">
+            <span class="eg-icon">🔋</span>
+            <div class="eg-name">Supercapacitor</div>
+            <div class="eg-desc">Separação de poucos átomos entre as cargas. Chega a milhares de farads.</div>
+          </div>
+        </div>
+
+        <div class="highlight-box">
+          <span class="hb-icon">🏺</span>
+          <p>O primeiro capacitor foi uma garrafa. Em meados do século XVIII, na cidade holandesa de Leiden, descobriu-se que uma jarra de vidro revestida de metal por dentro e por fora acumulava carga suficiente para dar um choque respeitável em quem a tocasse. A <strong>garrafa de Leyden</strong> já tinha tudo o que um capacitor tem: dois condutores, o revestimento interno e o externo, separados por um isolante, o vidro. O nome antigo do componente, condensador, vem da época em que se pensava a eletricidade como um fluido que a garrafa "condensava", e sobrevive até hoje no microfone condensador.</p>
+        </div>
+      </div>
+      <div class="quiz-section" id="quiz1"></div>
+    </section>
+
+    <!-- ============ TÓPICO 2 ============ -->
+    <section class="topic" id="t2">
+      <div class="topic-header">
+        <span class="topic-num">02</span>
+        <h2>Como o capacitor se carrega</h2>
+      </div>
+      <div class="topic-body">
+        <p>Quando um capacitor descarregado é ligado a uma bateria, a bateria passa a retirar elétrons da placa ligada ao polo positivo e a empurrá-los, pelo circuito, para a placa ligada ao polo negativo. Uma placa fica com falta de elétrons, isto é, com carga <strong>+q</strong>; a outra fica com o excesso, isto é, com carga <strong>−q</strong>. Nos próximos parágrafos vamos ver por que esse processo para sozinho.</p>
+
+        <div class="concept-card">
+          <h4>A carga, passo a passo</h4>
+          <ul>
+            <li><strong>1.</strong> No instante da ligação, o capacitor está descarregado e a corrente no fio é a maior possível.</li>
+            <li><strong>2.</strong> À medida que as placas acumulam carga, aparece uma tensão entre elas, que se opõe à da bateria.</li>
+            <li><strong>3.</strong> A corrente vai diminuindo, porque a bateria precisa empurrar elétrons para uma placa que já os repele.</li>
+            <li><strong>4.</strong> Quando a tensão do capacitor iguala a da bateria, a corrente para. O capacitor está <strong>carregado</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="highlight-box orange-hl">
+          <span class="hb-icon">🚧</span>
+          <p><strong>Nenhuma carga atravessa o capacitor.</strong> O dielétrico é isolante, e os elétrons que chegam a uma placa não passam para a outra. A corrente existe nos fios, enquanto a bateria transfere elétrons de uma placa para a outra <em>pelo lado de fora</em>. Visto do circuito, parece que a corrente entra por um lado do capacitor e sai pelo outro, mas é apenas uma placa ganhando o que a outra perde.</p>
+        </div>
+
+        <p>Cabe perceber um detalhe que confunde na leitura dos enunciados. Quando se diz que um capacitor "tem carga de 50 µC", o valor se refere à carga de <em>uma</em> das placas. A carga total do capacitor é +50 µC − 50 µC = zero. O capacitor não cria carga: ele apenas a separa.</p>
+
+        <p>A <strong>descarga</strong> é o processo inverso. Ligando as duas placas por um caminho condutor, por exemplo uma lâmpada, os elétrons em excesso voltam para a placa que estava com falta. Durante esse retorno há corrente, a lâmpada acende, e a tensão do capacitor vai caindo até zero.</p>
+
+        <div class="highlight-box">
+          <span class="hb-icon">⚠️</span>
+          <p>Um capacitor ideal desligado do circuito conserva a carga indefinidamente. Os reais vão perdendo carga aos poucos pelo próprio isolante, mas os grandes podem levar muito tempo para isso. É por esse motivo que aparelhos como o micro-ondas e as fontes de televisão podem dar choque <strong>mesmo fora da tomada</strong>, e por que o conserto deles é trabalho para técnico.</p>
+        </div>
+      </div>
+      <div class="quiz-section" id="quiz2"></div>
+    </section>
+
+    <!-- ============ TÓPICO 3 ============ -->
+    <section class="topic" id="t3">
+      <div class="topic-header">
+        <span class="topic-num">03</span>
+        <h2>Capacitância</h2>
+      </div>
+      <div class="topic-body">
+        <p>Ligado a uma tensão maior, o mesmo capacitor acumula mais carga, e a experiência mostra que a carga cresce na mesma proporção que a tensão. Dobrando a tensão, dobra a carga. A razão entre as duas é, portanto, uma característica do capacitor, e ela se chama <strong>capacitância</strong>.</p>
+
+        <div class="formula-box large">
+          <span class="formula-label">Capacitância</span>
+          <span class="formula-tex big">C = q / U</span>
+          <span class="formula-unit">C em farads (F) · q é a carga de uma placa, em coulombs (C) · U é a tensão entre as placas, em volts (V). Um farad é um coulomb por volt: 1 F = 1 C/V.</span>
+        </div>
+
+        <p>A capacitância diz quanta carga o capacitor guarda <strong>para cada volt</strong> de tensão. Um capacitor de 10 µF ligado a 12 V acumula q = C · U = 10 µF · 12 V = 120 µC. Ligado a 6 V, o mesmo capacitor acumularia 60 µC: a carga mudou, a capacitância não.</p>
+
+        <div class="highlight-box">
+          <span class="hb-icon">🔤</span>
+          <p>A letra C aparece aqui em dois papéis, e vale separá-los de uma vez. Antes do sinal de igual, C é a <strong>grandeza capacitância</strong>; depois de um número, C é a <strong>unidade coulomb</strong>. Em "C = 10 µF" a letra é a grandeza, e em "q = 120 µC" ela é a unidade. A posição na frase resolve a dúvida, do mesmo jeito que acontece com o V de volt.</p>
+        </div>
+
+        <p>O farad é uma unidade enorme, e na prática quase nunca aparece sozinho. Os capacitores comuns se medem com prefixos, e a tabela a seguir reúne os que você vai encontrar nos enunciados e nos componentes.</p>
+
+        <table class="units-table" aria-label="Prefixos usados com o farad">
+          <thead>
+            <tr><th>Prefixo</th><th>Símbolo</th><th>Valor</th><th>Onde aparece</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>micro</td><td class="val">µF</td><td>10<sup>−6</sup> F</td><td>eletrolíticos de fonte, flash</td></tr>
+            <tr><td>nano</td><td class="val">nF</td><td>10<sup>−9</sup> F</td><td>cerâmicos, filtros</td></tr>
+            <tr><td>pico</td><td class="val">pF</td><td>10<sup>−12</sup> F</td><td>circuitos de rádio, sensores</td></tr>
+          </tbody>
+        </table>
+
+        <p>De que depende a capacitância? Para o capacitor de placas paralelas, a resposta tem a mesma estrutura da 2ª Lei de Ohm para os fios: um fator do material e dois da geometria.</p>
+
+        <div class="formula-box large">
+          <span class="formula-label">Capacitor de placas paralelas</span>
+          <span class="formula-tex big">C = ε · A / d</span>
+          <span class="formula-unit">ε é a permissividade do isolante (F/m) · A é a área de cada placa (m²) · d é a distância entre as placas (m). No vácuo, ε<sub>0</sub> = 8,85 × 10<sup>−12</sup> F/m, e no ar o valor é praticamente o mesmo.</span>
+        </div>
+
+        <div class="concept-card">
+          <h4>Lendo a fórmula</h4>
+          <ul>
+            <li>A <strong>área</strong> entra multiplicando: placas maiores têm mais espaço para acomodar carga com a mesma tensão.</li>
+            <li>A <strong>distância</strong> entra dividindo: placas mais próximas atraem mais as cargas uma da outra, e cabe mais carga para cada volt.</li>
+            <li>O <strong>isolante</strong> entra por ε. Trocar o ar por outro material multiplica a capacitância por um número chamado constante dielétrica, κ.</li>
+          </ul>
+        </div>
+
+        <div class="example-box">
+          <h4>Quão grande é um farad</h4>
+          <p>Um capacitor de placas paralelas, com ar entre elas e 1 mm de separação. Que área as placas precisariam ter para a capacitância chegar a 1 F?</p>
+          <p class="calc-line">A = C · d / ε<sub>0</sub> = 1 · 0,001 / (8,85 × 10<sup>−12</sup>) ≈ <strong>1,1 × 10<sup>8</sup> m²</strong></p>
+          <p>São mais de cem quilômetros quadrados: duas folhas de alumínio do tamanho de dezesseis mil campos de futebol cada, mantidas a um milímetro uma da outra. Os supercapacitores alcançam milhares de farads num cilindro do tamanho de uma lata porque usam materiais porosos, de área interna gigantesca, e separam as cargas por distâncias de poucos átomos.</p>
+        </div>
+
+        <table class="units-table" aria-label="Constante dielétrica de alguns materiais">
+          <thead>
+            <tr><th>Isolante</th><th>Constante dielétrica κ</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Vácuo</td><td class="val">1 (por definição)</td></tr>
+            <tr><td>Ar</td><td class="val">≈ 1,0006</td></tr>
+            <tr><td>Papel</td><td class="val">≈ 3,5</td></tr>
+            <tr><td>Vidro</td><td class="val">4 a 10, conforme o tipo</td></tr>
+            <tr><td>Água pura</td><td class="val">≈ 80</td></tr>
+          </tbody>
+        </table>
+
+        <div class="highlight-box orange-hl">
+          <span class="hb-icon">🧲</span>
+          <p><strong>Por que o isolante aumenta a capacitância.</strong> As moléculas do dielétrico se polarizam sob o campo das placas: o lado positivo de cada uma se volta para a placa negativa, e o negativo, para a positiva. Esse alinhamento produz um campo contrário, que enfraquece o campo entre as placas. Com o campo menor, a tensão para a mesma carga também fica menor, e C = q / U aumenta.</p>
+        </div>
+
+        <p>Todo capacitor tem uma <strong>tensão máxima</strong>, impressa no corpo dele junto da capacitância, como "470 µF · 16 V". Acima dela, o campo entre as placas fica forte o bastante para arrancar elétrons do isolante, que passa a conduzir: é a ruptura do dielétrico. No ar, isso acontece com cerca de 3 000 V por milímetro, e é o que se vê numa faísca. Nos eletrolíticos há ainda a polaridade, e ligá-los ao contrário pode fazê-los estufar ou estourar.</p>
+      </div>
+      <div class="quiz-section" id="quiz3"></div>
+    </section>
+
+    <!-- ============ TÓPICO 4 ============ -->
+    <section class="topic" id="t4">
+      <div class="topic-header">
+        <span class="topic-num">04</span>
+        <h2>A energia armazenada</h2>
+      </div>
+      <div class="topic-body">
+        <p>Carregar um capacitor exige trabalho da bateria, porque cada carga nova precisa ser empurrada para uma placa que já a repele. Esse trabalho não se perde: fica armazenado no campo elétrico entre as placas, como <strong>energia potencial elétrica</strong>, e é devolvido ao circuito na descarga.</p>
+
+        <div class="formula-box large">
+          <span class="formula-label">Energia armazenada no capacitor</span>
+          <span class="formula-tex big">E<sub>pe</sub> = q · U / 2 = C · U² / 2</span>
+          <span class="formula-unit">E<sub>pe</sub> em joules (J) · q em coulombs (C) · U em volts (V) · C em farads (F). As duas formas são a mesma, trocando q por C · U.</span>
+        </div>
+
+        <p>A divisão por dois costuma intrigar, porque no estudo de circuitos a energia de uma carga q que atravessa uma tensão U era simplesmente q · U. A diferença está em que, durante a carga do capacitor, a tensão <em>não é</em> U o tempo todo. Ela começa em zero e cresce junto com a carga, e o gráfico mostra o efeito disso.</p>
+
+        <figure class="fbd-figure">
+          <svg class="fig" data-avulso="capacitores/2-energia-area" viewBox="0 0 680 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gráfico da tensão entre as placas em função da carga acumulada. A reta sai da origem e sobe até o ponto de carga q e tensão U. O triângulo sob a reta está sombreado e representa a energia armazenada, igual a q vezes U dividido por dois.">
+            <defs>
+              <marker id="cp2-eixo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path class="fig-eixo-p" d="M0,0 L10,5 L0,10 z"/>
+              </marker>
+            </defs>
+
+            <!-- área sob a reta -->
+            <polygon class="fig-area" points="90,270 470,270 470,90"/>
+
+            <!-- eixos -->
+            <path class="fig-eixo" d="M90,270 L640,270" marker-end="url(#cp2-eixo)"/>
+            <path class="fig-eixo" d="M90,270 L90,40" marker-end="url(#cp2-eixo)"/>
+            <text class="fig-m" x="540" y="296">carga q (C)</text>
+            <text class="fig-m" x="34" y="32">tensão U (V)</text>
+
+            <!-- a reta: U cresce com q -->
+            <path class="fig-reta-cap" d="M90,270 L470,90"/>
+            <circle class="fig-no" cx="470" cy="90" r="5"/>
+
+            <!-- guias até os eixos -->
+            <path class="fig-guia" d="M90,90 L470,90"/>
+            <text class="fig-m" x="78" y="94" text-anchor="end">U</text>
+            <text class="fig-m" x="470" y="290" text-anchor="middle">q</text>
+
+            <!-- leitura da área -->
+            <text class="fig-r-tensao" x="370" y="232" text-anchor="middle">área = q · U / 2</text>
+            <text class="fig-t-rot" x="370" y="250" text-anchor="middle">= energia armazenada</text>
+
+            <text class="fig-t-rot" x="500" y="150">a tensão cresce junto</text>
+            <text class="fig-t-rot" x="500" y="166">com a carga: U = q / C</text>
+
+            <text class="fig-t-nota" x="20" y="314">Se a tensão fosse U desde o início, a área seria o retângulo inteiro, q · U.</text>
+          </svg>
+          <figcaption><strong>A energia é a área sob a reta.</strong> As primeiras cargas são levadas às placas quase sem esforço, com a tensão perto de zero; as últimas, com a tensão quase em U. Em média, cada carga atravessou a metade da tensão final, e a área do triângulo, q · U / 2, é a energia que ficou guardada.</figcaption>
+        </figure>
+
+        <div class="example-box">
+          <h4>O capacitor do flash</h4>
+          <p>O flash de uma câmera usa um capacitor da ordem de 100 µF, carregado a cerca de 300 V. Quanta energia ele guarda?</p>
+          <p class="calc-line">E<sub>pe</sub> = C · U² / 2 = (100 × 10<sup>−6</sup>) · 300² / 2 = <strong>4,5 J</strong></p>
+          <p>É pouco. Uma pilha AA guarda da ordem de dez mil joules, mais de duas mil vezes a energia desse capacitor. A vantagem do capacitor é outra: ele entrega os 4,5 J em cerca de um milésimo de segundo, o que dá uma potência de milhares de watts, coisa que a pilha não consegue fazer.</p>
+        </div>
+
+        <p>O exemplo do flash resume a diferença entre os dois jeitos de guardar energia elétrica, e ela vale ser organizada lado a lado.</p>
+
+        <table class="units-table" aria-label="Capacitor e bateria comparados">
+          <thead>
+            <tr><th>Critério</th><th>Capacitor</th><th>Bateria</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Como guarda a energia</td><td>no campo elétrico entre as placas</td><td>em ligações químicas</td></tr>
+            <tr><td>Quanta energia guarda</td><td>pouca</td><td>muita</td></tr>
+            <tr><td>Rapidez para entregar</td><td>altíssima, em milésimos de segundo</td><td>baixa, ao longo de horas</td></tr>
+            <tr><td>Rapidez para recarregar</td><td>segundos ou menos</td><td>horas</td></tr>
+            <tr><td>Tensão durante o uso</td><td>cai junto com a carga</td><td>quase constante até o fim</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="quiz-section" id="quiz4"></div>
+    </section>
+
+    <!-- ============ TÓPICO 5 ============ -->
+    <section class="topic" id="t5">
+      <div class="topic-header">
+        <span class="topic-num">05</span>
+        <h2>Usos e funções</h2>
+      </div>
+      <div class="topic-body">
+        <p>Praticamente todo aparelho eletrônico tem capacitores, e eles aparecem em funções bem diferentes. Todas, no entanto, saem das propriedades vistas até aqui: guardar carga, devolvê-la rápido, resistir a mudanças bruscas de tensão e mudar de capacitância quando a geometria muda. A seguir estão as quatro funções principais, cada uma com exemplos.</p>
+
+        <div class="concept-card">
+          <h4>1. Liberar energia de uma vez</h4>
+          <ul>
+            <li><strong>Flash da câmera.</strong> A pilha carrega o capacitor durante alguns segundos, e ele descarrega tudo na lâmpada em um milésimo.</li>
+            <li><strong>Desfibrilador.</strong> Carrega um capacitor a alguns milhares de volts e descarrega cerca de 200 J pelo tórax do paciente em poucos milésimos de segundo, o que pode fazer o coração retomar o ritmo.</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <h4>2. Suavizar a tensão</h4>
+          <ul>
+            <li><strong>Fonte do carregador.</strong> A tensão que sai do retificador sobe e desce. O capacitor se carrega nos picos e se descarrega nos vales, e o aparelho recebe uma tensão quase contínua.</li>
+            <li><strong>Reserva local.</strong> Perto de cada chip de um computador há pequenos capacitores que suprem as variações rápidas de consumo antes que a fonte consiga reagir.</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <h4>3. Marcar o tempo</h4>
+          <ul>
+            <li><strong>Temporizadores.</strong> Um capacitor que se carrega através de um resistor leva um tempo previsível para chegar a certa tensão. Isso define o ritmo de um pisca-pisca ou o atraso de um temporizador simples. O tópico 06 mostra como.</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <h4>4. Perceber o mundo</h4>
+          <ul>
+            <li><strong>Tela sensível ao toque.</strong> O dedo, que conduz, altera a capacitância dos pontos da tela que toca, e o aparelho localiza o toque por essa mudança. Com luva comum, que é isolante, a tela não responde.</li>
+            <li><strong>Microfone condensador.</strong> Uma das placas é uma membrana fina que vibra com o som. A distância d muda, a capacitância muda junto, e a variação vira sinal elétrico.</li>
+            <li><strong>Memória do computador.</strong> Na memória RAM, cada bit é guardado num capacitor minúsculo, carregado ou descarregado. Como ele perde carga, precisa ser recarregado a cada poucos centésimos de segundo.</li>
+          </ul>
+        </div>
+
+        <div class="highlight-box">
+          <span class="hb-icon">🌀</span>
+          <p>Os ventiladores de teto e os compressores de ar-condicionado usam um capacitor para dar a partida no motor. É um dos componentes que mais queimam nesses aparelhos, e muitas vezes um ventilador que só zumbe e não gira está apenas com o capacitor de partida estragado.</p>
+        </div>
+      </div>
+      <div class="quiz-section" id="quiz5"></div>
+    </section>
+
+    <!-- ============ TÓPICO 6 ============ -->
+    <section class="topic" id="t6">
+      <div class="topic-header">
+        <span class="topic-num">06</span>
+        <h2>Capacitor e resistor no mesmo circuito</h2>
+      </div>
+      <div class="topic-body">
+        <p>Quando um capacitor é ligado a uma fonte através de um resistor, a carga não acontece de uma vez. O resistor limita a corrente, e a corrente é que leva a carga às placas. Este tópico trata de dois momentos da história, o primeiro instante e o fim da carga, que são os que os problemas costumam perguntar. Entre eles, interessa saber quanto tempo a carga demora.</p>
+
+        <table class="units-table" aria-label="O capacitor no início e no fim da carga">
+          <thead>
+            <tr><th>Momento</th><th>Tensão no capacitor</th><th>Corrente no ramo dele</th><th>Ele se comporta como</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Instante da ligação, descarregado</td><td class="val">zero</td><td>máxima</td><td>um <strong>fio</strong></td></tr>
+            <tr><td>Depois de carregado</td><td class="val">a do trecho em paralelo com ele</td><td>zero</td><td>um <strong>circuito aberto</strong></td></tr>
+          </tbody>
+        </table>
+
+        <p>A primeira linha decorre de que, sem carga, não há tensão entre as placas. Toda a tensão da fonte fica no resistor, e a corrente inicial vale i = U / R, como se o capacitor não estivesse ali. A segunda linha decorre do tópico 02: quando a tensão do capacitor iguala a que está aplicada a ele, a corrente no ramo dele para.</p>
+
+        <div class="formula-box">
+          <span class="formula-label">Constante de tempo</span>
+          <span class="formula-tex">τ = R · C</span>
+          <span class="formula-unit">τ em segundos (s) · R em ohms (Ω) · C em farads (F). Depois de um τ, o capacitor tem cerca de 63% da carga final; depois de cinco, mais de 99%, e na prática está carregado.</span>
+        </div>
+
+        <p>O produto R · C mede quanto tempo a carga leva, e as duas grandezas puxam no mesmo sentido. Resistência maior deixa passar menos corrente, e a carga chega mais devagar. Capacitância maior exige mais carga para atingir a mesma tensão, e isso também demora mais. Com R = 10 kΩ e C = 100 µF, τ = 10<sup>4</sup> · 10<sup>−4</sup> = 1 s, e o capacitor está praticamente carregado em cerca de 5 s. É assim que um temporizador escolhe o seu tempo.</p>
+
+        <p>O caso mais cobrado em problemas é o do capacitor que já está carregado, num circuito com vários resistores. A regra da tabela resolve tudo: o ramo do capacitor não tem corrente, então ele pode ser apagado para calcular as correntes, e depois volta com a tensão do trecho em que está ligado.</p>
+
+        <figure class="fbd-figure">
+          <svg class="fig" data-avulso="capacitores/3-capacitor-no-circuito" viewBox="0 0 680 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circuito com uma fonte de 12 volts, um resistor de 4 ohms e um resistor de 2 ohms em série. Um capacitor de 10 microfarads está ligado em paralelo com o resistor de 2 ohms. Com o capacitor carregado, a corrente no circuito é de 2 ampères, a corrente no ramo do capacitor é zero, e a tensão no capacitor é de 4 volts, a mesma do resistor de 2 ohms.">
+            <defs>
+              <marker id="cp3-seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path class="fig-p-corrente" d="M0,0 L10,5 L0,10 z"/>
+              </marker>
+            </defs>
+
+            <text class="fig-tit" x="20" y="26">DEPOIS DE CARREGADO</text>
+
+            <!-- fonte -->
+            <path class="fig-fio-fino" d="M90,90 L90,155"/>
+            <path class="fig-polo" d="M70,155 L110,155"/>
+            <path class="fig-polo" d="M80,171 L100,171"/>
+            <path class="fig-fio-fino" d="M90,171 L90,240"/>
+            <text class="fig-r-tensao fig-med" x="118" y="168">12 V</text>
+
+            <!-- R1 no fio de cima -->
+            <path class="fig-fio-fino" d="M90,90 L180,90"/>
+            <path class="fig-zigue" d="M180,90 l5,-9 l10,18 l10,-18 l10,18 l10,-18 l10,18 l5,-9"/>
+            <path class="fig-fio-fino" d="M240,90 L420,90"/>
+            <text class="fig-m fig-med" x="210" y="118" text-anchor="middle">R<tspan dy="4" font-size="9">1</tspan><tspan dy="-4"> = 4 Ω</tspan></text>
+
+            <!-- R2 na descida da direita -->
+            <path class="fig-fio-fino" d="M420,90 L420,135"/>
+            <path class="fig-zigue" d="M420,135 l9,5 l-18,10 l18,10 l-18,10 l18,10 l-18,10 l9,5"/>
+            <path class="fig-fio-fino" d="M420,195 L420,240"/>
+            <text class="fig-m fig-med" x="436" y="162">R<tspan dy="4" font-size="9">2</tspan><tspan dy="-4"> = 2 Ω</tspan></text>
+            <text class="fig-r-tensao fig-med" x="436" y="180">U = 4 V</text>
+
+            <!-- fio de baixo -->
+            <path class="fig-fio-fino" d="M420,240 L90,240"/>
+
+            <!-- ramo do capacitor -->
+            <path class="fig-fio-fino" d="M420,90 L560,90 L560,153"/>
+            <path class="fig-placa-simb" d="M535,153 L585,153"/>
+            <path class="fig-placa-simb" d="M535,167 L585,167"/>
+            <path class="fig-fio-fino" d="M560,167 L560,240 L420,240"/>
+            <text class="fig-m fig-med" x="596" y="152">C = 10 µF</text>
+            <text class="fig-r-tensao fig-med" x="596" y="172">U = 4 V</text>
+            <text class="fig-r-corrente fig-med" x="572" y="124">i = 0</text>
+
+            <!-- nós -->
+            <circle class="fig-no" cx="420" cy="90" r="4.5"/>
+            <circle class="fig-no" cx="420" cy="240" r="4.5"/>
+
+            <!-- corrente no laço -->
+            <path class="fig-v-corrente" d="M112,74 L166,74" marker-end="url(#cp3-seta)"/>
+            <text class="fig-r-corrente fig-med" x="139" y="64" text-anchor="middle">i = 2 A</text>
+
+            <text class="fig-t-nota" x="20" y="286">Carregado, o capacitor não deixa passar corrente e fica com a tensão de R<tspan dy="4" font-size="9">2</tspan><tspan dy="-4">.</tspan></text>
+          </svg>
+          <figcaption><strong>O ramo do capacitor está parado.</strong> Com o capacitor carregado, a <span class="leg-corrente">corrente</span> passa só por R<sub>1</sub> e R<sub>2</sub>, que ficam em série. O capacitor está em paralelo com R<sub>2</sub>, e por isso tem a mesma <span class="leg-tensao">tensão</span> que ele.</figcaption>
+        </figure>
+
+        <div class="example-box">
+          <h4>O circuito da figura, resolvido</h4>
+          <p>Fonte de 12 V, R<sub>1</sub> = 4 Ω e R<sub>2</sub> = 2 Ω em série, e um capacitor de 10 µF em paralelo com R<sub>2</sub>. Qual é a carga do capacitor depois de carregado?</p>
+          <p class="calc-line">Sem corrente no ramo do capacitor, R<sub>1</sub> e R<sub>2</sub> estão em série: R<sub>eq</sub> = 4 + 2 = 6 Ω</p>
+          <p class="calc-line">Corrente: i = 12 / 6 = <strong>2 A</strong></p>
+          <p class="calc-line">Tensão em R<sub>2</sub>, que é a do capacitor: U = 2 · 2 = <strong>4 V</strong></p>
+          <p class="calc-line">Carga: q = C · U = 10 µF · 4 V = <strong>40 µC</strong></p>
+          <p>Repare que o capacitor não ficou com os 12 V da fonte. Ele fica com a tensão do trecho a que está ligado, e aqui esse trecho é só o resistor R<sub>2</sub>.</p>
+        </div>
+
+        <div class="highlight-box orange-hl">
+          <span class="hb-icon">🔌</span>
+          <p>No circuito mais simples, um resistor e um capacitor em série com a fonte, o capacitor carregado fica com a tensão <strong>inteira</strong> da fonte. Como a corrente é zero, a tensão no resistor é U = R · 0 = 0, e não sobra nada para ele. É a mesma regra, aplicada a um caso em que o trecho em paralelo com o capacitor é a própria fonte.</p>
+        </div>
+      </div>
+      <div class="quiz-section" id="quiz6"></div>
+    </section>
+
+    <!-- ============ TÓPICO 7 ============ -->
+    <section class="topic" id="t7">
+      <div class="topic-header">
+        <span class="topic-num">07</span>
+        <h2>Problemas resolvidos</h2>
+      </div>
+      <div class="topic-body">
+        <p>Os problemas de capacitor do ensino médio quase sempre se resolvem com três relações: C = q / U, E<sub>pe</sub> = C · U² / 2 e, quando a geometria é dada, C = ε · A / d. A dificuldade costuma estar menos na Física e mais nos prefixos, e por isso os quatro exemplos a seguir mostram a conversão em cada passo.</p>
+
+        <div class="example-box">
+          <h4>1. A carga armazenada</h4>
+          <p>Um capacitor de 470 µF é ligado a uma bateria de 9 V. Que carga ele armazena?</p>
+          <p class="calc-line">q = C · U = 470 µF · 9 V = <strong>4 230 µC</strong> = 4,23 mC = 4,23 × 10<sup>−3</sup> C</p>
+          <p>Quando a capacitância está em µF, a carga sai direto em µC, sem converter nada. A conversão só é necessária se o problema pedir a resposta em coulombs.</p>
+        </div>
+
+        <div class="example-box">
+          <h4>2. A capacitância a partir de uma medida</h4>
+          <p>Um capacitor ligado a 12 V acumula 60 µC. Qual é a capacitância? E qual seria a carga a 3 V?</p>
+          <p class="calc-line">C = q / U = 60 µC / 12 V = <strong>5 µF</strong></p>
+          <p class="calc-line">A 3 V: q = 5 µF · 3 V = <strong>15 µC</strong></p>
+          <p>A tensão caiu a um quarto, e a carga caiu a um quarto junto. A capacitância é a mesma nos dois casos, porque depende do capacitor e não do que está ligado a ele.</p>
+        </div>
+
+        <div class="example-box">
+          <h4>3. A energia do desfibrilador</h4>
+          <p>Um desfibrilador tem um capacitor de 100 µF carregado a 2 000 V. Quanta energia está armazenada?</p>
+          <p class="calc-line">C = 100 µF = 100 × 10<sup>−6</sup> F = 10<sup>−4</sup> F</p>
+          <p class="calc-line">E<sub>pe</sub> = C · U² / 2 = 10<sup>−4</sup> · (2 000)² / 2 = 10<sup>−4</sup> · 4 × 10<sup>6</sup> / 2 = <strong>200 J</strong></p>
+          <p>Aqui a conversão para farads é obrigatória, porque a energia precisa sair em joules. Cabe perceber também o efeito do quadrado: dobrando a tensão para 4 000 V, a energia não dobraria, quadruplicaria.</p>
+        </div>
+
+        <div class="example-box">
+          <h4>4. A capacitância pela geometria</h4>
+          <p>Duas placas de 20 cm × 10 cm, separadas por 0,1 mm de ar. Qual é a capacitância? Use ε<sub>0</sub> = 8,85 × 10<sup>−12</sup> F/m.</p>
+          <p class="calc-line">A = 0,20 m · 0,10 m = 0,02 m²  ·  d = 0,1 mm = 10<sup>−4</sup> m</p>
+          <p class="calc-line">C = ε<sub>0</sub> · A / d = 8,85 × 10<sup>−12</sup> · 0,02 / 10<sup>−4</sup> = 1,77 × 10<sup>−9</sup> F ≈ <strong>1,8 nF</strong></p>
+          <p>Placas do tamanho de uma folha de caderno dobrada ao meio, quase encostadas, dão menos de dois nanofarads. É mais uma medida de quão grande é o farad.</p>
+        </div>
+      </div>
+      <div class="quiz-section" id="quiz7"></div>
+    </section>
+
+    <!-- ============ TÓPICO 8 ============ -->
+    <section class="topic" id="t8">
+      <div class="topic-header">
+        <span class="topic-num">08</span>
+        <h2>Síntese</h2>
+      </div>
+      <div class="topic-body">
+        <table class="units-table" aria-label="As grandezas do capacitor">
+          <thead>
+            <tr><th>Grandeza</th><th>Símbolo</th><th>Unidade</th><th>O que mede</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Carga de uma placa</td><td class="val">q</td><td>coulomb (C)</td><td>Quanta carga foi separada</td></tr>
+            <tr><td>Tensão entre as placas</td><td class="val">U</td><td>volt (V)</td><td>Energia por carga entre uma placa e a outra</td></tr>
+            <tr><td>Capacitância</td><td class="val">C</td><td>farad (F)</td><td>Carga guardada para cada volt</td></tr>
+            <tr><td>Energia armazenada</td><td class="val">E<sub>pe</sub></td><td>joule (J)</td><td>O que o capacitor devolve na descarga</td></tr>
+            <tr><td>Constante de tempo</td><td class="val">τ</td><td>segundo (s)</td><td>Quanto a carga demora através de um resistor</td></tr>
+          </tbody>
+        </table>
+
+        <table class="units-table" aria-label="As relações do capacitor">
+          <thead>
+            <tr><th>Relação</th><th>O que ela responde</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="val">C = q / U</td><td>Quanta carga o capacitor guarda numa dada tensão</td></tr>
+            <tr><td class="val">C = ε · A / d</td><td>Quanto vale a capacitância, pela geometria e pelo isolante</td></tr>
+            <tr><td class="val">E<sub>pe</sub> = C · U² / 2</td><td>Quanta energia está armazenada</td></tr>
+            <tr><td class="val">τ = R · C</td><td>Quanto tempo leva a carga através de um resistor</td></tr>
+          </tbody>
+        </table>
+
+        <div class="highlight-box">
+          <span class="hb-icon">🧭</span>
+          <p>Em resumo, três ideias sustentam o assunto. A primeira: o capacitor <strong>separa carga</strong>, sem criá-la e sem deixá-la atravessar o isolante. A segunda: a <strong>capacitância é do capacitor</strong>, e a carga é que muda com a tensão aplicada. A terceira: num circuito de corrente contínua, o capacitor começa como um fio e, carregado, vira um <strong>circuito aberto</strong>, com a tensão do trecho em que está ligado.</p>
+        </div>
+
+        <div class="highlight-box green-hl">
+          <span class="hb-icon">➡️</span>
+          <p><strong>Para revisar.</strong> Os circuitos do tópico 06 usam as regras de série e paralelo do <a href="../ed_associacao_resistores/index.html">estudo dirigido de associação de resistores</a>, e a ideia de tensão como energia por carga vem do <a href="../ed_potencial_eletrico/index.html">estudo de potencial elétrico</a>. Fica de fora deste estudo a associação de capacitores, que segue regras parecidas com as dos resistores, mas trocadas: em paralelo as capacitâncias se somam.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PLACAR FINAL -->
+  <section class="score-section">
+    <div class="score-inner">
+      <h2>Seu Desempenho</h2>
+      <div class="score-display">
+        <span id="score-num">0</span>
+        <span class="score-sep">/</span>
+        <span id="score-total">0</span>
+      </div>
+      <p id="score-msg">Responda as questões para ver seu placar!</p>
+      <button class="reset-btn" id="resetAll">Reiniciar tudo</button>
+
+      <div class="report-name">
+        <label for="studentName" class="report-hint">Seu nome para o relatório (opcional):</label>
+        <input type="text" id="studentName" class="name-input" placeholder="Ex: João Silva" maxlength="60" autocomplete="off" />
+      </div>
+      <div class="report-actions">
+        <p class="report-hint">Salve ou compartilhe suas respostas:</p>
+        <div class="report-btns">
+          <button class="report-btn" id="downloadReportBtn">&#8595; Baixar .txt</button>
+          <button class="report-btn" id="copyReportBtn">&#128203; Copiar</button>
+          <button class="report-btn" id="emailReportBtn">&#9993; Enviar por e-mail</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Física · Ensino Médio · Capacitores</p>
+  </footer>
+
+  <script src="quiz.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

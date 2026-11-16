@@ -73,6 +73,30 @@ $Figuras = @(
   @{ Ed = 'atividades/estudos_dirigidos/eletricidade/ed_circuitos'
      Slug = 'circuitos/5-grafico-ohmico'
      Resumo = 'Grafico V x i: a reta do condutor ohmico e a curva do filamento.' }
+
+  @{ Ed = 'atividades/estudos_dirigidos/eletricidade/ed_associacao_resistores'
+     Slug = 'associacao-resistores/18-ed-serie-2-4-6'
+     Resumo = 'Tres resistores em serie: a mesma corrente em todos, as tensoes somando a da fonte.' }
+
+  @{ Ed = 'atividades/estudos_dirigidos/eletricidade/ed_associacao_resistores'
+     Slug = 'associacao-resistores/19-ed-paralelo-4-6-12'
+     Resumo = 'Tres resistores em paralelo: a mesma tensao em todos, as correntes somando a total.' }
+
+  @{ Ed = 'atividades/estudos_dirigidos/eletricidade/ed_associacao_resistores'
+     Slug = 'associacao-resistores/20-ed-mista-2-6-3'
+     Resumo = 'Associacao mista reduzida em dois passos: o paralelo vira um resistor, depois a serie.' }
+
+  @{ Ed = 'atividades/estudos_dirigidos/eletricidade/ed_capacitores'
+     Slug = 'capacitores/1-placas-e-simbolo'
+     Resumo = 'Capacitor de placas paralelas com as cargas e o campo, e o simbolo usado nos esquemas.' }
+
+  @{ Ed = 'atividades/estudos_dirigidos/eletricidade/ed_capacitores'
+     Slug = 'capacitores/2-energia-area'
+     Resumo = 'Grafico U x q do capacitor: a energia armazenada e a area do triangulo, q.U/2.' }
+
+  @{ Ed = 'atividades/estudos_dirigidos/eletricidade/ed_capacitores'
+     Slug = 'capacitores/3-capacitor-no-circuito'
+     Resumo = 'Capacitor carregado em paralelo com um resistor: corrente nula no ramo e a tensao do resistor.' }
 )
 
 # ----------------------------------------------------------------------------
@@ -149,6 +173,9 @@ $TemasEscuros = @{
         --fig-erro:       #f87171;
         --fig-ohmico:     #4ade80;
         --fig-nohmico:    #fb923c;
+        --fig-pos:        #f87171;
+        --fig-neg:        #60a5fa;
+        --fig-dieletrico: #0c2a3d;
       }
 '@
 

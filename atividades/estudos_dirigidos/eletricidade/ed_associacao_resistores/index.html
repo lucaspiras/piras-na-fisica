@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/img/icons/favicon-16.png">
+  <link rel="apple-touch-icon" href="/img/icons/apple-touch-icon.png">
+  <meta name="description" content="Estudo dirigido de associação de resistores: série, paralelo e mista, resistência equivalente, divisão de tensão e de corrente, potência em cada associação, amperímetro, voltímetro e curto-circuito, com questões de verificação.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Associação de Resistores — Estudo Dirigido">
+  <meta property="og:description" content="Série, paralelo e mista: o que se divide, o que se repete e como achar a resistência equivalente.">
+  <meta property="og:image" content="https://pirasnafisica.com.br/img/og-logo.jpg">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://pirasnafisica.com.br/atividades/estudos_dirigidos/eletricidade/ed_associacao_resistores/">
+  <title>Associação de Resistores — Estudo Dirigido</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TY56KM22X8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TY56KM22X8');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght0,400;0,700;0,900;1,400;1,900&family=Poppins:wght300;400;500;600&family=Space+Mono:wght400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <noscript><style>.topic{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+  <a href="#topicos" class="skip-link">Ir para o conteúdo</a>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-deco">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-orb orb-3"></div>
+      <div class="wave-line"></div>
+      <div class="wave-line"></div>
+      <div class="wave-line"></div>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span class="tag-dot"></span>
+          Física · Eletricidade · Ensino Médio
+        </div>
+        <h1 class="hero-title">
+          Associação de<br>
+          <em>Resistores</em>
+        </h1>
+        <p class="hero-sub">Quase nenhum circuito real tem um resistor só. Quando há vários, a pergunta passa a ser o que eles dividem e o que eles repetem, e a resposta depende apenas de como estão ligados.</p>
+        <a href="#topicos" class="hero-cta">Começar o estudo ↓</a>
+      </div>
+      <div class="hero-visual">
+        <div class="energy-card"><div class="ec-icon yellow">🔁</div><div><div class="ec-name">Antes de associar</div><div class="ec-desc">U = R · i e a corrente que não se gasta</div></div></div>
+        <div class="energy-card"><div class="ec-icon orange">➖</div><div><div class="ec-name">Série</div><div class="ec-desc">Mesma corrente, tensões que se somam</div></div></div>
+        <div class="energy-card"><div class="ec-icon deep">🔀</div><div><div class="ec-name">Paralelo</div><div class="ec-desc">Mesma tensão, correntes que se somam</div></div></div>
+        <div class="energy-card"><div class="ec-icon purple">🔥</div><div><div class="ec-name">Quem dissipa mais</div><div class="ec-desc">P = R · i² ou P = U² / R</div></div></div>
+        <div class="energy-card"><div class="ec-icon green">🧩</div><div><div class="ec-name">Mista</div><div class="ec-desc">Reduzir por partes até sobrar um</div></div></div>
+        <div class="energy-card"><div class="ec-icon lime">📟</div><div><div class="ec-name">Medidores</div><div class="ec-desc">Amperímetro, voltímetro e curto</div></div></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SUMÁRIO -->
+  <nav class="sumario" id="topicos">
+    <div class="sumario-inner">
+      <a href="../../../../index.html" class="sum-logo-link" aria-label="Piras na Física">
+        <img src="../../../../img/files/piras_na_fisica_logo_transparente.png" alt="Logo Piras na Física" class="sum-logo" />
+      </a>
+      <div class="sum-divider"></div>
+      <span class="sum-label">Tópicos</span>
+      <ol class="sum-list">
+        <li><a href="#t1">Antes de associar</a></li>
+        <li><a href="#t2">Série</a></li>
+        <li><a href="#t3">Paralelo</a></li>
+        <li><a href="#t4">Quem dissipa mais</a></li>
+        <li><a href="#t5">Mista</a></li>
+        <li><a href="#t6">Medidores e curto</a></li>
+        <li><a href="#t7">Síntese</a></li>
+      </ol>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- ============ TÓPICO 1 ============ -->
+    <section class="topic" id="t1">
+      <div class="topic-header">
+        <span class="topic-num">01</span>
+        <h2>Antes de associar</h2>
+      </div>
+      <div class="topic-body">
+        <p>Este estudo parte de onde o <a href="../ed_circuitos/index.html">estudo dirigido de circuitos</a> parou. Lá, tudo foi resolvido com um consumidor só, ligado a uma fonte. Aqui entram dois, três ou mais resistores no mesmo circuito, e o objetivo é continuar resolvendo tudo com a mesma relação de antes.</p>
+
+        <div class="formula-box large">
+          <span class="formula-label">Lei de Ohm</span>
+          <span class="formula-tex big">U = R · i</span>
+          <span class="formula-unit">U é a tensão (ddp) em volts (V) · R é a resistência em ohms (Ω) · i é a corrente em ampères (A).</span>
+        </div>
+
+        <p>Três ideias do estudo anterior sustentam todo o resto, e vale relembrá-las antes de seguir. Cada uma delas vira uma regra de associação nos próximos tópicos.</p>
+
+        <div class="concept-card">
+          <h4>O que já sabemos</h4>
+          <ul>
+            <li><strong>A corrente não se gasta.</strong> O que entra num resistor sai dele inteiro. O que o resistor consome é energia, não carga.</li>
+            <li><strong>A fonte impõe a tensão.</strong> Uma pilha de 12 V mantém 12 V entre os polos, e quem decide a corrente é o circuito ligado a ela.</li>
+            <li><strong>A tensão mede energia por carga.</strong> Cada coulomb que percorre o circuito recebe energia na fonte e a entrega nos resistores do caminho.</li>
+          </ul>
+        </div>
+
+        <p>Ligar vários resistores cria uma pergunta nova, e é ela que organiza o estudo: dado um conjunto de resistores, existe <strong>um único resistor</strong> que, posto no lugar de todos, faria a fonte fornecer a mesma corrente? Existe, e ele se chama <strong>resistor equivalente</strong>. O valor dele é a resistência equivalente, R<sub>eq</sub>.</p>
+
+        <div class="highlight-box">
+          <span class="hb-icon">🎭</span>
+          <p>A fonte não sabe o que está ligado a ela. Ela "enxerga" apenas uma resistência total, e é isso que a R<sub>eq</sub> representa. Cabe perceber que o equivalente vale <em>para a fonte</em>: ele dá a corrente total certa, mas não diz nada sobre o que acontece dentro do conjunto. Para isso é preciso voltar aos resistores originais, e é o que faremos em cada tópico.</p>
+        </div>
+
+        <p>Existem duas maneiras básicas de ligar resistores, e todas as outras são combinações delas. Na <strong>série</strong>, os resistores ficam um depois do outro, num caminho único. No <strong>paralelo</strong>, eles ficam lado a lado, cada um num caminho próprio entre os mesmos dois pontos.</p>
+      </div>
+      <div class="quiz-section" id="quiz1"></div>
+    </section>
+
+    <!-- ============ TÓPICO 2 ============ -->
+    <section class="topic" id="t2">
+      <div class="topic-header">
+        <span class="topic-num">02</span>
+        <h2>Associação em série</h2>
+      </div>
+      <div class="topic-body">
+        <p>Na <strong>associação em série</strong>, os resistores são ligados um em seguida do outro, de modo que só existe <em>um caminho</em> para a corrente. A carga que passa pelo primeiro é obrigada a passar pelo segundo e pelo terceiro, porque não tem para onde desviar.</p>
+
+        <figure class="fbd-figure">
+          <svg class="fig" data-avulso="associacao-resistores/18-ed-serie-2-4-6" viewBox="0 0 680 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Três resistores em série ligados a uma fonte de 12 volts. Os resistores têm 2, 4 e 6 ohms. Setas indicam a mesma corrente em todos os trechos do circuito, e embaixo de cada resistor aparece a tensão sobre ele: 2, 4 e 6 volts, que somam os 12 volts da fonte.">
+            <defs>
+              <marker id="as1-seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path class="fig-p-corrente" d="M0,0 L10,5 L0,10 z"/>
+              </marker>
+            </defs>
+
+            <text class="fig-tit" x="20" y="26">TRÊS RESISTORES EM SÉRIE</text>
+
+            <!-- fios -->
+            <path class="fig-fio-fino" d="M100,230 L100,100 L160,100"/>
+            <path class="fig-fio-fino" d="M220,100 L310,100"/>
+            <path class="fig-fio-fino" d="M370,100 L460,100"/>
+            <path class="fig-fio-fino" d="M520,100 L580,100 L580,230"/>
+            <path class="fig-fio-fino" d="M100,230 L320,230"/>
+            <path class="fig-fio-fino" d="M336,230 L580,230"/>
+
+            <!-- resistores -->
+            <path class="fig-zigue" d="M160,100 l5,-9 l10,18 l10,-18 l10,18 l10,-18 l10,18 l5,-9"/>
+            <path class="fig-zigue" d="M310,100 l5,-9 l10,18 l10,-18 l10,18 l10,-18 l10,18 l5,-9"/>
+            <path class="fig-zigue" d="M460,100 l5,-9 l10,18 l10,-18 l10,18 l10,-18 l10,18 l5,-9"/>
+
+            <text class="fig-m fig-med" x="190" y="132" text-anchor="middle">R<tspan dy="4" font-size="9">1</tspan><tspan dy="-4"> = 2 Ω</tspan></text>
+            <text class="fig-m fig-med" x="340" y="132" text-anchor="middle">R<tspan dy="4" font-size="9">2</tspan><tspan dy="-4"> = 4 Ω</tspan></text>
+            <text class="fig-m fig-med" x="490" y="132" text-anchor="middle">R<tspan dy="4" font-size="9">3</tspan><tspan dy="-4"> = 6 Ω</tspan></text>
+            <text class="fig-r-tensao fig-med" x="190" y="152" text-anchor="middle">U<tspan dy="4" font-size="9">1</tspan><tspan dy="-4"> = 2 V</tspan></text>
+            <text class="fig-r-tensao fig-med" x="340" y="152" text-anchor="middle">U<tspan dy="4" font-size="9">2</tspan><tspan dy="-4"> = 4 V</tspan></text>
+            <text class="fig-r-tensao fig-med" x="490" y="152" text-anchor="middle">U<tspan dy="4" font-size="9">3</tspan><tspan dy="-4"> = 6 V</tspan></text>
+
+            <!-- fonte -->
+            <path class="fig-polo" d="M320,212 L320,248"/>
+            <path class="fig-polo" d="M336,220 L336,240"/>
+            <text class="fig-r-tensao fig-med" x="328" y="272" text-anchor="middle">12 V</text>
+
+            <!-- a mesma corrente em todos os trechos -->
+            <path class="fig-v-corrente" d="M100,200 L100,150" marker-end="url(#as1-seta)"/>
+            <text class="fig-r-corrente fig-med" x="80" y="182">i</text>
+            <path class="fig-v-corrente" d="M236,78 L294,78" marker-end="url(#as1-seta)"/>
+            <text class="fig-r-corrente fig-med" x="265" y="68" text-anchor="middle">i</text>
+            <path class="fig-v-corrente" d="M386,78 L444,78" marker-end="url(#as1-seta)"/>
+            <text class="fig-r-corrente fig-med" x="415" y="68" text-anchor="middle">i</text>
+
+            <text class="fig-t-nota" x="20" y="300">Uma corrente só, de 1 A, passa pelos três. As tensões se somam: 2 + 4 + 6 = 12 V.</text>
+          </svg>
+          <figcaption><strong>Um caminho, uma corrente.</strong> Os três resistores são percorridos pela <span class="leg-corrente">mesma corrente</span>, porque a carga não tem por onde desviar. O que se divide entre eles é a <span class="leg-tensao">tensão</span> da fonte: cada coulomb entrega um pouco da energia em cada resistor do caminho.</figcaption>
+        </figure>
+
+        <p>Da figura saem as duas propriedades da série. A primeira é que a <strong>corrente é a mesma</strong> em todos os resistores. A segunda é que a <strong>tensão da fonte se divide</strong> entre eles, e a soma das partes devolve o total. É a mesma ideia de energia por carga: o coulomb recebe 12 J na fonte e entrega 2 J no primeiro resistor, 4 J no segundo e 6 J no terceiro.</p>
+
+        <p>Com essas duas propriedades e a Lei de Ohm, a resistência equivalente sai em três linhas. Vale acompanhar a dedução uma vez, porque é ela que explica por que a regra da série é uma soma.</p>
+
+        <div class="example-box">
+          <h4>De onde vem a soma</h4>
+          <p class="calc-line">A tensão total é a soma das partes: U = U<sub>1</sub> + U<sub>2</sub> + U<sub>3</sub></p>
+          <p class="calc-line">Cada parte segue a Lei de Ohm, com a mesma i: U = R<sub>1</sub>·i + R<sub>2</sub>·i + R<sub>3</sub>·i</p>
+          <p class="calc-line">Pondo i em evidência: U = (R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>) · i</p>
+          <p>Comparando com U = R<sub>eq</sub> · i, que é o que a fonte enxerga, o termo entre parênteses é a resistência equivalente.</p>
+        </div>
+
+        <div class="formula-box large">
+          <span class="formula-label">Resistência equivalente em série</span>
+          <span class="formula-tex big">R<sub>eq</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> + …</span>
+          <span class="formula-unit">Vale para qualquer número de resistores. Com n resistores iguais a R, a soma dá R<sub>eq</sub> = n · R.</span>
+        </div>
+
+        <div class="example-box">
+          <h4>O circuito da figura, resolvido</h4>
+          <p>Fonte de 12 V e resistores de 2 Ω, 4 Ω e 6 Ω em série.</p>
+          <p class="calc-line">R<sub>eq</sub> = 2 + 4 + 6 = <strong>12 Ω</strong></p>
+          <p class="calc-line">i = U / R<sub>eq</sub> = 12 / 12 = <strong>1 A</strong>, a mesma nos três</p>
+          <p class="calc-line">U<sub>1</sub> = 2 · 1 = 2 V  ·  U<sub>2</sub> = 4 · 1 = 4 V  ·  U<sub>3</sub> = 6 · 1 = 6 V</p>
+          <p>A conferência final é a soma: 2 + 4 + 6 = 12 V, que é a tensão da fonte. Se a soma não fechar, alguma conta está errada.</p>
+        </div>
+
+        <div class="highlight-box">
+          <span class="hb-icon">⚖️</span>
+          <p><strong>Na série, o maior resistor fica com a maior tensão.</strong> Como a corrente é a mesma para todos, U = R · i diz que a tensão de cada um é proporcional à sua resistência. O resistor de 6 Ω, que é o triplo do de 2 Ω, fica com o triplo da tensão. É esse o princípio do <em>divisor de tensão</em>, usado em eletrônica para obter, a partir de uma fonte, uma tensão menor que a dela.</p>
+        </div>
+
+        <p>Duas consequências práticas da série merecem atenção. A primeira é que <strong>R<sub>eq</sub> é maior que qualquer um dos resistores</strong>: acrescentar resistor em série sempre aumenta a resistência total e diminui a corrente. A segunda é que, se um dos resistores queima e abre o circuito, o caminho único se interrompe e <strong>todos param</strong>.</p>
+
+        <div class="highlight-box orange-hl">
+          <span class="hb-icon">🎄</span>
+          <p>Os pisca-piscas de Natal antigos eram ligados em série, e por isso uma única lâmpada queimada apagava o fio inteiro. Achar a culpada exigia testar lâmpada por lâmpada, numa fileira de cem, geralmente na véspera da ceia. Os modelos atuais têm um desvio dentro de cada lâmpada, que fecha o caminho quando o filamento rompe.</p>
+        </div>
+      </div>
+      <div class="quiz-section" id="quiz2"></div>
+    </section>
+
+    <!-- ============ TÓPICO 3 ============ -->
+    <section class="topic" id="t3">
+      <div class="topic-header">
+        <span class="topic-num">03</span>
+        <h2>Associação em paralelo</h2>
+      </div>
+      <div class="topic-body">
+        <p>Na <strong>associação em paralelo</strong>, os resistores são ligados entre os mesmos dois pontos, cada um num ramo próprio. A corrente que chega a esses pontos encontra vários caminhos e se divide entre eles. Os pontos em que o circuito se ramifica se chamam <strong>nós</strong>.</p>
+
+        <figure class="fbd-figure">
+          <svg class="fig" data-avulso="associacao-resistores/19-ed-paralelo-4-6-12" viewBox="0 0 680 340" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Três resistores em paralelo ligados a uma fonte de 12 volts. Os resistores têm 4, 6 e 12 ohms e estão em ramos separados entre os mesmos dois fios. A corrente total de 6 ampères sai da fonte e se divide nos nós em 3, 2 e 1 ampère. Todos os resistores ficam submetidos aos mesmos 12 volts.">
+            <defs>
+              <marker id="as2-seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path class="fig-p-corrente" d="M0,0 L10,5 L0,10 z"/>
+              </marker>
+            </defs>
+
+            <text class="fig-tit" x="20" y="26">TRÊS RESISTORES EM PARALELO</text>
+
+            <!-- trilhos de cima e de baixo -->
+            <path class="fig-fio-fino" d="M90,80 L540,80"/>
+            <path class="fig-fio-fino" d="M90,270 L540,270"/>
+
+            <!-- fonte, no ramo da esquerda -->
+            <path class="fig-fio-fino" d="M90,80 L90,160"/>
+            <path class="fig-polo" d="M70,160 L110,160"/>
+            <path class="fig-polo" d="M80,176 L100,176"/>
+            <path class="fig-fio-fino" d="M90,176 L90,270"/>
+            <text class="fig-r-tensao fig-med" x="62" y="172" text-anchor="end">12 V</text>
+
+            <!-- ramo 1 -->
+            <path class="fig-fio-fino" d="M260,80 L260,145"/>
+            <path class="fig-zigue" d="M260,145 l9,5 l-18,10 l18,10 l-18,10 l18,10 l-18,10 l9,5"/>
+            <path class="fig-fio-fino" d="M260,205 L260,270"/>
+            <!-- ramo 2 -->
+            <path class="fig-fio-fino" d="M400,80 L400,145"/>
+            <path class="fig-zigue" d="M400,145 l9,5 l-18,10 l18,10 l-18,10 l18,10 l-18,10 l9,5"/>
+            <path class="fig-fio-fino" d="M400,205 L400,270"/>
+            <!-- ramo 3 -->
+            <path class="fig-fio-fino" d="M540,80 L540,145"/>
+            <path class="fig-zigue" d="M540,145 l9,5 l-18,10 l18,10 l-18,10 l18,10 l-18,10 l9,5"/>
+            <path class="fig-fio-fino" d="M540,205 L540,270"/>
+
+            <!-- nós -->
+            <circle class="fig-no" cx="260" cy="80" r="4.5"/>
+            <circle class="fig-no" cx="400" cy="80" r="4.5"/>
+            <circle class="fig-no" cx="260" cy="270" r="4.5"/>
+            <circle class="fig-no" cx="400" cy="270" r="4.5"/>
+            <text class="fig-m-peq fig-peq" x="260" y="296" text-anchor="middle">nó</text>
+            <text class="fig-m-peq fig-peq" x="400" y="296" text-anchor="middle">nó</text>
+
+            <!-- corrente total -->
+            <path class="fig-v-corrente" d="M128,64 L212,64" marker-end="url(#as2-seta)"/>
+            <text class="fig-r-corrente fig-med" x="170" y="54" text-anchor="middle">i = 6 A</text>
+
+            <!-- correntes nos ramos -->
+            <path class="fig-v-corrente" d="M276,100 L276,136" marker-end="url(#as2-seta)"/>
+            <text class="fig-r-corrente fig-med" x="290" y="124">i<tspan dy="4" font-size="9">1</tspan><tspan dy="-4"> = 3 A</tspan></text>
+            <path class="fig-v-corrente" d="M416,100 L416,136" marker-end="url(#as2-seta)"/>
+            <text class="fig-r-corrente fig-med" x="430" y="124">i<tspan dy="4" font-size="9">2</tspan><tspan dy="-4"> = 2 A</tspan></text>
+            <path class="fig-v-corrente" d="M556,100 L556,136" marker-end="url(#as2-seta)"/>
+            <text class="fig-r-corrente fig-med" x="570" y="124">i<tspan dy="4" font-size="9">3</tspan><tspan dy="-4"> = 1 A</tspan></text>
+
+            <text class="fig-m fig-med" x="276" y="180">R<tspan dy="4" font-size="9">1</tspan><tspan dy="-4"> = 4 Ω</tspan></text>
+            <text class="fig-m fig-med" x="416" y="180">R<tspan dy="4" font-size="9">2</tspan><tspan dy="-4"> = 6 Ω</tspan></text>
+            <text class="fig-m fig-med" x="556" y="180">R<tspan dy="4" font-size="9">3</tspan><tspan dy="-4"> = 12 Ω</tspan></text>
+            <text class="fig-r-tensao fig-med" x="276" y="198">U = 12 V</text>
+            <text class="fig-r-tensao fig-med" x="416" y="198">U = 12 V</text>
+            <text class="fig-r-tensao fig-med" x="556" y="198">U = 12 V</text>
+
+            <text class="fig-t-nota" x="20" y="326">A mesma tensão em todos os ramos. As correntes se somam: 3 + 2 + 1 = 6 A.</text>
+          </svg>
+          <figcaption><strong>Vários caminhos, a mesma tensão.</strong> Cada ramo liga diretamente os dois fios que saem da fonte, e por isso todos recebem os mesmos <span class="leg-tensao">12 V</span>. O que se divide agora é a <span class="leg-corrente">corrente</span>: ela se reparte no nó de cima e se junta de novo no de baixo.</figcaption>
+        </figure>
+
+        <p>As propriedades do paralelo são o espelho das da série. A <strong>tensão é a mesma</strong> em todos os ramos, porque todos estão ligados aos mesmos dois pontos. A <strong>corrente total se divide</strong> entre os ramos, e a soma das partes devolve o total.</p>
+
+        <div class="highlight-box">
+          <span class="hb-icon">🚰</span>
+          <p><strong>Lei dos nós.</strong> A corrente que chega a um nó é igual à soma das correntes que saem dele. É a mesma ideia de que a corrente não se gasta, aplicada a uma bifurcação: a carga não se acumula no nó nem some dele, então tudo o que entra precisa sair por algum dos ramos. No nó de cima da figura entram 6 A e saem 3 A + 2 A + 1 A.</p>
+        </div>
+
+        <p>A dedução da resistência equivalente segue o mesmo caminho da série, trocando o papel da tensão pelo da corrente. Repare que agora é a corrente que se soma e a tensão que se repete.</p>
+
+        <div class="example-box">
+          <h4>De onde vem a soma dos inversos</h4>
+          <p class="calc-line">A corrente total é a soma das partes: i = i<sub>1</sub> + i<sub>2</sub> + i<sub>3</sub></p>
+          <p class="calc-line">Cada parte segue a Lei de Ohm, com a mesma U: i = U / R<sub>1</sub> + U / R<sub>2</sub> + U / R<sub>3</sub></p>
+          <p class="calc-line">Pondo U em evidência: i = U · (1 / R<sub>1</sub> + 1 / R<sub>2</sub> + 1 / R<sub>3</sub>)</p>
+          <p>Comparando com i = U / R<sub>eq</sub>, o termo entre parênteses é o inverso da resistência equivalente.</p>
+        </div>
+
+        <div class="formula-box large">
+          <span class="formula-label">Resistência equivalente em paralelo</span>
+          <span class="formula-tex big">1 / R<sub>eq</sub> = 1 / R<sub>1</sub> + 1 / R<sub>2</sub> + 1 / R<sub>3</sub> + …</span>
+          <span class="formula-unit">A conta dá o <strong>inverso</strong> de R<sub>eq</sub>. O erro mais comum é esquecer de inverter o resultado no final.</span>
+        </div>
+
+        <p>Dois casos particulares aparecem tanto que vale tê-los à mão, e os dois saem diretamente da fórmula geral.</p>
+
+        <table class="units-table" aria-label="Atalhos para o paralelo">
+          <thead>
+            <tr><th>Situação</th><th>Atalho</th><th>Exemplo</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Dois resistores</td><td class="val">R<sub>eq</sub> = (R<sub>1</sub> · R<sub>2</sub>) / (R<sub>1</sub> + R<sub>2</sub>)</td><td>4 Ω e 6 Ω: 24 / 10 = 2,4 Ω</td></tr>
+            <tr><td>n resistores iguais a R</td><td class="val">R<sub>eq</sub> = R / n</td><td>três de 30 Ω: 30 / 3 = 10 Ω</td></tr>
+          </tbody>
+        </table>
+
+        <div class="highlight-box orange-hl">
+          <span class="hb-icon">📉</span>
+          <p><strong>No paralelo, R<sub>eq</sub> é menor que o menor dos resistores.</strong> Parece estranho que acrescentar um resistor diminua a resistência, mas cada ramo novo é um caminho a mais para a corrente, e mais caminhos deixam passar mais carga por segundo. Na figura, o menor resistor tem 4 Ω e o conjunto equivale a 2 Ω. Essa regra serve de conferência: se o equivalente de um paralelo saiu maior que algum dos ramos, a conta está errada.</p>
+        </div>
+
+        <div class="example-box">
+          <h4>O circuito da figura, resolvido</h4>
+          <p>Fonte de 12 V e resistores de 4 Ω, 6 Ω e 12 Ω em paralelo.</p>
+          <p class="calc-line">1 / R<sub>eq</sub> = 1/4 + 1/6 + 1/12 = 3/12 + 2/12 + 1/12 = 6/12</p>
+          <p class="calc-line">R<sub>eq</sub> = 12 / 6 = <strong>2 Ω</strong></p>
+          <p class="calc-line">i<sub>1</sub> = 12 / 4 = 3 A  ·  i<sub>2</sub> = 12 / 6 = 2 A  ·  i<sub>3</sub> = 12 / 12 = 1 A</p>
+          <p class="calc-line">Corrente total: i = 12 / 2 = <strong>6 A</strong>, que confere com 3 + 2 + 1</p>
+          <p>Repare que o ramo de menor resistência levou a maior corrente. No paralelo, a corrente se divide na razão inversa das resistências.</p>
+        </div>
+
+        <div class="highlight-box">
+          <span class="hb-icon">🏠</span>
+          <p>A instalação elétrica de uma casa é toda em paralelo, e por boas razões. Cada tomada recebe os mesmos 127 V ou 220 V da rede, cada aparelho funciona independentemente dos outros, e desligar a geladeira não apaga a luz da sala. O preço é que cada aparelho ligado acrescenta um ramo, a R<sub>eq</sub> diminui e a corrente total no fio de entrada aumenta. Ligar chuveiro, forno e secador ao mesmo tempo é a receita para o disjuntor desarmar.</p>
+        </div>
+      </div>
+      <div class="quiz-section" id="quiz3"></div>
+    </section>
+
+    <!-- ============ TÓPICO 4 ============ -->
+    <section class="topic" id="t4">
+      <div class="topic-header">
+        <span class="topic-num">04</span>
+        <h2>Quem dissipa mais</h2>
+      </div>
+      <div class="topic-body">
+        <p>A pergunta clássica sobre associações é qual resistor esquenta mais, ou qual lâmpada brilha mais. A resposta não é a mesma na série e no paralelo, e o estudo de circuitos já deu a ferramenta para decidir: perguntar o que é comum aos componentes antes de escolher a fórmula da potência.</p>
+
+        <table class="units-table" aria-label="Potência na série e no paralelo">
+          <thead>
+            <tr><th>Associação</th><th>O que é comum</th><th>Fórmula útil</th><th>Quem dissipa mais</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Série</td><td>a corrente</td><td class="val">P = R · i²</td><td>o de <strong>maior</strong> resistência</td></tr>
+            <tr><td>Paralelo</td><td>a tensão</td><td class="val">P = U² / R</td><td>o de <strong>menor</strong> resistência</td></tr>
+          </tbody>
+        </table>
+
+        <p>As duas linhas parecem se contradizer, e não se contradizem. Na série, todos recebem a mesma corrente, e quem oferece mais resistência converte mais energia por segundo. No paralelo, todos recebem a mesma tensão, e quem oferece menos resistência deixa passar mais corrente, o que acaba pesando mais.</p>
+
+        <div class="example-box">
+          <h4>As duas lâmpadas</h4>
+          <p>Duas lâmpadas incandescentes, uma de 60 W e outra de 100 W, ambas feitas para 127 V. Supondo resistências constantes, qual brilha mais em cada ligação?</p>
+          <p class="calc-line">R<sub>60</sub> = U² / P = 127² / 60 ≈ <strong>269 Ω</strong>  ·  R<sub>100</sub> = 127² / 100 ≈ <strong>161 Ω</strong></p>
+          <p><strong>Em paralelo, na tomada:</strong> cada uma recebe os 127 V para os quais foi feita e dissipa a potência nominal. A de 100 W brilha mais, como diz a embalagem.</p>
+          <p><strong>Em série, na mesma tomada:</strong> a corrente é a mesma nas duas, e P = R · i² favorece a de maior resistência. A lâmpada de <strong>60 W brilha mais</strong> que a de 100 W, e as duas ficam abaixo do brilho normal.</p>
+        </div>
+
+        <div class="highlight-box orange-hl">
+          <span class="hb-icon">⚠️</span>
+          <p>Cabe perceber que a potência impressa na lâmpada não é uma propriedade fixa dela. Ela é a potência <em>na tensão nominal</em>. O que a lâmpada carrega consigo é a resistência; a potência depende de onde ela é ligada. Na prática, a resistência do filamento também muda com a temperatura, e é por isso que o enunciado precisou pedir resistências constantes.</p>
+        </div>
+
+        <p>Uma última conta fecha o tópico. A potência total fornecida pela fonte é sempre a <strong>soma das potências</strong> dos resistores, seja qual for a associação. A energia que cada coulomb recebe na fonte é toda entregue no caminho, e a potência total também pode ser calculada direto pelo equivalente: P = U · i, com a tensão da fonte e a corrente total.</p>
+      </div>
+      <div class="quiz-section" id="quiz4"></div>
+    </section>
+
+    <!-- ============ TÓPICO 5 ============ -->
+    <section class="topic" id="t5">
+      <div class="topic-header">
+        <span class="topic-num">05</span>
+        <h2>Associação mista</h2>
+      </div>
+      <div class="topic-body">
+        <p>Na <strong>associação mista</strong>, uma parte dos resistores está em série e outra em paralelo. Não há fórmula nova: o método é reconhecer, dentro do circuito, um trecho que seja só série ou só paralelo, trocá-lo pelo equivalente e repetir até sobrar um resistor só.</p>
+
+        <figure class="fbd-figure">
+          <svg class="fig" data-avulso="associacao-resistores/20-ed-mista-2-6-3" viewBox="0 0 720 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Redução de uma associação mista em dois painéis. À esquerda, uma fonte de 12 volts, um resistor de 2 ohms em série com um par de resistores de 6 e 3 ohms em paralelo, destacado por um retângulo tracejado. À direita, o mesmo circuito com o par em paralelo trocado por um único resistor de 2 ohms, de modo que restam dois resistores de 2 ohms em série, com resistência equivalente de 4 ohms.">
+            <!-- ============ PAINEL A — o circuito ============ -->
+            <text class="fig-tit" x="20" y="26">1. O CIRCUITO</text>
+
+            <path class="fig-fio-fino" d="M50,90 L50,165"/>
+            <path class="fig-polo" d="M30,165 L70,165"/>
+            <path class="fig-polo" d="M40,181 L60,181"/>
+            <path class="fig-fio-fino" d="M50,181 L50,240"/>
+            <text class="fig-r-tensao fig-med" x="78" y="178">12 V</text>
+
+            <path class="fig-fio-fino" d="M50,90 L95,90"/>
+            <path class="fig-zigue" d="M95,90 l5,-9 l10,18 l10,-18 l10,18 l10,-18 l10,18 l5,-9"/>
+            <path class="fig-fio-fino" d="M155,90 L200,90"/>
+            <text class="fig-m fig-med" x="125" y="118" text-anchor="middle">R<tspan dy="4" font-size="9">1</tspan><tspan dy="-4"> = 2 Ω</tspan></text>
+
+            <!-- o par em paralelo -->
+            <rect class="fig-caixa-guia" x="188" y="46" width="124" height="88" rx="6"/>
+            <path class="fig-fio-fino" d="M200,60 L200,120"/>
+            <path class="fig-fio-fino" d="M200,60 L220,60"/>
+            <path class="fig-zigue" d="M220,60 l5,-9 l10,18 l10,-18 l10,18 l10,-18 l10,18 l5,-9"/>
+            <path class="fig-fio-fino" d="M280,60 L300,60"/>
+            <path class="fig-fio-fino" d="M200,120 L220,120"/>
+            <path class="fig-zigue" d="M220,120 l5,-9 l10,18 l10,-18 l10,18 l10,-18 l10,18 l5,-9"/>
+            <path class="fig-fio-fino" d="M280,120 L300,120"/>
+            <path class="fig-fio-fino" d="M300,60 L300,120"/>
+            <circle class="fig-no" cx="200" cy="90" r="4"/>
+            <circle class="fig-no" cx="300" cy="90" r="4"/>
+            <text class="fig-m fig-med" x="250" y="38" text-anchor="middle">R<tspan dy="4" font-size="9">2</tspan><tspan dy="-4"> = 6 Ω</tspan></text>
+            <text class="fig-m fig-med" x="250" y="154" text-anchor="middle">R<tspan dy="4" font-size="9">3</tspan><tspan dy="-4"> = 3 Ω</tspan></text>
+
+            <path class="fig-fio-fino" d="M300,90 L320,90 L320,240 L50,240"/>
+
+            <text class="fig-r-tensao fig-med" x="185" y="274" text-anchor="middle">paralelo: 6 · 3 / (6 + 3) = 2 Ω</text>
+
+            <!-- divisor -->
+            <line class="fig-divisor" x1="360" y1="14" x2="360" y2="286"/>
+
+            <!-- ============ PAINEL B — o paralelo vira um só ============ -->
+            <text class="fig-tit-ok" x="392" y="26">2. O PARALELO VIRA UM SÓ</text>
+
+            <path class="fig-fio-fino" d="M410,90 L410,165"/>
+            <path class="fig-polo" d="M390,165 L430,165"/>
+            <path class="fig-polo" d="M400,181 L420,181"/>
+            <path class="fig-fio-fino" d="M410,181 L410,240"/>
+            <text class="fig-r-tensao fig-med" x="438" y="178">12 V</text>
+
+            <path class="fig-fio-fino" d="M410,90 L455,90"/>
+            <path class="fig-zigue" d="M455,90 l5,-9 l10,18 l10,-18 l10,18 l10,-18 l10,18 l5,-9"/>
+            <path class="fig-fio-fino" d="M515,90 L560,90"/>
+            <path class="fig-zigue-eq" d="M560,90 l5,-9 l10,18 l10,-18 l10,18 l10,-18 l10,18 l5,-9"/>
+            <path class="fig-fio-fino" d="M620,90 L680,90 L680,240 L410,240"/>
+            <text class="fig-m fig-med" x="485" y="118" text-anchor="middle">R<tspan dy="4" font-size="9">1</tspan><tspan dy="-4"> = 2 Ω</tspan></text>
+            <text class="fig-r-tensao fig-med" x="590" y="118" text-anchor="middle">R<tspan dy="4" font-size="9">p</tspan><tspan dy="-4"> = 2 Ω</tspan></text>
+
+            <text class="fig-r-tensao fig-med" x="545" y="274" text-anchor="middle">série: R<tspan dy="4" font-size="9">eq</tspan><tspan dy="-4"> = 2 + 2 = 4 Ω</tspan></text>
+          </svg>
+          <figcaption><strong>Um trecho de cada vez.</strong> O par de 6 Ω e 3 Ω, que está em paralelo, vira um resistor de 2 Ω. O circuito que sobra é uma série simples, que se resolve somando. A redução termina com um só resistor de 4 Ω ligado à fonte.</figcaption>
+        </figure>
+
+        <p>A redução dá a corrente total, mas o problema quase sempre pede mais que isso. Depois de chegar ao equivalente, o caminho é o inverso: voltar desenhando os circuitos anteriores e usar, em cada um, o que já foi descoberto.</p>
+
+        <div class="example-box">
+          <h4>O circuito da figura, ida e volta</h4>
+          <p><strong>Ida, reduzindo.</strong></p>
+          <p class="calc-line">Paralelo de 6 Ω e 3 Ω: R<sub>p</sub> = (6 · 3) / (6 + 3) = 18 / 9 = 2 Ω</p>
+          <p class="calc-line">Série com o de 2 Ω: R<sub>eq</sub> = 2 + 2 = <strong>4 Ω</strong></p>
+          <p class="calc-line">Corrente total: i = 12 / 4 = <strong>3 A</strong></p>
+          <p><strong>Volta, desfazendo.</strong></p>
+          <p class="calc-line">No circuito do painel 2, a corrente de 3 A passa pelos dois: U<sub>1</sub> = 2 · 3 = 6 V e U<sub>p</sub> = 2 · 3 = 6 V</p>
+          <p class="calc-line">No painel 1, os 6 V de R<sub>p</sub> são a tensão de cada ramo do paralelo: i<sub>2</sub> = 6 / 6 = 1 A e i<sub>3</sub> = 6 / 3 = 2 A</p>
+          <p>A conferência fecha duas vezes: 6 V + 6 V dão os 12 V da fonte, e 1 A + 2 A dão os 3 A que chegam ao nó.</p>
+        </div>
+
+        <div class="concept-card">
+          <h4>Roteiro para a associação mista</h4>
+          <ul>
+            <li><strong>1.</strong> Procure dois resistores que estejam <em>só</em> em série (um depois do outro, sem nó entre eles) ou <em>só</em> em paralelo (ligados aos mesmos dois nós).</li>
+            <li><strong>2.</strong> Troque o par pelo equivalente e redesenhe o circuito. Redesenhar não é perda de tempo: é o que evita o erro.</li>
+            <li><strong>3.</strong> Repita até sobrar um resistor e calcule a corrente total com U = R<sub>eq</sub> · i.</li>
+            <li><strong>4.</strong> Volte pelos desenhos: na série, a corrente se repete e dá a tensão de cada um; no paralelo, a tensão se repete e dá a corrente de cada ramo.</li>
+            <li><strong>5.</strong> Confira as somas: tensões ao longo de um caminho fecham a tensão da fonte, correntes que saem de um nó fecham a que entra.</li>
+          </ul>
+        </div>
+
+        <div class="highlight-box orange-hl">
+          <span class="hb-icon">🔍</span>
+          <p>O critério para reconhecer a série não é o desenho parecer uma fila. Dois resistores estão em série quando <strong>não há nó entre eles</strong>, de modo que a corrente de um é obrigatoriamente a do outro. Se entre os dois sai um fio para outro lugar, eles deixaram de estar em série, por mais alinhados que pareçam no papel.</p>
+        </div>
+      </div>
+      <div class="quiz-section" id="quiz5"></div>
+    </section>
+
+    <!-- ============ TÓPICO 6 ============ -->
+    <section class="topic" id="t6">
+      <div class="topic-header">
+        <span class="topic-num">06</span>
+        <h2>Medidores e curto-circuito</h2>
+      </div>
+      <div class="topic-body">
+        <p>Os dois aparelhos que medem grandezas elétricas são uma aplicação direta das regras de associação. Cada um é ligado de um jeito, e o jeito decorre do que ele precisa medir.</p>
+
+        <div class="analogy-grid">
+          <div class="analogy-card certo">
+            <h4>Amperímetro: em série</h4>
+            <ul>
+              <li>Mede a <strong>corrente</strong> que passa por um trecho.</li>
+              <li>Fica em série, porque é na série que a corrente é a mesma: ele precisa ser atravessado pela corrente que mede.</li>
+              <li>O ideal tem resistência <strong>nula</strong>, para não alterar a corrente que está medindo.</li>
+            </ul>
+            <span class="ac-eq">R ideal = 0</span>
+          </div>
+          <div class="analogy-card certo">
+            <h4>Voltímetro: em paralelo</h4>
+            <ul>
+              <li>Mede a <strong>tensão</strong> entre dois pontos.</li>
+              <li>Fica em paralelo, porque é no paralelo que a tensão é a mesma: as duas pontas vão nos dois pontos que se quer comparar.</li>
+              <li>O ideal tem resistência <strong>infinita</strong>, para não desviar corrente nenhuma do circuito.</li>
+            </ul>
+            <span class="ac-eq">R ideal → ∞</span>
+          </div>
+        </div>
+
+        <div class="highlight-box orange-hl">
+          <span class="hb-icon">💥</span>
+          <p>Trocar as ligações tem consequências opostas. Um voltímetro ideal posto em série interrompe o circuito, porque a resistência dele é enorme, e a corrente cai praticamente a zero. Um amperímetro posto em paralelo com a fonte é um caminho de resistência quase nula entre os polos, ou seja, um curto-circuito, e é o jeito mais rápido de queimar o fusível do multímetro.</p>
+        </div>
+
+        <p>Essa última situação se generaliza. Quando um <strong>fio ideal</strong> liga os dois terminais de um resistor, ele forma um paralelo entre o resistor e um caminho de resistência zero. A tensão entre os terminais vira zero, e com tensão zero o resistor não recebe corrente nenhuma. Diz-se que o resistor está <strong>em curto</strong>, e para efeito de cálculo ele pode ser apagado do desenho.</p>
+
+        <div class="example-box">
+          <h4>O resistor que some</h4>
+          <p>Uma fonte de 12 V alimenta dois resistores de 3 Ω em série. Um fio é ligado entre os terminais do segundo.</p>
+          <p class="calc-line">Antes do fio: R<sub>eq</sub> = 3 + 3 = 6 Ω  ·  i = 12 / 6 = <strong>2 A</strong></p>
+          <p class="calc-line">Com o fio: o segundo resistor sai do circuito, R<sub>eq</sub> = 3 Ω  ·  i = 12 / 3 = <strong>4 A</strong></p>
+          <p>A corrente dobrou, e o primeiro resistor passou a receber os 12 V inteiros. Por isso um curto parcial também é perigoso: ele não precisa zerar a resistência do circuito para sobrecarregar o que sobrou.</p>
+        </div>
+
+        <div class="highlight-box">
+          <span class="hb-icon">🧭</span>
+          <p>A corrente não "escolhe o caminho mais fácil" e abandona os outros, como às vezes se diz. Ela se divide entre todos os ramos na razão inversa das resistências. No curto, um dos ramos tem resistência zero, e a parcela que vai para o resistor ao lado é zero. É a regra do paralelo levada ao extremo, não uma regra diferente.</p>
+        </div>
+      </div>
+      <div class="quiz-section" id="quiz6"></div>
+    </section>
+
+    <!-- ============ TÓPICO 7 ============ -->
+    <section class="topic" id="t7">
+      <div class="topic-header">
+        <span class="topic-num">07</span>
+        <h2>Síntese</h2>
+      </div>
+      <div class="topic-body">
+        <table class="units-table" aria-label="Série e paralelo comparados">
+          <thead>
+            <tr><th>Critério</th><th>Série</th><th>Paralelo</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Caminhos para a corrente</td><td>um só</td><td>um por ramo</td></tr>
+            <tr><td>O que se repete</td><td class="val">a corrente i</td><td class="val">a tensão U</td></tr>
+            <tr><td>O que se divide</td><td>a tensão: U = U<sub>1</sub> + U<sub>2</sub> + …</td><td>a corrente: i = i<sub>1</sub> + i<sub>2</sub> + …</td></tr>
+            <tr><td>Resistência equivalente</td><td class="val">R<sub>eq</sub> = R<sub>1</sub> + R<sub>2</sub> + …</td><td class="val">1 / R<sub>eq</sub> = 1 / R<sub>1</sub> + 1 / R<sub>2</sub> + …</td></tr>
+            <tr><td>R<sub>eq</sub> comparada às partes</td><td>maior que a maior</td><td>menor que a menor</td></tr>
+            <tr><td>Quem dissipa mais</td><td>o de maior R</td><td>o de menor R</td></tr>
+            <tr><td>Se um componente queima</td><td>todos param</td><td>os outros seguem</td></tr>
+            <tr><td>Medidor que se liga assim</td><td>amperímetro</td><td>voltímetro</td></tr>
+            <tr><td>Exemplo cotidiano</td><td>pisca-pisca antigo</td><td>tomadas da casa</td></tr>
+          </tbody>
+        </table>
+
+        <div class="highlight-box">
+          <span class="hb-icon">🧭</span>
+          <p>Em resumo, a série e o paralelo são a mesma ideia vista de dois lados. Na série, a <strong>corrente se repete</strong> porque há um caminho só, e a tensão da fonte é repartida. No paralelo, a <strong>tensão se repete</strong> porque todos os ramos tocam os mesmos dois pontos, e a corrente é repartida. A associação mista não acrescenta regra: ela pede apenas que se reconheça, em cada trecho, qual das duas está valendo.</p>
+        </div>
+
+        <div class="highlight-box green-hl">
+          <span class="hb-icon">➡️</span>
+          <p><strong>O próximo passo.</strong> Os resistores convertem energia em calor e não guardam nada. O componente que guarda energia elétrica para devolvê-la depois é o capacitor, assunto do <a href="../ed_capacitores/index.html">estudo dirigido de capacitores</a>, que usa as regras deste estudo para resolver circuitos com capacitor e resistor juntos. Para praticar, a <a href="../../../listas/circuitos/lista_3_associacao_resistores.html">Lista 3 de associação de resistores</a> traz circuitos de todos os tipos.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PLACAR FINAL -->
+  <section class="score-section">
+    <div class="score-inner">
+      <h2>Seu Desempenho</h2>
+      <div class="score-display">
+        <span id="score-num">0</span>
+        <span class="score-sep">/</span>
+        <span id="score-total">0</span>
+      </div>
+      <p id="score-msg">Responda as questões para ver seu placar!</p>
+      <button class="reset-btn" id="resetAll">Reiniciar tudo</button>
+
+      <div class="report-name">
+        <label for="studentName" class="report-hint">Seu nome para o relatório (opcional):</label>
+        <input type="text" id="studentName" class="name-input" placeholder="Ex: João Silva" maxlength="60" autocomplete="off" />
+      </div>
+      <div class="report-actions">
+        <p class="report-hint">Salve ou compartilhe suas respostas:</p>
+        <div class="report-btns">
+          <button class="report-btn" id="downloadReportBtn">&#8595; Baixar .txt</button>
+          <button class="report-btn" id="copyReportBtn">&#128203; Copiar</button>
+          <button class="report-btn" id="emailReportBtn">&#9993; Enviar por e-mail</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Física · Ensino Médio · Associação de Resistores</p>
+  </footer>
+
+  <script src="quiz.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

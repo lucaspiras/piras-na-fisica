@@ -234,6 +234,9 @@
         --fig-erro:       #f87171;
         --fig-ohmico:     #4ade80;
         --fig-nohmico:    #fb923c;
+        --fig-pos:        #f87171;
+        --fig-neg:        #60a5fa;
+        --fig-dieletrico: #0c2a3d;
       }
     }
 
