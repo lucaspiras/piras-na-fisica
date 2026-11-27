@@ -1,14 +1,15 @@
 
-const supabaseUrl = 'https://vlihugczatpmnyjbdmqw.supabase.co';
+const supabaseUrl = 'https://zmbgprapzgvpnmbtrakp.supabase.co';
 
 const supabaseKey =
-  'sb_publishable__QOgJ-nSBouPG9kcbpjcAA_MrcVuNqX';
+  'sb_publishable_Zh1Kq8RsRjK1OUiGsVTVkw_AhkMK275';
 
 const { createClient } = supabase;
 
 const client = createClient(
   supabaseUrl,
-  supabaseKey
+  supabaseKey,
+  { db: { schema: 'site' } }
 );
 
 const form = document.getElementById('feedback-form');

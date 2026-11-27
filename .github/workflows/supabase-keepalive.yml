@@ -36,10 +36,9 @@ jobs:
       fail-fast: false # se um projeto falhar, os outros ainda são pingados
       matrix:
         include:
-          - nome: feedbacks
-            metodo: PATCH
-            url: "https://vlihugczatpmnyjbdmqw.supabase.co/rest/v1/keepalive?id=eq.1"
-            key: sb_publishable__QOgJ-nSBouPG9kcbpjcAA_MrcVuNqX
+          # O projeto de feedbacks e do quiz (vlihugczatpmnyjbdmqw) saiu daqui em
+          # 2026-11-27: o quiz e o feedback agora moram nos esquemas quiz e site
+          # do banco das gincanas, que a entrada "bolao" abaixo já mantém ativo.
           - nome: testes
             metodo: PATCH
             url: "https://ksxaxkqnooercwndpdut.supabase.co/rest/v1/keepalive?id=eq.1"
