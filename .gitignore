@@ -17,6 +17,9 @@ copa_do_mundo/gincana/perguntas.html
 # A REGRA SEGUE VALENDO POR PADRÃO, e cada exceção é nomeada uma a uma, para que
 # publicar um gabarito seja sempre uma decisão tomada e não um descuido.
 atividades/testes/**/gabarito_*.html
+# Gabarito de prova impressa (HTML e PDF), com ou sem o "_" na frente do nome.
+atividades/testes/**/_gabarito_*
+atividades/testes/**/gabarito_*.pdf
 
 # Exceção, decidida pelo Lucas em 10/10/2026: o gabarito da prova 3 discursiva vai ao
 # ar. A prova já foi aplicada, e a resolução comentada serve de material de estudo.

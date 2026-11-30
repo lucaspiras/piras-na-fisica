@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Prova Final de Física – Dinâmica: trabalho e energia (versão acessível)</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../img/icons/favicon-32.png">
+  <script src="../../../js/theme.js"></script>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <link rel="stylesheet" href="../prova.css">
+<!--
+  Versão para aluno cego, lida por leitor de tela (NVDA, JAWS, VoiceOver) ou linha braille.
+  Mesmas 20 questões e mesmo gabarito da prova impressa, na mesma ordem e com as mesmas letras.
+  Visual da prova de Leis de Newton (prova.css), mas sem marcação de resposta e sem banco:
+  a prova é em grupo de até 3, e o aluno combina as respostas com os colegas e as marca numa folha.
+
+  - Cada questão abre com um título de nível 2 ("Questão N de 20"): a tecla H salta entre elas.
+  - A figura aparece para quem enxerga (professor, ledor) e fica oculta do leitor de tela
+    (aria-hidden), porque a "Descrição da figura" logo abaixo traz tudo o que ela mostra.
+    Ler as duas seria repetir a mesma informação.
+  - Unidades e operações por extenso no texto ("metros por segundo", "vezes", "ao quadrado"):
+    o leitor de tela lê "m/s²" como "m barra s dois sobrescrito".
+  - Os SVGs são copiados da prova impressa por script; ao corrigir a prova impressa,
+    corrigir aqui também.
+-->
+<style>
+  /* Título da questão: o .question-number de prova.css, agora como h2 para a navegação. */
+  h2.question-number { margin: 0 0 .55rem; line-height: 1.3; font-family: inherit; }
+
+  /* Alternativa sem botão de marcar: mesma caixa da prova de Newton, sem cursor de clique. */
+  .option-item .option-row {
+    display: flex; align-items: flex-start; gap: .8rem;
+    background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px;
+    padding: .8rem 1.05rem; font-size: .98rem; line-height: 1.55;
+  }
+
+  .instructions-box h3 {
+    font-size: .9rem; color: var(--prova-cor); margin: 1rem 0 .4rem;
+    text-transform: uppercase; letter-spacing: .08em;
+  }
+
+  /* Figuras: o desenho da prova impressa, centrado e sem esticar. */
+  .graph-figure { padding: .75rem; }
+  .graph-figure svg { max-width: 520px; margin: 0 auto; }
+
+  .indice-questoes ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .indice-questoes a {
+    display: inline-block; min-width: 2.6rem; text-align: center; padding: .3rem .5rem;
+    border: 1.5px solid var(--border); border-radius: 8px; color: var(--prova-cor);
+    font-weight: 700; text-decoration: none;
+  }
+  .indice-questoes a:hover, .indice-questoes a:focus-visible {
+    border-color: var(--prova-foco); outline: 3px solid var(--prova-foco); outline-offset: 1px;
+  }
+  .fim-prova { text-align: center; font-weight: 700; color: var(--prova-cor); margin-top: 2rem; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Ir para o conteúdo da prova</a>
+
+<div id="header"></div>
+
+<main id="main-content">
+
+<div class="prova-hero">
+    <h1>Prova Final de Física</h1>
+    <p class="header-subtitle">Dinâmica: trabalho, energia mecânica e conservação. Versão acessível.</p>
+</div>
+
+<div class="exam-info-box" role="region" aria-label="Informações da prova">
+  <dl class="exam-info-grid">
+    <div class="exam-info-item">
+      <dt>Disciplina</dt>
+      <dd>Física I</dd>
+    </div>
+    <div class="exam-info-item">
+      <dt>Questões</dt>
+      <dd>20</dd>
+    </div>
+    <div class="exam-info-item conteudos">
+      <dt>Conteúdos cobrados</dt>
+      <dd>
+        <div class="conteudo-tags">
+          <span>Trabalho de uma força</span>
+          <span>Teorema trabalho-energia</span>
+          <span>Energia cinética</span>
+          <span>Energia potencial gravitacional</span>
+          <span>Conservação da energia mecânica</span>
+          <span>Energia dissipada</span>
+        </div>
+      </dd>
+    </div>
+  </dl>
+</div>
+
+<div class="instructions-box" role="region" aria-labelledby="instrucoes-titulo">
+  <h2 id="instrucoes-titulo">Instruções de acessibilidade</h2>
+  <ul>
+    <li>A prova tem <strong>20 questões</strong> de múltipla escolha, todas com o mesmo peso. Cada questão tem cinco alternativas, de A até E, e apenas uma é correta.</li>
+    <li>A prova é feita em <strong>grupo de até 3 pessoas</strong>. Combine com os colegas do grupo a resposta de cada questão e marque a letra escolhida numa folha. Nada é marcado nesta página.</li>
+    <li>Cada questão começa com um título "Questão" seguido do número. Pela tecla <strong>H</strong>, o leitor de tela salta de uma questão para a seguinte.</li>
+    <li>As figuras estão descritas em texto, num quadro que começa com "Descrição da figura", logo abaixo do enunciado.</li>
+    <li>O uso de equipamentos eletrônicos é permitido <strong>conforme o combinado com o professor</strong>. Todas as contas fecham em números simples.</li>
+  </ul>
+
+  <h3>Dados</h3>
+  <ul>
+    <li>Aceleração da gravidade: <strong>g</strong> igual a 10 metros por segundo ao quadrado.</li>
+    <li>Seno de 30 graus igual a um meio. Cosseno de 30 graus igual a raiz de 3, dividida por 2.</li>
+    <li>Seno de 37 graus igual a 0,6. Cosseno de 37 graus igual a 0,8.</li>
+    <li>A resistência do ar é desprezada, salvo indicação em contrário.</li>
+  </ul>
+
+  <h3>Fórmulas</h3>
+  <ul>
+    <li>Trabalho de uma força: <strong>W</strong> igual a <strong>F</strong> vezes <strong>d</strong> vezes o cosseno de <strong>teta</strong>, em que teta é o ângulo entre a força e o deslocamento.</li>
+    <li>Teorema trabalho-energia: o trabalho total é igual à variação da energia cinética.</li>
+    <li>Energia cinética: <strong>Ec</strong> igual a <strong>m</strong> vezes <strong>v</strong> ao quadrado, dividido por 2.</li>
+    <li>Energia potencial gravitacional: <strong>Epg</strong> igual a <strong>m</strong> vezes <strong>g</strong> vezes <strong>h</strong>.</li>
+    <li>Energia mecânica: <strong>Em</strong> igual a <strong>Ec</strong> mais <strong>Epg</strong>.</li>
+  </ul>
+</div>
+
+<nav class="question-card indice-questoes" aria-labelledby="indice-titulo">
+  <h2 id="indice-titulo" class="question-number">Índice das questões</h2>
+  <ul>
+    <li><a href="#q1" aria-label="Questão 1">1</a></li><li><a href="#q2" aria-label="Questão 2">2</a></li><li><a href="#q3" aria-label="Questão 3">3</a></li><li><a href="#q4" aria-label="Questão 4">4</a></li><li><a href="#q5" aria-label="Questão 5">5</a></li>
+    <li><a href="#q6" aria-label="Questão 6">6</a></li><li><a href="#q7" aria-label="Questão 7">7</a></li><li><a href="#q8" aria-label="Questão 8">8</a></li><li><a href="#q9" aria-label="Questão 9">9</a></li><li><a href="#q10" aria-label="Questão 10">10</a></li>
+    <li><a href="#q11" aria-label="Questão 11">11</a></li><li><a href="#q12" aria-label="Questão 12">12</a></li><li><a href="#q13" aria-label="Questão 13">13</a></li><li><a href="#q14" aria-label="Questão 14">14</a></li><li><a href="#q15" aria-label="Questão 15">15</a></li>
+    <li><a href="#q16" aria-label="Questão 16">16</a></li><li><a href="#q17" aria-label="Questão 17">17</a></li><li><a href="#q18" aria-label="Questão 18">18</a></li><li><a href="#q19" aria-label="Questão 19">19</a></li><li><a href="#q20" aria-label="Questão 20">20</a></li>
+  </ul>
+</nav>
+
+    <!-- Q1 -->
+    <section class="question-card" aria-labelledby="q1">
+      <h2 class="question-number" id="q1">Questão 1 de 20</h2>
+      <div class="question-text">OBFEP 2018, adaptada. Qual das associações entre um fenômeno do dia a dia e a transformação de energia que ocorre nele está <strong>INCORRETA</strong>?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">Ao esfregar as mãos uma na outra, energia cinética se transforma em energia térmica.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">Ao subir uma escada, a energia química dos músculos se transforma em energia potencial gravitacional, além de energia térmica.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">Numa pedra que cai do alto de um prédio, energia potencial gravitacional se transforma em energia cinética.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">Na queima do gás de cozinha, energia química se transforma em energia térmica.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">Num ventilador ligado, a energia cinética das pás se transforma em energia elétrica.</span></div></li>
+      </ul>
+    </section>
+
+    <!-- Q2 -->
+    <section class="question-card" aria-labelledby="q2">
+      <h2 class="question-number" id="q2">Questão 2 de 20</h2>
+      <div class="question-text">Considere as quatro afirmações sobre o trabalho de uma força:<ul class="afirmacoes"><li>Afirmação I. Enquanto uma bola lançada para cima sobe, o trabalho do peso sobre ela é negativo.</li><li>Afirmação II. A força normal sobre um carro que anda numa pista horizontal realiza trabalho positivo.</li><li>Afirmação III. Num carro que freia até parar, a força de atrito realiza trabalho negativo.</li><li>Afirmação IV. Uma pessoa que segura parada uma mala de 10 quilogramas durante 2 minutos realiza trabalho sobre a mala.</li></ul>Estão <strong>CORRETAS</strong> apenas as afirmações:</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">I e II.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">I e III.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">II e IV.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">I, III e IV.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">III.</span></div></li>
+      </ul>
+    </section>
+
+    <!-- Q3 -->
+    <section class="question-card" aria-labelledby="q3">
+      <h2 class="question-number" id="q3">Questão 3 de 20</h2>
+      <div class="question-text">Dois carrinhos, A e B, andam numa pista reta e horizontal. O carrinho B tem o dobro da massa do carrinho A e metade da velocidade dele. A energia cinética do carrinho A vale 100 joules. Qual é a energia cinética do carrinho B?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">100 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">200 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">400 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">50 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">25 joules.</span></div></li>
+      </ul>
+    </section>
+
+    <!-- Q4 -->
+    <section class="question-card" aria-labelledby="q4">
+      <h2 class="question-number" id="q4">Questão 4 de 20</h2>
+      <div class="question-text">Um livro de 2 quilogramas está numa estante, a 1,8 metro do chão. Ao lado, há uma mesa de 0,8 metro de altura. Quais são as energias potenciais gravitacionais do livro tomando como nível zero, respectivamente, o chão e o tampo da mesa?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">36 joules e 16 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">18 joules e 8 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">36 joules e 20 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">36 joules e 36 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">20 joules e 36 joules.</span></div></li>
+      </ul>
+    </section>
+
+    <!-- Q5 -->
+    <section class="question-card" aria-labelledby="q5">
+      <h2 class="question-number" id="q5">Questão 5 de 20</h2>
+      <div class="question-text">Uma caixa é arrastada por 8 metros sobre um piso horizontal por uma força <strong>F</strong> de 50 newtons, inclinada 37 graus acima da horizontal, como mostra a figura. A força de atrito sobre a caixa vale 25 newtons. Qual é o trabalho total realizado sobre a caixa nesse deslocamento?</div>
+      <div class="graph-figure" aria-hidden="true"><svg viewBox="0 0 440 205" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="s-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+ <line x1="20" y1="160" x2="420" y2="160" stroke="#111" stroke-width="2.5"/><path d="M30,160 L19,173 M56,160 L45,173 M82,160 L71,173 M108,160 L97,173 M134,160 L123,173 M160,160 L149,173 M186,160 L175,173 M212,160 L201,173 M238,160 L227,173 M264,160 L253,173 M290,160 L279,173 M316,160 L305,173 M342,160 L331,173 M368,160 L357,173 M394,160 L383,173" stroke="#111" stroke-width="1.6" fill="none" opacity=".7"/>
+ <rect x="150" y="105" width="90" height="55" rx="3" fill="#f2f2f2" stroke="#111" stroke-width="2"/>
+ <line x1="240" y1="132" x2="336" y2="60" stroke="#111" stroke-width="3" marker-end="url(#s-3)"/>
+ <line x1="240" y1="132" x2="335" y2="132" stroke="#111" stroke-width="1.4" stroke-dasharray="5 4"/>
+ <path d="M282,132 A42,42 0 0,0 273.6,106.8" fill="none" stroke="#111" stroke-width="1.8"/>
+ <text x="288" y="125" font-size="14" font-weight="700" fill="#111">37°</text>
+ <text x="300" y="52" font-size="14" font-weight="700" fill="#111">F = 50 N</text>
+ <line x1="150" y1="150" x2="84" y2="150" stroke="#111" stroke-width="3" marker-end="url(#s-3)"/>
+ <text x="40" y="138" font-size="14" font-weight="700" fill="#111">F<tspan dy="4" font-size="10">at</tspan><tspan dy="-4"> = 25 N</tspan></text>
+ <text x="20" y="195" font-size="13" font-weight="700" fill="#111">piso horizontal · deslocamento de 8 m para a direita</text></svg></div>
+      <div class="graphic-notice" role="note" aria-label="Descrição da figura da questão 5">
+        <strong>Descrição da figura:</strong><br>
+        A caixa está apoiada no piso horizontal e se desloca 8 metros para a direita. A força <strong>F</strong>, de 50 newtons, puxa a caixa para a direita e para cima, formando 37 graus com a horizontal. A força de atrito, de 25 newtons, aponta para a esquerda, na horizontal.
+      </div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">400 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">320 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">520 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">120 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">200 joules.</span></div></li>
+      </ul>
+    </section>
+
+    <!-- Q6 -->
+    <section class="question-card" aria-labelledby="q6">
+      <h2 class="question-number" id="q6">Questão 6 de 20</h2>
+      <div class="question-text">A força que age sobre um corpo, sempre na direção e no sentido do deslocamento, varia com a posição <strong>s</strong> como mostra o gráfico. Qual é o trabalho realizado por essa força nos 8 metros de percurso?</div>
+      <div class="graph-figure" aria-hidden="true"><svg viewBox="0 0 440 210" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="s-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+ <polygon points="60,170 60,50 220,50 380,170" fill="#e4e4e4"/>
+ <line x1="60" y1="170" x2="412" y2="170" stroke="#111" stroke-width="2" marker-end="url(#s-4)"/>
+ <line x1="60" y1="170" x2="60" y2="22" stroke="#111" stroke-width="2" marker-end="url(#s-4)"/>
+ <polyline points="60,50 220,50 380,170" fill="none" stroke="#111" stroke-width="3"/>
+ <line x1="220" y1="50" x2="220" y2="170" stroke="#111" stroke-width="1.3" stroke-dasharray="5 4"/>
+ <g font-size="13" font-weight="700" fill="#111" text-anchor="middle">
+  <text x="60" y="188">0</text><text x="140" y="188">2</text><text x="220" y="188">4</text>
+  <text x="300" y="188">6</text><text x="380" y="188">8</text></g>
+ <path d="M140,170 v5 M220,170 v5 M300,170 v5 M380,170 v5 M55,110 h5 M55,50 h5" stroke="#111" stroke-width="1.6"/>
+ <g font-size="13" font-weight="700" fill="#111" text-anchor="end"><text x="50" y="115">5</text><text x="50" y="55">10</text></g>
+ <text x="70" y="30" font-size="14" font-weight="700" fill="#111">F (N)</text>
+ <text x="430" y="200" font-size="14" font-weight="700" fill="#111" text-anchor="end">s (m)</text></svg></div>
+      <div class="graphic-notice" role="note" aria-label="Descrição da figura da questão 6">
+        <strong>Descrição da figura:</strong><br>
+        Gráfico da força <strong>F</strong>, em newtons, no eixo vertical, em função da posição <strong>s</strong>, em metros, no eixo horizontal. Da posição zero até a posição 4 metros, a força é constante e vale 10 newtons. Da posição 4 metros até a posição 8 metros, a força diminui de modo uniforme, em linha reta, de 10 newtons até zero. A região entre o gráfico e o eixo horizontal está sombreada.
+      </div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">80 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">40 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">60 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">20 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">120 joules.</span></div></li>
+      </ul>
+    </section>
+
+    <!-- Q7 -->
+    <section class="question-card" aria-labelledby="q7">
+      <h2 class="question-number" id="q7">Questão 7 de 20</h2>
+      <div class="question-text">Uma caixa está apoiada no piso de um elevador que sobe com velocidade constante. Complete a frase: "Nesse trecho da subida, o trabalho do peso sobre a caixa é (primeira lacuna) e o trabalho total realizado sobre ela é (segunda lacuna)." Qual alternativa preenche corretamente as lacunas, na ordem em que aparecem?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">nulo; nulo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">positivo; positivo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">negativo; negativo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">positivo; nulo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">negativo; nulo.</span></div></li>
+      </ul>
+    </section>
+
+    <!-- Q8 -->
+    <section class="question-card" aria-labelledby="q8">
+      <h2 class="question-number" id="q8">Questão 8 de 20</h2>
+      <div class="question-text">Um carro de 800 quilogramas, a 20 metros por segundo, freia em linha reta até parar, percorrendo 40 metros. Durante a frenagem, a única força que age sobre o carro na direção do movimento é o atrito. Qual é o módulo da força de atrito média durante a frenagem? E, com a mesma força de frenagem, que distância o carro percorreria até parar se estivesse a 40 metros por segundo?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">4000 newtons e 160 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">4000 newtons e 80 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">8000 newtons e 80 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">2000 newtons e 160 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">400 newtons e 40 metros.</span></div></li>
+      </ul>
+    </section>
+
+    <!-- Q9 -->
+    <section class="question-card" aria-labelledby="q9">
+      <h2 class="question-number" id="q9">Questão 9 de 20</h2>
+      <div class="question-text">Um carro de 1000 quilogramas parte do repouso e atinge 20 metros por segundo em 5 segundos, numa pista reta e horizontal, com aceleração constante. Quais são, respectivamente, o módulo da força resultante sobre o carro e o trabalho realizado por ela nesse intervalo?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">4000 newtons e 1,0 vezes 10 elevado a 5 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">4000 newtons e 2,0 vezes 10 elevado a 5 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">20 mil newtons e 2,0 vezes 10 elevado a 5 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">2000 newtons e 1,0 vezes 10 elevado a 5 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">4000 newtons e 4,0 vezes 10 elevado a 5 joules.</span></div></li>
+      </ul>
+    </section>
+
+    <!-- Q10 -->
+    <section class="question-card" aria-labelledby="q10">
+      <h2 class="question-number" id="q10">Questão 10 de 20</h2>
+      <div class="question-text">UFRGS 2018. A figura mostra três trajetórias, chamadas 1, 2 e 3, pelas quais um corpo de massa <strong>m</strong>, no campo gravitacional terrestre, é levado da posição inicial i para a posição final f, mais abaixo. Sejam <strong>W1</strong>, <strong>W2</strong> e <strong>W3</strong>, respectivamente, os trabalhos realizados pela força gravitacional nas três trajetórias. Qual alternativa relaciona corretamente esses trabalhos?</div>
+      <div class="graph-figure" aria-hidden="true"><svg viewBox="0 0 440 220" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="s-10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+ <line x1="80" y1="80" x2="360" y2="190" stroke="#111" stroke-width="2.5"/>
+ <polyline points="80,80 80,190 360,190" fill="none" stroke="#111" stroke-width="2.5" stroke-dasharray="9 6"/>
+ <path d="M80,80 C130,-10 300,0 360,190" fill="none" stroke="#111" stroke-width="2.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+ <circle cx="80" cy="80" r="5" fill="#111"/><circle cx="360" cy="190" r="5" fill="#111"/>
+ <text x="62" y="76" font-size="14" font-weight="700" fill="#111">i</text><text x="370" y="186" font-size="14" font-weight="700" fill="#111">f</text>
+ <text x="236" y="128" font-size="14" font-weight="700" fill="#111">1</text><text x="62" y="145" font-size="14" font-weight="700" fill="#111">2</text><text x="212" y="22" font-size="14" font-weight="700" fill="#111">3</text>
+ <line x1="415" y1="60" x2="415" y2="112" stroke="#111" stroke-width="2.5" marker-end="url(#s-10)"/>
+ <text x="423" y="92" font-size="14" font-weight="700" fill="#111">g</text></svg></div>
+      <div class="graphic-notice" role="note" aria-label="Descrição da figura da questão 10">
+        <strong>Descrição da figura:</strong><br>
+        O ponto i está no alto, à esquerda, e o ponto f está mais abaixo, à direita. A gravidade aponta para baixo. A trajetória 1 é uma linha reta inclinada de i até f. A trajetória 2 desce na vertical a partir de i até a altura de f e depois segue na horizontal até f. A trajetória 3 é uma curva que primeiro sobe acima de i e depois desce até f.
+      </div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label"><strong>W1</strong> igual a <strong>W2</strong>, igual a <strong>W3</strong>.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label"><strong>W1</strong> menor que <strong>W2</strong>, menor que <strong>W3</strong>.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label"><strong>W1</strong> menor que <strong>W2</strong>, e <strong>W2</strong> igual a <strong>W3</strong>.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label"><strong>W1</strong> igual a <strong>W2</strong>, e <strong>W2</strong> maior que <strong>W3</strong>.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label"><strong>W1</strong> maior que <strong>W2</strong>, maior que <strong>W3</strong>.</span></div></li>
+      </ul>
+    </section>
+
+    <!-- Q11 -->
+    <section class="question-card" aria-labelledby="q11">
+      <h2 class="question-number" id="q11">Questão 11 de 20</h2>
+      <div class="question-text">UFRGS 2012. Um objeto, com massa de 1,0 quilograma, é lançado, a partir do solo, com energia mecânica de 20 joules. Quando o objeto atinge a altura máxima, sua energia potencial gravitacional relativa ao solo é de 7,5 joules. Desprezando-se a resistência do ar, a velocidade desse objeto no ponto mais alto de sua trajetória é:</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">zero.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">2,5 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">5,0 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">12,5 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">25,0 metros por segundo.</span></div></li>
+      </ul>
+    </section>
+
+    <!-- Q12 -->
+    <section class="question-card" aria-labelledby="q12">
+      <h2 class="question-number" id="q12">Questão 12 de 20</h2>
+      <div class="question-text">Um carrinho de 200 quilogramas parte do repouso no ponto A da montanha-russa da figura. Despreze o atrito e a resistência do ar. Quais são, respectivamente, as velocidades do carrinho nos pontos B e C?</div>
+      <div class="graph-figure" aria-hidden="true"><svg viewBox="0 0 440 240" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="s-12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+ <line x1="10" y1="210" x2="430" y2="210" stroke="#111" stroke-width="2.5"/><path d="M20,210 L9,223 M46,210 L35,223 M72,210 L61,223 M98,210 L87,223 M124,210 L113,223 M150,210 L139,223 M176,210 L165,223 M202,210 L191,223 M228,210 L217,223 M254,210 L243,223 M280,210 L269,223 M306,210 L295,223 M332,210 L321,223 M358,210 L347,223 M384,210 L373,223 M410,210 L399,223" stroke="#111" stroke-width="1.6" fill="none" opacity=".7"/>
+ <path d="M20,50 L60,50 C115,50 125,210 180,210 C235,210 250,90 295,90 C340,90 360,180 425,180" fill="none" stroke="#111" stroke-width="3"/>
+ <rect x="30" y="36" width="26" height="14" rx="3" fill="#dadada" stroke="#111" stroke-width="2"/>
+ <line x1="64" y1="50" x2="64" y2="210" stroke="#111" stroke-width="1.3" stroke-dasharray="5 4"/>
+ <line x1="295" y1="90" x2="295" y2="210" stroke="#111" stroke-width="1.3" stroke-dasharray="5 4"/>
+ <text x="36" y="28" font-size="14" font-weight="700" fill="#111">A</text><text x="174" y="200" font-size="14" font-weight="700" fill="#111">B</text><text x="289" y="80" font-size="14" font-weight="700" fill="#111">C</text>
+ <text x="70" y="150" font-size="14" font-weight="700" fill="#111">20 m</text><text x="301" y="165" font-size="14" font-weight="700" fill="#111">15 m</text></svg></div>
+      <div class="graphic-notice" role="note" aria-label="Descrição da figura da questão 12">
+        <strong>Descrição da figura:</strong><br>
+        O ponto A, de onde o carrinho parte, está a 20 metros do chão. A pista desce até o ponto B, no nível do chão, e depois sobe até o ponto C, no alto de uma segunda elevação, a 15 metros do chão.
+      </div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">20 metros por segundo e 10 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">10 metros por segundo e 5 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">400 metros por segundo e 100 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">20 metros por segundo e 5 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">20 metros por segundo e 17 metros por segundo.</span></div></li>
+      </ul>
+    </section>
+
+    <!-- Q13 -->
+    <section class="question-card" aria-labelledby="q13">
+      <h2 class="question-number" id="q13">Questão 13 de 20</h2>
+      <div class="question-text">Um guindaste ergue uma caixa de 50 quilogramas desde o chão até 12 metros de altura, com velocidade constante durante toda a subida. Qual é o trabalho realizado pela força do cabo sobre a caixa nessa subida?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">zero.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">menos 6000 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">6000 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">600 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">60 mil joules.</span></div></li>
+      </ul>
+    </section>
+
+    <!-- Q14 -->
+    <section class="question-card" aria-labelledby="q14">
+      <h2 class="question-number" id="q14">Questão 14 de 20</h2>
+      <div class="question-text">Uma bolinha rola sobre uma mesa de 0,8 metro de altura e deixa a borda com velocidade horizontal de 3 metros por segundo. Despreze a resistência do ar. Quais são, respectivamente, a distância horizontal entre a borda da mesa e o ponto em que a bolinha toca o chão, e o módulo da velocidade dela nesse instante?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">1,2 metro e 7 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">2,4 metros e 5 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">1,2 metro e 4 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">1,2 metro e 5 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">0,4 metro e 3 metros por segundo.</span></div></li>
+      </ul>
+    </section>
+
+    <!-- Q15 -->
+    <section class="question-card" aria-labelledby="q15">
+      <h2 class="question-number" id="q15">Questão 15 de 20</h2>
+      <div class="question-text">Uma bola de 0,5 quilograma é solta do repouso de uma janela a 20 metros do chão. Despreze a resistência do ar e tome o chão como nível zero da energia potencial gravitacional. Em que altura a energia cinética da bola se iguala à energia potencial gravitacional dela, e quanto vale a energia cinética nesse ponto?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">10 metros e 100 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">5 metros e 50 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">20 metros e zero.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">15 metros e 25 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">10 metros e 50 joules.</span></div></li>
+      </ul>
+    </section>
+
+    <!-- Q16 -->
+    <section class="question-card" aria-labelledby="q16">
+      <h2 class="question-number" id="q16">Questão 16 de 20</h2>
+      <div class="question-text">Um bloco é solto do repouso no alto de uma rampa sem atrito, inclinada 30 graus com a horizontal, 5 metros acima da base, como mostra a figura. Quais são, respectivamente, o módulo da aceleração do bloco na descida e a velocidade com que ele chega à base?</div>
+      <div class="graph-figure" aria-hidden="true"><svg viewBox="0 0 440 260" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="s-15" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+ <polygon points="40,220 360,220 360,36" fill="#fafafa" stroke="#111" stroke-width="2.5"/><path d="M50,220 L39,233 M76,220 L65,233 M102,220 L91,233 M128,220 L117,233 M154,220 L143,233 M180,220 L169,233 M206,220 L195,233 M232,220 L221,233 M258,220 L247,233 M284,220 L273,233 M310,220 L299,233 M336,220 L325,233 M362,220 L351,233" stroke="#111" stroke-width="1.6" fill="none" opacity=".7"/>
+ <path d="M100,220 A60,60 0 0,0 92,190" fill="none" stroke="#111" stroke-width="1.8"/>
+ <text x="106" y="213" font-size="14" font-weight="700" fill="#111">30°</text>
+ <g transform="translate(318,60.2) rotate(-30)"><rect x="-38" y="-26" width="46" height="26" rx="3" fill="#f2f2f2" stroke="#111" stroke-width="2"/></g>
+ <line x1="362" y1="36" x2="398" y2="36" stroke="#111" stroke-width="1.2" stroke-dasharray="4 3"/>
+ <line x1="390" y1="40" x2="390" y2="216" stroke="#111" stroke-width="1.8" marker-start="url(#s-15)" marker-end="url(#s-15)"/>
+ <text x="397" y="133" font-size="14" font-weight="700" fill="#111">5 m</text>
+ <text x="40" y="252" font-size="13" font-weight="700" fill="#111">rampa sem atrito</text></svg></div>
+      <div class="graphic-notice" role="note" aria-label="Descrição da figura da questão 16">
+        <strong>Descrição da figura:</strong><br>
+        Uma rampa em forma de triângulo retângulo, apoiada no chão. A face inclinada forma 30 graus com a horizontal e sobe da esquerda para a direita. O bloco está parado no alto da rampa, que fica 5 metros acima da base. A rampa não tem atrito.
+      </div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">10 metros por segundo ao quadrado e 10 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">5 metros por segundo ao quadrado e 10 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">5 metros por segundo ao quadrado e 5 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">5 vezes raiz de 3 metros por segundo ao quadrado e 10 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">5 metros por segundo ao quadrado e 100 metros por segundo.</span></div></li>
+      </ul>
+    </section>
+
+    <!-- Q17 -->
+    <section class="question-card" aria-labelledby="q17">
+      <h2 class="question-number" id="q17">Questão 17 de 20</h2>
+      <div class="question-text">Um bloco de 5 quilogramas é lançado a 6 metros por segundo sobre um piso horizontal. O coeficiente de atrito cinético entre o bloco e o piso vale 0,3. Que distância o bloco percorre até parar?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">3 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">12 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">1,2 metro.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">18 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">6 metros.</span></div></li>
+      </ul>
+    </section>
+
+    <!-- Q18 -->
+    <section class="question-card" aria-labelledby="q18">
+      <h2 class="question-number" id="q18">Questão 18 de 20</h2>
+      <div class="question-text">Uma criança de 30 quilogramas parte do repouso no alto de um escorregador de 3 metros de altura e chega embaixo a 6 metros por segundo, como mostra a figura. Quanta energia mecânica foi dissipada na descida?</div>
+      <div class="graph-figure" aria-hidden="true"><svg viewBox="0 0 440 230" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="s-17" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+ <line x1="10" y1="200" x2="430" y2="200" stroke="#111" stroke-width="2.5"/><path d="M20,200 L9,213 M46,200 L35,213 M72,200 L61,213 M98,200 L87,213 M124,200 L113,213 M150,200 L139,213 M176,200 L165,213 M202,200 L191,213 M228,200 L217,213 M254,200 L243,213 M280,200 L269,213 M306,200 L295,213 M332,200 L321,213 M358,200 L347,213 M384,200 L373,213 M410,200 L399,213" stroke="#111" stroke-width="1.6" fill="none" opacity=".7"/>
+ <line x1="70" y1="60" x2="70" y2="200" stroke="#111" stroke-width="3"/>
+ <line x1="70" y1="60" x2="36" y2="200" stroke="#111" stroke-width="3"/>
+ <path d="M63.2,88 H70 M56.4,116 H70 M49.6,144 H70 M42.8,172 H70" stroke="#111" stroke-width="2"/>
+ <path d="M70,60 L110,60 C190,60 220,195 320,195 L345,195" fill="none" stroke="#111" stroke-width="4"/>
+ <circle cx="96" cy="49" r="10" fill="#dadada" stroke="#111" stroke-width="2"/>
+ <line x1="112" y1="60" x2="388" y2="60" stroke="#111" stroke-width="1.2" stroke-dasharray="4 3"/>
+ <line x1="380" y1="64" x2="380" y2="191" stroke="#111" stroke-width="1.8" marker-start="url(#s-17)" marker-end="url(#s-17)"/>
+ <text x="387" y="132" font-size="14" font-weight="700" fill="#111">3 m</text>
+ <line x1="290" y1="178" x2="345" y2="178" stroke="#111" stroke-width="3" marker-end="url(#s-17)"/>
+ <text x="262" y="168" font-size="14" font-weight="700" fill="#111">v = 6 m/s</text></svg></div>
+      <div class="graphic-notice" role="note" aria-label="Descrição da figura da questão 18">
+        <strong>Descrição da figura:</strong><br>
+        Um escorregador de parquinho, com escada à esquerda. A criança está parada no alto, a 3 metros do chão. A pista desce em curva para a direita e termina quase no nível do chão, onde a criança passa a 6 metros por segundo, para a direita.
+      </div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">360 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">540 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">900 joules.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">zero.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">180 joules.</span></div></li>
+      </ul>
+    </section>
+
+    <!-- Q19 -->
+    <section class="question-card" aria-labelledby="q19">
+      <h2 class="question-number" id="q19">Questão 19 de 20</h2>
+      <div class="question-text">OBFEP 2022, adaptada. Um carrinho de brinquedo é solto do repouso a 40 centímetros do chão. Ele desce a pista e sobe até um trecho plano, a 8 centímetros do chão, por onde passa a 2,4 metros por segundo, como mostra a figura. Que porcentagem da energia mecânica inicial foi dissipada até esse trecho plano?</div>
+      <div class="graph-figure" aria-hidden="true"><svg viewBox="0 0 440 245" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="s-20" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+ <line x1="10" y1="210" x2="430" y2="210" stroke="#111" stroke-width="2.5"/><path d="M20,210 L9,223 M46,210 L35,223 M72,210 L61,223 M98,210 L87,223 M124,210 L113,223 M150,210 L139,223 M176,210 L165,223 M202,210 L191,223 M228,210 L217,223 M254,210 L243,223 M280,210 L269,223 M306,210 L295,223 M332,210 L321,223 M358,210 L347,223 M384,210 L373,223 M410,210 L399,223" stroke="#111" stroke-width="1.6" fill="none" opacity=".7"/>
+ <path d="M20,50 L50,50 C110,50 130,210 190,210 L220,210 C260,210 270,160 310,160 L425,160" fill="none" stroke="#111" stroke-width="3"/>
+ <rect x="24" y="37" width="24" height="13" rx="3" fill="#dadada" stroke="#111" stroke-width="2"/>
+ <line x1="54" y1="50" x2="54" y2="210" stroke="#111" stroke-width="1.3" stroke-dasharray="5 4"/>
+ <text x="60" y="150" font-size="14" font-weight="700" fill="#111">40 cm</text>
+ <rect x="350" y="147" width="24" height="13" rx="3" fill="#dadada" stroke="#111" stroke-width="2"/>
+ <line x1="330" y1="160" x2="330" y2="210" stroke="#111" stroke-width="1.3" stroke-dasharray="5 4"/>
+ <text x="337" y="192" font-size="14" font-weight="700" fill="#111">8 cm</text>
+ <line x1="380" y1="140" x2="422" y2="140" stroke="#111" stroke-width="3" marker-end="url(#s-20)"/>
+ <text x="330" y="132" font-size="14" font-weight="700" fill="#111">2,4 m/s</text>
+ <text x="20" y="241" font-size="13" font-weight="700" fill="#111">figura fora de escala</text></svg></div>
+      <div class="graphic-notice" role="note" aria-label="Descrição da figura da questão 19">
+        <strong>Descrição da figura:</strong><br>
+        Pista de brinquedo vista de lado, fora de escala. O carrinho parte do repouso à esquerda, a 40 centímetros do chão. A pista desce até o nível do chão e depois sobe até um trecho plano, a 8 centímetros do chão, por onde o carrinho passa a 2,4 metros por segundo, para a direita.
+      </div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">Nenhuma: a energia mecânica se conservou.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">12 por cento.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">14 por cento.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">8 por cento.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">20 por cento.</span></div></li>
+      </ul>
+    </section>
+
+    <!-- Q20 -->
+    <section class="question-card" aria-labelledby="q20">
+      <h2 class="question-number" id="q20">Questão 20 de 20</h2>
+      <div class="question-text">UFRGS 2019, adaptada. Um corpo de massa <strong>M</strong> desliza para baixo, com velocidade constante, sobre um plano inclinado que forma um ângulo <strong>teta</strong> com a horizontal. Considere <strong>g</strong> o módulo da aceleração da gravidade e despreze a resistência do ar. Quando o corpo desce uma altura <strong>h</strong>, os trabalhos realizados pela força peso e pela força de atrito são, respectivamente:</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">menos <strong>M</strong> vezes <strong>g</strong> vezes <strong>h</strong>; e menos <strong>M</strong> vezes <strong>g</strong> vezes <strong>h</strong>.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label"><strong>M</strong> vezes <strong>g</strong> vezes <strong>h</strong>; e menos <strong>M</strong> vezes <strong>g</strong> vezes <strong>h</strong>.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label"><strong>M</strong> vezes <strong>g</strong> vezes <strong>h</strong> vezes seno de <strong>teta</strong>; e menos <strong>M</strong> vezes <strong>g</strong> vezes <strong>h</strong>.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label"><strong>M</strong> vezes <strong>g</strong> vezes <strong>h</strong> vezes seno de <strong>teta</strong>; e menos <strong>M</strong> vezes <strong>g</strong> vezes <strong>h</strong> vezes cosseno de <strong>teta</strong>.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label"><strong>M</strong> vezes <strong>g</strong> vezes <strong>h</strong>; e zero.</span></div></li>
+      </ul>
+    </section>
+
+    <p class="fim-prova">Fim da prova.</p>
+
+</main>
+
+<footer></footer>
+
+<script src="../../../js/include.js"></script>
+</body>
+</html>
