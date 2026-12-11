@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prova de Reavaliação da 1ª Etapa — Física I (objetiva)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #000;
+    background: #e9e9ec;
+  }
+
+  .folha {
+    width: 210mm;
+    margin: 0 auto;
+    padding: 12mm 14mm 16mm;
+    background: #fff;
+  }
+
+  /* ── cabeçalho ── */
+  .cabecalho { text-align: center; border-bottom: 1.6px solid #000; padding-bottom: 3mm; }
+  .cabecalho h1 { font-size: 13pt; text-transform: uppercase; letter-spacing: .05em; }
+  .cabecalho h2 { font-size: 9.5pt; font-weight: normal; margin-top: 1.2mm; }
+
+  .campos { display: flex; gap: 5mm; margin: 4mm 0; }
+  .campo { display: flex; flex-direction: column; flex: 1; }
+  .campo.curto { flex: 0 0 26mm; }
+  .campo.nota  { flex: 0 0 24mm; }
+  .campo label { font-size: 7pt; font-weight: bold; text-transform: uppercase; letter-spacing: .05em; }
+  .campo .linha-campo { border-bottom: 1px solid #000; height: 6mm; }
+  .campo.nota .linha-campo { border: 1.4px solid #000; height: 11mm; }
+
+  .instrucoes {
+    border: 1.2px solid #000;
+    padding: 2.5mm 3mm;
+    font-size: 8.6pt;
+    line-height: 1.5;
+    margin-bottom: 5mm;
+  }
+  .instrucoes h3 { font-size: 8.6pt; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 1.2mm; }
+  .instrucoes ol { margin: 0 0 0 4.5mm; }
+  .instrucoes li { margin-bottom: 0.8mm; }
+  .dados { margin-top: 1.8mm; padding-top: 1.8mm; border-top: 1px dashed #777; }
+
+  /* ── figuras ── */
+  .fig svg { display: block; width: 100%; height: auto; }
+
+  .botao {
+    display: block; margin: 6mm auto; padding: 9px 30px;
+    background: #1a56db; color: #fff; border: none; border-radius: 6px;
+    font: bold 14px Arial, sans-serif; cursor: pointer;
+  }
+
+  @page { size: A4; margin: 18mm 14mm 18mm; }
+
+  @media print {
+    body { background: #fff; }
+    .folha { width: auto; padding: 0; }
+    .nao-imprime { display: none !important; }
+  }
+
+  body { font-size: 9.6pt; line-height: 1.45; }
+
+  /* A grade fica ANTES das questões, no alto da primeira folha: é onde o professor
+     olha primeiro ao corrigir, e é onde o aluno não a esquece. */
+  .grade { border: 1.2px solid #000; padding: 2.2mm 3mm 3mm; margin-bottom: 5mm; }
+  .grade h3 { font-size: 8.6pt; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2mm; }
+  .casas { display: grid; grid-template-columns: repeat(10, 1fr); gap: 1.6mm; }
+  .casa { text-align: center; font-size: 7pt; }
+  .casa span { display: block; margin-bottom: .6mm; }
+  .casa .quadro { height: 7mm; border: 1px solid #000; }
+
+  /* ── duas colunas ──
+     column-count pagina sozinho: o navegador preenche a coluna da esquerda, depois a
+     da direita, e só então vira a folha. O break-inside nas questões impede que uma
+     delas comece no pé de uma coluna e termine no alto da outra. */
+  .colunas {
+    column-count: 2;
+    column-gap: 9mm;
+    column-rule: .6px solid #bbb;
+  }
+  .q {
+    break-inside: avoid; page-break-inside: avoid;
+    margin: 0 0 5.5mm;
+  }
+  .txt { text-align: justify; }
+  .num { font-weight: bold; }
+
+  .alts { list-style: none; margin: 1.8mm 0 0 3.6mm; }
+  .alts li { text-indent: -3.6mm; padding-left: 3.6mm; margin-bottom: 1.1mm; }
+  .L { font-weight: bold; }
+
+  /* SEM MOLDURA na figura: o desenho já tem o próprio contorno, e o retângulo em volta
+     só acrescenta ruído e some com o ar entre a figura e o texto. */
+  .fig { margin: 2.6mm auto 3mm; width: 100%; }
+
+  /* Afirmações em linhas próprias, e SEM o filete à esquerda: a quebra de linha já
+     separa uma da outra, e o traço competia com o filete que divide as colunas. */
+  .afirmacoes { list-style: none; margin: 1.6mm 0; padding-left: 1.5mm; }
+  .afirmacoes li { margin-bottom: 1mm; }
+
+  /* ── radical ──
+     O glifo √ não traz a barra sobre o radicando, e sem ela "√3" sai como um "v"
+     encostado no 3. A barra é o traço de cima do .radicando. O line-height não é
+     chute: a borda nasce no topo da caixa de linha, e a caixa de um inline-block tem
+     topo a (L + ascendente − descendente)/2 acima da base, de onde
+     L = 2·(ápice do √) − ascendente + descendente. Medido na Arial, que é a fonte
+     desta folha, e NÃO na DM Sans do site, onde o mesmo cálculo dá 0,8: na Arial o
+     ápice do √ está a 0,915 em contra 0,74, de modo que L = 2(0,915) − 0,905 + 0,21. */
+  .raiz { white-space: nowrap; }
+  .raiz > .radicando {
+    display: inline-block;
+    line-height: 1.135;
+    border-top: 1px solid currentColor;
+    padding: 0 .1em 0 .02em;
+    margin-left: -.04em;
+    /* TEXT-INDENT: 0 NÃO É SUPÉRFLUO.
+       text-indent é herdado e vale para a primeira linha de todo container de bloco,
+       e um inline-block é um container de bloco. As alternativas usam recuo pendente
+       (text-indent negativo com padding-left igual), e o .radicando herdava esses
+       −12 px: o algarismo saía do seu próprio quadro e ia parar em cima da letra da
+       alternativa. A questão 18, que tem radical em quatro das cinco alternativas,
+       saía "A)3√/3" no lugar de "A) √3/3". */
+    text-indent: 0;
+  }
+
+  /* Figuras um pouco menores que a coluna: a prova cabe em quatro folhas. */
+  .fig { width: 84%; }
+  .fig.alta { width: 66%; }
+  .q { margin-bottom: 4mm; }
+  .alts li { margin-bottom: .7mm; }
+  /* Equação não se parte entre linhas. */
+  .eq { white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="folha">
+
+  <div class="cabecalho">
+    <h1>Prova de Reavaliação da 1ª Etapa</h1>
+    <h2>Unidades de medida, MRU, MRUV e queda livre &nbsp;|&nbsp; Questões objetivas &nbsp;|&nbsp; Física I — Mecânica</h2>
+  </div>
+
+  <div class="campos">
+    <div class="campo"><label>Nome do aluno</label><div class="linha-campo"></div></div>
+    <div class="campo curto"><label>Turma</label><div class="linha-campo"></div></div>
+    <div class="campo curto"><label>Data</label><div class="linha-campo"></div></div>
+    <div class="campo nota"><label>Nota</label><div class="linha-campo"></div></div>
+  </div>
+
+  <div class="instrucoes">
+    <h3>Instruções</h3>
+    <ol>
+      <li>A prova tem <strong>20 questões</strong> de múltipla escolha, todas com o
+          mesmo peso. Marque <strong>uma única alternativa</strong> em cada uma.</li>
+      <li>Transcreva a letra escolhida para a <strong>grade de respostas</strong> abaixo. Vale o que
+          está na grade; questão com duas marcações ou com rasura na grade é anulada.</li>
+      <li>É <strong>proibido</strong> o uso de calculadora, celular, relógio inteligente ou
+          qualquer outro dispositivo eletrônico. Todas as contas fecham em números simples.</li>
+      <li>Use caneta esferográfica preta ou azul. Se precisar, peça ao professor folhas de rascunho.</li>
+    </ol>
+    <div class="dados"><strong>Dados:</strong> <strong>g</strong> = 10 m/s² &emsp;&emsp; resistência do ar desprezada.<br>
+      <strong>Fórmulas:</strong> <strong>d</strong> = <strong>x</strong> − <strong>x<sub>0</sub></strong> &emsp;&emsp; <strong>v<sub>m</sub></strong> = <strong>d</strong> / <strong>t</strong> &emsp;&emsp; <strong>x(t)</strong> = <strong>x<sub>0</sub></strong> + <strong>v</strong><strong>t</strong> &emsp;&emsp;
+      <strong>v</strong> = <strong>v<sub>0</sub></strong> + <strong>a</strong><strong>t</strong> &emsp;&emsp; <strong>x(t)</strong> = <strong>x<sub>0</sub></strong> + <strong>v<sub>0</sub></strong><strong>t</strong> + <strong>a</strong><strong>t</strong>²/2 &emsp;&emsp; <strong>v</strong>² = <strong>v<sub>0</sub></strong>² + 2<strong>a</strong><strong>d</strong></div>
+  </div>
+
+  <div class="grade">
+    <h3>Grade de respostas</h3>
+    <div class="casas"><div class="casa"><span>1</span><div class="quadro"></div></div><div class="casa"><span>2</span><div class="quadro"></div></div><div class="casa"><span>3</span><div class="quadro"></div></div><div class="casa"><span>4</span><div class="quadro"></div></div><div class="casa"><span>5</span><div class="quadro"></div></div><div class="casa"><span>6</span><div class="quadro"></div></div><div class="casa"><span>7</span><div class="quadro"></div></div><div class="casa"><span>8</span><div class="quadro"></div></div><div class="casa"><span>9</span><div class="quadro"></div></div><div class="casa"><span>10</span><div class="quadro"></div></div><div class="casa"><span>11</span><div class="quadro"></div></div><div class="casa"><span>12</span><div class="quadro"></div></div><div class="casa"><span>13</span><div class="quadro"></div></div><div class="casa"><span>14</span><div class="quadro"></div></div><div class="casa"><span>15</span><div class="quadro"></div></div><div class="casa"><span>16</span><div class="quadro"></div></div><div class="casa"><span>17</span><div class="quadro"></div></div><div class="casa"><span>18</span><div class="quadro"></div></div><div class="casa"><span>19</span><div class="quadro"></div></div><div class="casa"><span>20</span><div class="quadro"></div></div></div>
+  </div>
+  <div class="colunas">
+    <article class="q">
+      <p class="txt"><span class="num">1.</span> Um ciclista pedala a 36&nbsp;km/h. Essa velocidade, expressa em m/s, é igual a</p>
+      <ol class="alts"><li><span class="L">A)</span> 36&nbsp;m/s</li><li><span class="L">B)</span> 3,6&nbsp;m/s</li><li><span class="L">C)</span> 10&nbsp;m/s</li><li><span class="L">D)</span> 129,6&nbsp;m/s</li><li><span class="L">E)</span> 100&nbsp;m/s</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">2.</span> Considere as afirmações sobre conversão de unidades:<ul class="afirmacoes"><li>I. 2,5&nbsp;kg equivalem a 2500&nbsp;g.</li><li>II. 1,5&nbsp;h equivalem a 90&nbsp;min.</li><li>III. 350&nbsp;cm equivalem a 35&nbsp;m.</li><li>IV. 20&nbsp;m/s equivalem a 72&nbsp;km/h.</li></ul>Estão CORRETAS apenas as afirmações:</p>
+      <ol class="alts"><li><span class="L">A)</span> I e II.</li><li><span class="L">B)</span> I, II e IV.</li><li><span class="L">C)</span> II e III.</li><li><span class="L">D)</span> III e IV.</li><li><span class="L">E)</span> I, II, III e IV.</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">3.</span> No Sistema Internacional de Unidades (SI), as unidades de base de comprimento, massa e tempo são, respectivamente,</p>
+      <ol class="alts"><li><span class="L">A)</span> quilômetro, grama e hora.</li><li><span class="L">B)</span> centímetro, grama e segundo.</li><li><span class="L">C)</span> metro, grama e minuto.</li><li><span class="L">D)</span> quilômetro, quilograma e segundo.</li><li><span class="L">E)</span> metro, quilograma e segundo.</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">4.</span> Uma pessoa caminha 400&nbsp;m para o norte, numa rua reta, e depois volta 150&nbsp;m para o sul. Quais são, respectivamente, a distância percorrida e o módulo do deslocamento da pessoa?</p>
+      <ol class="alts"><li><span class="L">A)</span> 550&nbsp;m e 250&nbsp;m</li><li><span class="L">B)</span> 250&nbsp;m e 550&nbsp;m</li><li><span class="L">C)</span> 550&nbsp;m e 550&nbsp;m</li><li><span class="L">D)</span> 400&nbsp;m e 150&nbsp;m</li><li><span class="L">E)</span> 250&nbsp;m e 250&nbsp;m</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">5.</span> Uma família viaja 300&nbsp;km de carro. A viagem dura 4&nbsp;h no total, incluindo uma parada de 1&nbsp;h para o almoço. Qual é a velocidade média do carro na viagem completa?</p>
+      <ol class="alts"><li><span class="L">A)</span> 100&nbsp;km/h</li><li><span class="L">B)</span> 60&nbsp;km/h</li><li><span class="L">C)</span> 1200&nbsp;km/h</li><li><span class="L">D)</span> 75&nbsp;km/h</li><li><span class="L">E)</span> 50&nbsp;km/h</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">6.</span> A posição de um móvel em MRU é dada por <span class="eq"><strong>x(t)</strong> = 20 + 4<strong>t</strong></span>, com <strong>x</strong> em metros e <strong>t</strong> em segundos. Quais são, respectivamente, a posição inicial e a velocidade do móvel?</p>
+      <ol class="alts"><li><span class="L">A)</span> 4&nbsp;m e 20&nbsp;m/s</li><li><span class="L">B)</span> 20&nbsp;m e 4&nbsp;m/s</li><li><span class="L">C)</span> 24&nbsp;m e 4&nbsp;m/s</li><li><span class="L">D)</span> zero e 4&nbsp;m/s</li><li><span class="L">E)</span> 20&nbsp;m e 24&nbsp;m/s</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">7.</span> Um carrinho se move em MRU segundo a função <span class="eq"><strong>x(t)</strong> = 60 − 4<strong>t</strong></span>, com <strong>x</strong> em metros e <strong>t</strong> em segundos. Em que instante ele passa pela origem das posições (<span class="eq"><strong>x</strong> = 0</span>)?</p>
+      <ol class="alts"><li><span class="L">A)</span> 60&nbsp;s</li><li><span class="L">B)</span> 4&nbsp;s</li><li><span class="L">C)</span> 240&nbsp;s</li><li><span class="L">D)</span> 56&nbsp;s</li><li><span class="L">E)</span> 15&nbsp;s</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">8.</span> Um carro anda em MRU a 90&nbsp;km/h numa estrada reta. Quanto tempo ele leva para percorrer 45&nbsp;km?</p>
+      <ol class="alts"><li><span class="L">A)</span> 2&nbsp;h</li><li><span class="L">B)</span> 45&nbsp;min</li><li><span class="L">C)</span> 30&nbsp;min</li><li><span class="L">D)</span> 50&nbsp;min</li><li><span class="L">E)</span> 20&nbsp;min</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">9.</span> Dois carros, A e B, estão numa estrada reta, separados por 600&nbsp;m, e andam um em direção ao outro em MRU. O carro A anda a 20&nbsp;m/s, e o carro B, a 10&nbsp;m/s. Depois de quanto tempo eles se encontram?</p>
+      <ol class="alts"><li><span class="L">A)</span> 20&nbsp;s</li><li><span class="L">B)</span> 60&nbsp;s</li><li><span class="L">C)</span> 30&nbsp;s</li><li><span class="L">D)</span> 10&nbsp;s</li><li><span class="L">E)</span> 40&nbsp;s</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">10.</span> Um trem de 200&nbsp;m de comprimento, a 20&nbsp;m/s constantes, atravessa uma ponte de 400&nbsp;m. Quanto tempo se passa entre o instante em que a frente do trem entra na ponte e o instante em que a traseira sai dela?</p>
+      <ol class="alts"><li><span class="L">A)</span> 20&nbsp;s</li><li><span class="L">B)</span> 10&nbsp;s</li><li><span class="L">C)</span> 40&nbsp;s</li><li><span class="L">D)</span> 30&nbsp;s</li><li><span class="L">E)</span> 12&nbsp;s</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">11.</span> Um carro parte do repouso e atinge 30&nbsp;m/s em 6&nbsp;s, numa pista reta, com aceleração constante. Qual é o módulo da aceleração do carro?</p>
+      <ol class="alts"><li><span class="L">A)</span> 5&nbsp;m/s²</li><li><span class="L">B)</span> 180&nbsp;m/s²</li><li><span class="L">C)</span> 0,2&nbsp;m/s²</li><li><span class="L">D)</span> 6&nbsp;m/s²</li><li><span class="L">E)</span> 30&nbsp;m/s²</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">12.</span> Uma moto a 10&nbsp;m/s passa a acelerar, em linha reta, com aceleração constante de 2&nbsp;m/s². Qual é a velocidade da moto 5 segundos depois?</p>
+      <ol class="alts"><li><span class="L">A)</span> 10&nbsp;m/s</li><li><span class="L">B)</span> 12&nbsp;m/s</li><li><span class="L">C)</span> 20&nbsp;m/s</li><li><span class="L">D)</span> 25&nbsp;m/s</li><li><span class="L">E)</span> 50&nbsp;m/s</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">13.</span> A posição de um móvel em MRUV é dada por <span class="eq"><strong>x(t)</strong> = 10 + 4<strong>t</strong> + 3<strong>t</strong>²</span>, com <strong>x</strong> em metros e <strong>t</strong> em segundos. Quais são, respectivamente, a velocidade inicial e a aceleração do móvel?</p>
+      <ol class="alts"><li><span class="L">A)</span> 10&nbsp;m/s e 4&nbsp;m/s²</li><li><span class="L">B)</span> 4&nbsp;m/s e 3&nbsp;m/s²</li><li><span class="L">C)</span> 10&nbsp;m/s e 3&nbsp;m/s²</li><li><span class="L">D)</span> 4&nbsp;m/s e 6&nbsp;m/s²</li><li><span class="L">E)</span> 3&nbsp;m/s e 4&nbsp;m/s²</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">14.</span> Um carro a 20&nbsp;m/s freia em linha reta, com desaceleração constante de 4&nbsp;m/s², até parar. Que distância ele percorre durante a frenagem?</p>
+      <ol class="alts"><li><span class="L">A)</span> 100&nbsp;m</li><li><span class="L">B)</span> 80&nbsp;m</li><li><span class="L">C)</span> 5&nbsp;m</li><li><span class="L">D)</span> 25&nbsp;m</li><li><span class="L">E)</span> 50&nbsp;m</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">15.</span> Um bloco parte do repouso e desliza em linha reta com aceleração constante de 2&nbsp;m/s². Que distância ele percorre nos primeiros 6 segundos?</p>
+      <ol class="alts"><li><span class="L">A)</span> 12&nbsp;m</li><li><span class="L">B)</span> 36&nbsp;m</li><li><span class="L">C)</span> 72&nbsp;m</li><li><span class="L">D)</span> 6&nbsp;m</li><li><span class="L">E)</span> 24&nbsp;m</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">16.</span> Um carro acelera uniformemente, numa estrada reta, de 10&nbsp;m/s até 30&nbsp;m/s em 4&nbsp;s. Que distância ele percorre nesse intervalo?</p>
+      <ol class="alts"><li><span class="L">A)</span> 120&nbsp;m</li><li><span class="L">B)</span> 40&nbsp;m</li><li><span class="L">C)</span> 160&nbsp;m</li><li><span class="L">D)</span> 20&nbsp;m</li><li><span class="L">E)</span> 80&nbsp;m</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">17.</span> O gráfico mostra a posição <strong>x</strong> de uma bicicleta em MRU em função do tempo <strong>t</strong>. Qual é a velocidade da bicicleta?</p>
+      <figure class="fig" role="img" aria-label="Gráfico da posição s, em metros, em função do tempo t, em segundos. A reta parte de s = 10 m em t = 0 e chega a s = 40 m em t = 6 s.">
+        <svg viewBox="0 0 440 210" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="s-17" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+ <line x1="60" y1="170" x2="412" y2="170" stroke="#111" stroke-width="2" marker-end="url(#s-17)"/>
+ <line x1="60" y1="170" x2="60" y2="12" stroke="#111" stroke-width="2" marker-end="url(#s-17)"/>
+ <path d="M60,30 H380 V170" fill="none" stroke="#111" stroke-width="1.3" stroke-dasharray="5 4"/>
+ <polyline points="60,135 380,30" fill="none" stroke="#111" stroke-width="3"/>
+ <g font-size="13" font-weight="700" fill="#111" text-anchor="middle"><text x="60" y="188">0</text><text x="167" y="188">2</text><text x="273" y="188">4</text><text x="380" y="188">6</text></g>
+ <path d="M167,170 v5 M273,170 v5 M380,170 v5 M55,135 h5 M55,100 h5 M55,65 h5 M55,30 h5" stroke="#111" stroke-width="1.6"/>
+ <g font-size="13" font-weight="700" fill="#111" text-anchor="end"><text x="50" y="140">10</text><text x="50" y="105">20</text><text x="50" y="70">30</text><text x="50" y="35">40</text></g>
+ <text x="70" y="22" font-size="14" font-weight="700" fill="#111">x (m)</text>
+ <text x="430" y="200" font-size="14" font-weight="700" fill="#111" text-anchor="end">t (s)</text></svg>
+      </figure>
+      <ol class="alts"><li><span class="L">A)</span> 10&nbsp;m/s</li><li><span class="L">B)</span> 6,7&nbsp;m/s</li><li><span class="L">C)</span> 5&nbsp;m/s</li><li><span class="L">D)</span> 30&nbsp;m/s</li><li><span class="L">E)</span> 4&nbsp;m/s</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">18.</span> O gráfico mostra a velocidade <strong>v</strong> de um carro em função do tempo <strong>t</strong>, nos 4 primeiros segundos do movimento. Que distância o carro percorre nesse intervalo?</p>
+      <figure class="fig" role="img" aria-label="Gráfico da velocidade v, em metros por segundo, em função do tempo t, em segundos. A reta parte de v = 0 em t = 0 e chega a v = 20 m/s em t = 4 s.">
+        <svg viewBox="0 0 440 210" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="s-18" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+ <line x1="60" y1="170" x2="412" y2="170" stroke="#111" stroke-width="2" marker-end="url(#s-18)"/>
+ <line x1="60" y1="170" x2="60" y2="12" stroke="#111" stroke-width="2" marker-end="url(#s-18)"/>
+ <path d="M60,40 H380 V170" fill="none" stroke="#111" stroke-width="1.3" stroke-dasharray="5 4"/>
+ <polyline points="60,170 380,40" fill="none" stroke="#111" stroke-width="3"/>
+ <g font-size="13" font-weight="700" fill="#111" text-anchor="middle"><text x="60" y="188">0</text><text x="140" y="188">1</text><text x="220" y="188">2</text><text x="300" y="188">3</text><text x="380" y="188">4</text></g>
+ <path d="M140,170 v5 M220,170 v5 M300,170 v5 M380,170 v5 M55,137.5 h5 M55,105 h5 M55,72.5 h5 M55,40 h5" stroke="#111" stroke-width="1.6"/>
+ <g font-size="13" font-weight="700" fill="#111" text-anchor="end"><text x="50" y="142.5">5</text><text x="50" y="110">10</text><text x="50" y="77.5">15</text><text x="50" y="45">20</text></g>
+ <text x="70" y="22" font-size="14" font-weight="700" fill="#111">v (m/s)</text>
+ <text x="430" y="200" font-size="14" font-weight="700" fill="#111" text-anchor="end">t (s)</text></svg>
+      </figure>
+      <ol class="alts"><li><span class="L">A)</span> 40&nbsp;m</li><li><span class="L">B)</span> 80&nbsp;m</li><li><span class="L">C)</span> 5&nbsp;m</li><li><span class="L">D)</span> 20&nbsp;m</li><li><span class="L">E)</span> 24&nbsp;m</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">19.</span> Uma pedra é solta, a partir do repouso, do alto de um prédio de 45&nbsp;m de altura. Despreze a resistência do ar. Quanto tempo a pedra leva para chegar ao chão?</p>
+      <ol class="alts"><li><span class="L">A)</span> 4,5&nbsp;s</li><li><span class="L">B)</span> 9&nbsp;s</li><li><span class="L">C)</span> 2&nbsp;s</li><li><span class="L">D)</span> 3&nbsp;s</li><li><span class="L">E)</span> 1,5&nbsp;s</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">20.</span> Uma bola é lançada verticalmente para cima, a 20&nbsp;m/s. Despreze a resistência do ar. Qual é a altura máxima atingida pela bola, medida a partir do ponto de lançamento?</p>
+      <ol class="alts"><li><span class="L">A)</span> 40&nbsp;m</li><li><span class="L">B)</span> 20&nbsp;m</li><li><span class="L">C)</span> 10&nbsp;m</li><li><span class="L">D)</span> 2&nbsp;m</li><li><span class="L">E)</span> 200&nbsp;m</li></ol>
+    </article>
+  </div>
+</div>
+
+<button class="botao nao-imprime" onclick="window.print()">Imprimir / salvar em PDF</button>
+</body>
+</html>

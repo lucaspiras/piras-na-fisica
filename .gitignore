@@ -26,6 +26,16 @@ atividades/testes/**/gabarito_*.pdf
 # O preço é não poder reaproveitar esta prova em outra turma, e isso foi considerado.
 !atividades/testes/prova-newton-discursiva/gabarito_newton_discursiva.html
 
+# Exceções, decididas pelo Lucas em 11/12/2026: vão ao ar os gabaritos de todas as
+# provas já aplicadas. O "_" saiu do nome desses arquivos para que o Pages os sirva.
+!atividades/testes/prova-newton-discursiva-2/gabarito_newton_discursiva_2.html
+!atividades/testes/prova-final-dinamica/gabarito_prova_final_dinamica.html
+!atividades/testes/prova-final-dinamica/gabarito_prova_final_dinamica.pdf
+!atividades/testes/prova-reavaliacao-1-etapa/gabarito_prova_reavaliacao_1_etapa.html
+!atividades/testes/prova-reavaliacao-1-etapa/gabarito_prova_reavaliacao_1_etapa.pdf
+!atividades/testes/prova-reavaliacao-2-etapa/gabarito_prova_reavaliacao_2_etapa.html
+!atividades/testes/prova-reavaliacao-2-etapa/gabarito_prova_reavaliacao_2_etapa.pdf
+
 # Briefs de redação/correção (instruções de trabalho, não fazem parte do site)
 # Barra inicial: ignora só a pasta da raiz, não .claude/skills/briefs/
 /briefs/

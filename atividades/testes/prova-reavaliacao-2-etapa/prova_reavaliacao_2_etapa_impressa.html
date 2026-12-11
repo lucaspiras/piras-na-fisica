@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prova de Reavaliação da 2ª Etapa — Física I (objetiva)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #000;
+    background: #e9e9ec;
+  }
+
+  .folha {
+    width: 210mm;
+    margin: 0 auto;
+    padding: 12mm 14mm 16mm;
+    background: #fff;
+  }
+
+  /* ── cabeçalho ── */
+  .cabecalho { text-align: center; border-bottom: 1.6px solid #000; padding-bottom: 3mm; }
+  .cabecalho h1 { font-size: 13pt; text-transform: uppercase; letter-spacing: .05em; }
+  .cabecalho h2 { font-size: 9.5pt; font-weight: normal; margin-top: 1.2mm; }
+
+  .campos { display: flex; gap: 5mm; margin: 4mm 0; }
+  .campo { display: flex; flex-direction: column; flex: 1; }
+  .campo.curto { flex: 0 0 26mm; }
+  .campo.nota  { flex: 0 0 24mm; }
+  .campo label { font-size: 7pt; font-weight: bold; text-transform: uppercase; letter-spacing: .05em; }
+  .campo .linha-campo { border-bottom: 1px solid #000; height: 6mm; }
+  .campo.nota .linha-campo { border: 1.4px solid #000; height: 11mm; }
+
+  .instrucoes {
+    border: 1.2px solid #000;
+    padding: 2.5mm 3mm;
+    font-size: 8.6pt;
+    line-height: 1.5;
+    margin-bottom: 5mm;
+  }
+  .instrucoes h3 { font-size: 8.6pt; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 1.2mm; }
+  .instrucoes ol { margin: 0 0 0 4.5mm; }
+  .instrucoes li { margin-bottom: 0.8mm; }
+  .dados { margin-top: 1.8mm; padding-top: 1.8mm; border-top: 1px dashed #777; }
+
+  /* ── figuras ── */
+  .fig svg { display: block; width: 100%; height: auto; }
+
+  .botao {
+    display: block; margin: 6mm auto; padding: 9px 30px;
+    background: #1a56db; color: #fff; border: none; border-radius: 6px;
+    font: bold 14px Arial, sans-serif; cursor: pointer;
+  }
+
+  @page { size: A4; margin: 18mm 14mm 18mm; }
+
+  @media print {
+    body { background: #fff; }
+    .folha { width: auto; padding: 0; }
+    .nao-imprime { display: none !important; }
+  }
+
+  body { font-size: 9.6pt; line-height: 1.45; }
+
+  /* A grade fica ANTES das questões, no alto da primeira folha: é onde o professor
+     olha primeiro ao corrigir, e é onde o aluno não a esquece. */
+  .grade { border: 1.2px solid #000; padding: 2.2mm 3mm 3mm; margin-bottom: 5mm; }
+  .grade h3 { font-size: 8.6pt; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2mm; }
+  .casas { display: grid; grid-template-columns: repeat(10, 1fr); gap: 1.6mm; }
+  .casa { text-align: center; font-size: 7pt; }
+  .casa span { display: block; margin-bottom: .6mm; }
+  .casa .quadro { height: 7mm; border: 1px solid #000; }
+
+  /* ── duas colunas ──
+     column-count pagina sozinho: o navegador preenche a coluna da esquerda, depois a
+     da direita, e só então vira a folha. O break-inside nas questões impede que uma
+     delas comece no pé de uma coluna e termine no alto da outra. */
+  .colunas {
+    column-count: 2;
+    column-gap: 9mm;
+    column-rule: .6px solid #bbb;
+  }
+  .q {
+    break-inside: avoid; page-break-inside: avoid;
+    margin: 0 0 5.5mm;
+  }
+  .txt { text-align: justify; }
+  .num { font-weight: bold; }
+
+  .alts { list-style: none; margin: 1.8mm 0 0 3.6mm; }
+  .alts li { text-indent: -3.6mm; padding-left: 3.6mm; margin-bottom: 1.1mm; }
+  .L { font-weight: bold; }
+
+  /* SEM MOLDURA na figura: o desenho já tem o próprio contorno, e o retângulo em volta
+     só acrescenta ruído e some com o ar entre a figura e o texto. */
+  .fig { margin: 2.6mm auto 3mm; width: 100%; }
+
+  /* Afirmações em linhas próprias, e SEM o filete à esquerda: a quebra de linha já
+     separa uma da outra, e o traço competia com o filete que divide as colunas. */
+  .afirmacoes { list-style: none; margin: 1.6mm 0; padding-left: 1.5mm; }
+  .afirmacoes li { margin-bottom: 1mm; }
+
+  /* ── radical ──
+     O glifo √ não traz a barra sobre o radicando, e sem ela "√3" sai como um "v"
+     encostado no 3. A barra é o traço de cima do .radicando. O line-height não é
+     chute: a borda nasce no topo da caixa de linha, e a caixa de um inline-block tem
+     topo a (L + ascendente − descendente)/2 acima da base, de onde
+     L = 2·(ápice do √) − ascendente + descendente. Medido na Arial, que é a fonte
+     desta folha, e NÃO na DM Sans do site, onde o mesmo cálculo dá 0,8: na Arial o
+     ápice do √ está a 0,915 em contra 0,74, de modo que L = 2(0,915) − 0,905 + 0,21. */
+  .raiz { white-space: nowrap; }
+  .raiz > .radicando {
+    display: inline-block;
+    line-height: 1.135;
+    border-top: 1px solid currentColor;
+    padding: 0 .1em 0 .02em;
+    margin-left: -.04em;
+    /* TEXT-INDENT: 0 NÃO É SUPÉRFLUO.
+       text-indent é herdado e vale para a primeira linha de todo container de bloco,
+       e um inline-block é um container de bloco. As alternativas usam recuo pendente
+       (text-indent negativo com padding-left igual), e o .radicando herdava esses
+       −12 px: o algarismo saía do seu próprio quadro e ia parar em cima da letra da
+       alternativa. A questão 18, que tem radical em quatro das cinco alternativas,
+       saía "A)3√/3" no lugar de "A) √3/3". */
+    text-indent: 0;
+  }
+
+  /* Figuras um pouco menores que a coluna: a prova cabe em quatro folhas. */
+  .fig { width: 84%; }
+  .fig.alta { width: 66%; }
+  .q { margin-bottom: 4mm; }
+  .alts li { margin-bottom: .7mm; }
+  /* Equação não se parte entre linhas. */
+  .eq { white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="folha">
+
+  <div class="cabecalho">
+    <h1>Prova de Reavaliação da 2ª Etapa</h1>
+    <h2>Leis de Newton, forças e energia mecânica &nbsp;|&nbsp; Questões objetivas &nbsp;|&nbsp; Física I — Mecânica</h2>
+  </div>
+
+  <div class="campos">
+    <div class="campo"><label>Nome do aluno</label><div class="linha-campo"></div></div>
+    <div class="campo curto"><label>Turma</label><div class="linha-campo"></div></div>
+    <div class="campo curto"><label>Data</label><div class="linha-campo"></div></div>
+    <div class="campo nota"><label>Nota</label><div class="linha-campo"></div></div>
+  </div>
+
+  <div class="instrucoes">
+    <h3>Instruções</h3>
+    <ol>
+      <li>A prova tem <strong>20 questões</strong> de múltipla escolha, todas com o
+          mesmo peso. Marque <strong>uma única alternativa</strong> em cada uma.</li>
+      <li>Transcreva a letra escolhida para a <strong>grade de respostas</strong> abaixo. Vale o que
+          está na grade; questão com duas marcações ou com rasura na grade é anulada.</li>
+      <li>É <strong>proibido</strong> o uso de calculadora, celular, relógio inteligente ou
+          qualquer outro dispositivo eletrônico. Todas as contas fecham em números simples.</li>
+      <li>Use caneta esferográfica preta ou azul. Se precisar, peça ao professor folhas de rascunho.</li>
+    </ol>
+    <div class="dados"><strong>Dados:</strong> <strong>g</strong> = 10 m/s² &emsp; sen 30° = 1/2 &emsp; cos 30° = <span class="raiz">√<span class="radicando">3</span></span>/2 &emsp;
+      fios ideais &emsp; resistência do ar desprezada.<br>
+      <strong>Fórmulas:</strong> <strong>F<sub>R</sub></strong> = <strong>m</strong> · <strong>a</strong> &emsp; <strong>P</strong> = <strong>m</strong> · <strong>g</strong> &emsp; <strong>F<sub>at</sub></strong> = <strong>μ</strong> · <strong>N</strong> &emsp;
+      <strong>v</strong> = <strong>v<sub>0</sub></strong> + <strong>a</strong> · <strong>t</strong> &emsp; <strong>E<sub>c</sub></strong> = <strong>m</strong> · <strong>v</strong>²/2 &emsp; <strong>E<sub>pg</sub></strong> = <strong>m</strong> · <strong>g</strong> · <strong>h</strong> &emsp; <strong>E<sub>m</sub></strong> = <strong>E<sub>c</sub></strong> + <strong>E<sub>pg</sub></strong></div>
+  </div>
+
+  <div class="grade">
+    <h3>Grade de respostas</h3>
+    <div class="casas"><div class="casa"><span>1</span><div class="quadro"></div></div><div class="casa"><span>2</span><div class="quadro"></div></div><div class="casa"><span>3</span><div class="quadro"></div></div><div class="casa"><span>4</span><div class="quadro"></div></div><div class="casa"><span>5</span><div class="quadro"></div></div><div class="casa"><span>6</span><div class="quadro"></div></div><div class="casa"><span>7</span><div class="quadro"></div></div><div class="casa"><span>8</span><div class="quadro"></div></div><div class="casa"><span>9</span><div class="quadro"></div></div><div class="casa"><span>10</span><div class="quadro"></div></div><div class="casa"><span>11</span><div class="quadro"></div></div><div class="casa"><span>12</span><div class="quadro"></div></div><div class="casa"><span>13</span><div class="quadro"></div></div><div class="casa"><span>14</span><div class="quadro"></div></div><div class="casa"><span>15</span><div class="quadro"></div></div><div class="casa"><span>16</span><div class="quadro"></div></div><div class="casa"><span>17</span><div class="quadro"></div></div><div class="casa"><span>18</span><div class="quadro"></div></div><div class="casa"><span>19</span><div class="quadro"></div></div><div class="casa"><span>20</span><div class="quadro"></div></div></div>
+  </div>
+  <div class="colunas">
+    <article class="q">
+      <p class="txt"><span class="num">1.</span> Um carro arranca bruscamente, e o motorista sente as costas pressionadas contra o banco. Qual é a melhor explicação para essa sensação?</p>
+      <ol class="alts"><li><span class="L">A)</span> Uma força para trás passa a agir sobre o motorista no instante da arrancada.</li><li><span class="L">B)</span> O peso do motorista aumenta durante a arrancada.</li><li><span class="L">C)</span> O corpo do motorista tende a manter a velocidade que tinha, e é o carro que acelera para a frente.</li><li><span class="L">D)</span> O ar de dentro do carro empurra o motorista contra o banco.</li><li><span class="L">E)</span> A inércia é uma força que age para trás sempre que o carro acelera.</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">2.</span> Uma sonda espacial viaja muito longe de qualquer planeta ou estrela, de modo que nenhuma força age sobre ela. Com os motores desligados, ela se move a 15&nbsp;000&nbsp;m/s. Enquanto os motores continuarem desligados, a sonda</p>
+      <ol class="alts"><li><span class="L">A)</span> vai perdendo velocidade até parar.</li><li><span class="L">B)</span> segue em linha reta, sempre a 15 000&nbsp;m/s.</li><li><span class="L">C)</span> para imediatamente, porque não há força para mantê-la em movimento.</li><li><span class="L">D)</span> ganha velocidade aos poucos.</li><li><span class="L">E)</span> passa a descrever uma trajetória curva.</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">3.</span> Sobre um carrinho de 4&nbsp;kg age uma força resultante de 20&nbsp;N. Qual é o módulo da aceleração do carrinho?</p>
+      <ol class="alts"><li><span class="L">A)</span> 5&nbsp;m/s²</li><li><span class="L">B)</span> 80&nbsp;m/s²</li><li><span class="L">C)</span> 0,2&nbsp;m/s²</li><li><span class="L">D)</span> 24&nbsp;m/s²</li><li><span class="L">E)</span> 16&nbsp;m/s²</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">4.</span> Um carro de 1000&nbsp;kg acelera a 2&nbsp;m/s² numa estrada reta e horizontal. Qual é o módulo da força resultante sobre o carro?</p>
+      <ol class="alts"><li><span class="L">A)</span> 500&nbsp;N</li><li><span class="L">B)</span> 2000&nbsp;N</li><li><span class="L">C)</span> 1002&nbsp;N</li><li><span class="L">D)</span> 20 000&nbsp;N</li><li><span class="L">E)</span> 200&nbsp;N</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">5.</span> Sobre um bloco de 5&nbsp;kg, apoiado numa mesa horizontal sem atrito, agem duas forças horizontais de sentidos opostos, uma de 30&nbsp;N para a direita e outra de 10&nbsp;N para a esquerda, como mostra a figura. Qual é o módulo da aceleração do bloco?</p>
+      <figure class="fig" role="img" aria-label="Bloco sobre uma mesa horizontal sem atrito. Uma força de 30 N puxa o bloco para a direita e outra, de 10 N, para a esquerda.">
+        <svg viewBox="0 0 440 170" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="af-5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs><line x1="20" y1="120" x2="420" y2="120" stroke="#111" stroke-width="2.5"/><path d="M30,120 L19,133 M56,120 L45,133 M82,120 L71,133 M108,120 L97,133 M134,120 L123,133 M160,120 L149,133 M186,120 L175,133 M212,120 L201,133 M238,120 L227,133 M264,120 L253,133 M290,120 L279,133 M316,120 L305,133 M342,120 L331,133 M368,120 L357,133 M394,120 L383,133" stroke="#111" stroke-width="1.6" fill="none" opacity=".7"/><rect x="180" y="70" width="80" height="50" rx="3" fill="#f2f2f2" stroke="#111" stroke-width="2"/><line x1="260" y1="95" x2="360" y2="95" stroke="#111" stroke-width="3" marker-end="url(#af-5)"/><text x="310" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#111">30 N</text><line x1="180" y1="95" x2="100" y2="95" stroke="#111" stroke-width="3" marker-end="url(#af-5)"/><text x="140" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#111">10 N</text><text x="20" y="158" text-anchor="start" font-size="13" font-weight="700" fill="#111">mesa horizontal, sem atrito</text></svg>
+      </figure>
+      <ol class="alts"><li><span class="L">A)</span> 8&nbsp;m/s²</li><li><span class="L">B)</span> 6&nbsp;m/s²</li><li><span class="L">C)</span> 2&nbsp;m/s²</li><li><span class="L">D)</span> 4&nbsp;m/s²</li><li><span class="L">E)</span> 20&nbsp;m/s²</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">6.</span> Um bloco de 2&nbsp;kg, inicialmente em repouso sobre um piso horizontal sem atrito, passa a ser puxado por uma força horizontal constante de 10&nbsp;N. Qual é o módulo da velocidade do bloco 4&nbsp;s depois?</p>
+      <ol class="alts"><li><span class="L">A)</span> 5&nbsp;m/s</li><li><span class="L">B)</span> 40&nbsp;m/s</li><li><span class="L">C)</span> 2,5&nbsp;m/s</li><li><span class="L">D)</span> 80&nbsp;m/s</li><li><span class="L">E)</span> 20&nbsp;m/s</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">7.</span> Um caminhão bate de frente num carro pequeno. Durante a colisão, comparada com a força que o caminhão exerce sobre o carro, a força que o carro exerce sobre o caminhão é</p>
+      <ol class="alts"><li><span class="L">A)</span> menor, porque o carro tem massa menor.</li><li><span class="L">B)</span> maior, porque o carro sofre mais estragos.</li><li><span class="L">C)</span> igual em módulo e de sentido oposto.</li><li><span class="L">D)</span> nula, porque o carro é que é empurrado para trás.</li><li><span class="L">E)</span> igual em módulo e de mesmo sentido.</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">8.</span> Um livro está em repouso sobre uma mesa horizontal. Considere as afirmações:<ul class="afirmacoes"><li>I. O peso do livro e a força normal que a mesa exerce sobre ele formam um par ação–reação.</li><li>II. A reação ao peso do livro é a força com que o livro atrai a Terra.</li><li>III. As duas forças de um par ação–reação agem sempre em corpos diferentes.</li></ul>Estão CORRETAS apenas as afirmações:</p>
+      <ol class="alts"><li><span class="L">A)</span> I.</li><li><span class="L">B)</span> II.</li><li><span class="L">C)</span> I e II.</li><li><span class="L">D)</span> II e III.</li><li><span class="L">E)</span> I, II e III.</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">9.</span> Um astronauta tem massa de 80&nbsp;kg na Terra. Ele vai à Lua, onde g = 1,6&nbsp;m/s². Quais são, respectivamente, a massa e o peso do astronauta na Lua?</p>
+      <ol class="alts"><li><span class="L">A)</span> 80&nbsp;kg e 800&nbsp;N</li><li><span class="L">B)</span> 80&nbsp;kg e 128&nbsp;N</li><li><span class="L">C)</span> 12,8&nbsp;kg e 128&nbsp;N</li><li><span class="L">D)</span> 128&nbsp;kg e 128&nbsp;N</li><li><span class="L">E)</span> 50&nbsp;kg e 80&nbsp;N</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">10.</span> Uma caixa de 5&nbsp;kg está apoiada no chão. Uma pessoa puxa a caixa para cima com uma corda vertical, com força de 20&nbsp;N, mas a caixa continua em repouso no chão, como mostra a figura. Qual é o módulo da força normal que o chão exerce sobre a caixa?</p>
+      <figure class="fig" role="img" aria-label="Caixa apoiada no chão. Uma corda vertical presa ao alto da caixa é puxada para cima com uma força F de 20 N.">
+        <svg viewBox="0 0 420 220" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="af-10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs><line x1="20" y1="180" x2="400" y2="180" stroke="#111" stroke-width="2.5"/><path d="M30,180 L19,193 M56,180 L45,193 M82,180 L71,193 M108,180 L97,193 M134,180 L123,193 M160,180 L149,193 M186,180 L175,193 M212,180 L201,193 M238,180 L227,193 M264,180 L253,193 M290,180 L279,193 M316,180 L305,193 M342,180 L331,193 M368,180 L357,193 M394,180 L383,193" stroke="#111" stroke-width="1.6" fill="none" opacity=".7"/><rect x="160" y="125" width="100" height="55" rx="3" fill="#f2f2f2" stroke="#111" stroke-width="2"/><line x1="210" y1="125" x2="210" y2="40" stroke="#111" stroke-width="2"/><line x1="230" y1="110" x2="230" y2="45" stroke="#111" stroke-width="3" marker-end="url(#af-10)"/><text x="240" y="85" text-anchor="start" font-size="15" font-weight="700" fill="#111">F = 20 N</text><text x="198" y="60" text-anchor="end" font-size="13" font-weight="700" fill="#111">corda</text></svg>
+      </figure>
+      <ol class="alts"><li><span class="L">A)</span> 30&nbsp;N</li><li><span class="L">B)</span> 50&nbsp;N</li><li><span class="L">C)</span> 70&nbsp;N</li><li><span class="L">D)</span> 20&nbsp;N</li><li><span class="L">E)</span> zero</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">11.</span> Um balde de 8&nbsp;kg é erguido de um poço por uma corda vertical, com velocidade constante. Qual é o módulo da tração na corda durante a subida?</p>
+      <ol class="alts"><li><span class="L">A)</span> zero</li><li><span class="L">B)</span> 8&nbsp;N</li><li><span class="L">C)</span> 80&nbsp;N</li><li><span class="L">D)</span> mais de 80&nbsp;N, já que o balde está subindo</li><li><span class="L">E)</span> 160&nbsp;N</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">12.</span> Os blocos A, de 2&nbsp;kg, e B, de 3&nbsp;kg, estão ligados por um fio ideal sobre uma mesa horizontal sem atrito. A força F, de 20&nbsp;N, puxa o bloco B, como mostra a figura. Quais são, respectivamente, o módulo da aceleração do conjunto e a tração no fio que liga os blocos?</p>
+      <figure class="fig" role="img" aria-label="Dois blocos sobre uma mesa horizontal sem atrito, ligados por um fio. O bloco A está à esquerda; o bloco B, à direita. Uma força F de 20 N puxa o bloco B para a direita.">
+        <svg viewBox="0 0 460 190" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="af-12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs><line x1="20" y1="140" x2="440" y2="140" stroke="#111" stroke-width="2.5"/><path d="M30,140 L19,153 M56,140 L45,153 M82,140 L71,153 M108,140 L97,153 M134,140 L123,153 M160,140 L149,153 M186,140 L175,153 M212,140 L201,153 M238,140 L227,153 M264,140 L253,153 M290,140 L279,153 M316,140 L305,153 M342,140 L331,153 M368,140 L357,153 M394,140 L383,153 M420,140 L409,153" stroke="#111" stroke-width="1.6" fill="none" opacity=".7"/><rect x="70" y="95" width="62" height="45" rx="3" fill="#f2f2f2" stroke="#111" stroke-width="2"/><text x="101.0" y="122.5" text-anchor="middle" font-size="15" font-weight="700" fill="#111">A</text><line x1="132" y1="118" x2="212" y2="118" stroke="#111" stroke-width="3"/><text x="158" y="108" text-anchor="start" font-size="13" font-weight="700" fill="#111">fio</text><rect x="212" y="88" width="78" height="52" rx="3" fill="#f2f2f2" stroke="#111" stroke-width="2"/><text x="251.0" y="119.0" text-anchor="middle" font-size="15" font-weight="700" fill="#111">B</text><line x1="290" y1="114" x2="380" y2="114" stroke="#111" stroke-width="3" marker-end="url(#af-12)"/><text x="330" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#111">F = 20 N</text><text x="20" y="175" text-anchor="start" font-size="13" font-weight="700" fill="#111">mesa horizontal, sem atrito</text></svg>
+      </figure>
+      <ol class="alts"><li><span class="L">A)</span> 4&nbsp;m/s² e 8&nbsp;N</li><li><span class="L">B)</span> 4&nbsp;m/s² e 12&nbsp;N</li><li><span class="L">C)</span> 4&nbsp;m/s² e 20&nbsp;N</li><li><span class="L">D)</span> 10&nbsp;m/s² e 20&nbsp;N</li><li><span class="L">E)</span> 2&nbsp;m/s² e 4&nbsp;N</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">13.</span> Um livro é empurrado sobre uma mesa horizontal e, depois de solto, desliza um pouco e para. Por que o livro para?</p>
+      <ol class="alts"><li><span class="L">A)</span> Porque acaba a força da mão, que era o que o mantinha em movimento.</li><li><span class="L">B)</span> Porque a força de atrito que a mesa exerce sobre ele tem sentido contrário ao movimento.</li><li><span class="L">C)</span> Porque o peso do livro age contra o movimento.</li><li><span class="L">D)</span> Porque a força normal empurra o livro para trás.</li><li><span class="L">E)</span> Porque a inércia do livro se esgota.</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">14.</span> Um armário de 60&nbsp;kg está em repouso sobre um piso horizontal. O coeficiente de atrito estático entre o armário e o piso vale 0,5. Qual é o maior valor de uma força horizontal que pode ser aplicada ao armário sem que ele comece a deslizar?</p>
+      <ol class="alts"><li><span class="L">A)</span> 30&nbsp;N</li><li><span class="L">B)</span> 120&nbsp;N</li><li><span class="L">C)</span> 600&nbsp;N</li><li><span class="L">D)</span> 60&nbsp;N</li><li><span class="L">E)</span> 300&nbsp;N</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">15.</span> Uma caixa de 4&nbsp;kg é puxada sobre um piso horizontal por uma força horizontal de 30&nbsp;N. O coeficiente de atrito cinético entre a caixa e o piso vale 0,5. Qual é o módulo da aceleração da caixa?</p>
+      <ol class="alts"><li><span class="L">A)</span> 7,5&nbsp;m/s²</li><li><span class="L">B)</span> 5&nbsp;m/s²</li><li><span class="L">C)</span> 12,5&nbsp;m/s²</li><li><span class="L">D)</span> 2,5&nbsp;m/s²</li><li><span class="L">E)</span> 10&nbsp;m/s²</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">16.</span> Uma pessoa empurra horizontalmente uma caixa de 20&nbsp;kg com uma força de 60&nbsp;N, e a caixa desliza sobre o piso horizontal com velocidade constante. Qual é o coeficiente de atrito cinético entre a caixa e o piso?</p>
+      <ol class="alts"><li><span class="L">A)</span> 0,3</li><li><span class="L">B)</span> 3</li><li><span class="L">C)</span> 0,6</li><li><span class="L">D)</span> zero, pois a velocidade é constante</li><li><span class="L">E)</span> 0,03</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">17.</span> Um bloco é solto do repouso sobre uma rampa sem atrito que faz 30° com a horizontal, como mostra a figura. Qual é o módulo da aceleração do bloco na descida?</p>
+      <figure class="fig" role="img" aria-label="Bloco apoiado sobre um plano inclinado de 30 graus, sem atrito.">
+        <svg viewBox="0 0 440 260" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="af-17" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs><polygon points="40,220 360,220 360,36" fill="#fafafa" stroke="#111" stroke-width="2.5"/><path d="M50,220 L39,233 M76,220 L65,233 M102,220 L91,233 M128,220 L117,233 M154,220 L143,233 M180,220 L169,233 M206,220 L195,233 M232,220 L221,233 M258,220 L247,233 M284,220 L273,233 M310,220 L299,233 M336,220 L325,233" stroke="#111" stroke-width="1.6" fill="none" opacity=".7"/><path d="M100,220 A60,60 0 0,0 92,190" fill="none" stroke="#111" stroke-width="1.8"/><text x="106" y="213" text-anchor="start" font-size="14" font-weight="700" fill="#111">30°</text><g transform="translate(205,125.1) rotate(-30)"><rect x="-34" y="-28" width="68" height="28" rx="3" fill="#f2f2f2" stroke="#111" stroke-width="2"/></g><text x="40" y="250" text-anchor="start" font-size="13" font-weight="700" fill="#111">rampa sem atrito</text></svg>
+      </figure>
+      <ol class="alts"><li><span class="L">A)</span> 10&nbsp;m/s²</li><li><span class="L">B)</span> 5<span class="raiz">√<span class="radicando">3</span></span> m/s²</li><li><span class="L">C)</span> depende da massa do bloco</li><li><span class="L">D)</span> 20&nbsp;m/s²</li><li><span class="L">E)</span> 5&nbsp;m/s²</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">18.</span> Um skatista desce uma rampa. Despreze o atrito e a resistência do ar. Durante a descida,</p>
+      <ol class="alts"><li><span class="L">A)</span> a energia potencial gravitacional aumenta e a energia cinética diminui.</li><li><span class="L">B)</span> a energia potencial gravitacional e a energia cinética aumentam.</li><li><span class="L">C)</span> a energia potencial gravitacional diminui, a energia cinética aumenta e a energia mecânica permanece constante.</li><li><span class="L">D)</span> a energia mecânica aumenta, porque o skatista ganha velocidade.</li><li><span class="L">E)</span> a energia cinética permanece constante.</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">19.</span> Considere as afirmações sobre energia mecânica:<ul class="afirmacoes"><li>I. Desprezados o atrito e a resistência do ar, a energia mecânica de um corpo em queda livre permanece constante.</li><li>II. Se a velocidade de um carro dobra, a energia cinética dele também dobra.</li><li>III. Quando um carro freia até parar, a energia cinética dele se transforma principalmente em energia térmica nos freios e nos pneus.</li></ul>Estão CORRETAS apenas as afirmações:</p>
+      <ol class="alts"><li><span class="L">A)</span> I.</li><li><span class="L">B)</span> II.</li><li><span class="L">C)</span> I e II.</li><li><span class="L">D)</span> I e III.</li><li><span class="L">E)</span> I, II e III.</li></ol>
+    </article>
+    <article class="q">
+      <p class="txt"><span class="num">20.</span> Um carrinho de montanha-russa parte do repouso no alto de uma rampa, a 5&nbsp;m de altura em relação à base, e desce sem atrito. Despreze a resistência do ar. Qual é o módulo da velocidade do carrinho ao chegar à base da rampa?</p>
+      <ol class="alts"><li><span class="L">A)</span> 100&nbsp;m/s</li><li><span class="L">B)</span> 50&nbsp;m/s</li><li><span class="L">C)</span> 5&nbsp;m/s</li><li><span class="L">D)</span> depende da massa do carrinho</li><li><span class="L">E)</span> 10&nbsp;m/s</li></ol>
+    </article>
+  </div>
+</div>
+
+<button class="botao nao-imprime" onclick="window.print()">Imprimir / salvar em PDF</button>
+</body>
+</html>

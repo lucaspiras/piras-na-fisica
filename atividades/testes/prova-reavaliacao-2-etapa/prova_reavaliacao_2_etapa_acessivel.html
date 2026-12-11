@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Prova de Reavaliação da 2ª Etapa – Física I (versão acessível)</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../img/icons/favicon-32.png">
+  <script src="../../../js/theme.js"></script>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <link rel="stylesheet" href="../prova.css">
+<!--
+  Versão para aluno cego, lida por leitor de tela ou linha braille. Gerada por
+  not_commit/geradores/reavaliacao-2-etapa/gerar_acessivel.py: corrigir lá, não aqui.
+  Mesmas 20 questões, mesma ordem e mesmas letras da prova impressa. Sem marcação e sem banco.
+  Cada questão é um título de nível 2 (tecla H). A figura fica oculta do leitor de tela
+  (aria-hidden), porque a descrição logo abaixo traz tudo o que ela mostra. Unidades e
+  operações por extenso, porque o leitor de tela lê "m/s²" como "m barra s dois sobrescrito".
+-->
+<style>
+  /* Título da questão: o .question-number de prova.css, agora como h2 para a navegação. */
+  h2.question-number { margin: 0 0 .55rem; line-height: 1.3; font-family: inherit; }
+
+  /* Alternativa sem botão de marcar: mesma caixa da prova de Newton, sem cursor de clique. */
+  .option-item .option-row {
+    display: flex; align-items: flex-start; gap: .8rem;
+    background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px;
+    padding: .8rem 1.05rem; font-size: .98rem; line-height: 1.55;
+  }
+
+  .instructions-box h3 {
+    font-size: .9rem; color: var(--prova-cor); margin: 1rem 0 .4rem;
+    text-transform: uppercase; letter-spacing: .08em;
+  }
+
+  /* Figuras: o desenho da prova impressa, centrado e sem esticar. */
+  .graph-figure { padding: .75rem; }
+  .graph-figure svg { max-width: 520px; margin: 0 auto; }
+
+  .indice-questoes ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .indice-questoes a {
+    display: inline-block; min-width: 2.6rem; text-align: center; padding: .3rem .5rem;
+    border: 1.5px solid var(--border); border-radius: 8px; color: var(--prova-cor);
+    font-weight: 700; text-decoration: none;
+  }
+  .indice-questoes a:hover, .indice-questoes a:focus-visible {
+    border-color: var(--prova-foco); outline: 3px solid var(--prova-foco); outline-offset: 1px;
+  }
+  .fim-prova { text-align: center; font-weight: 700; color: var(--prova-cor); margin-top: 2rem; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Ir para o conteúdo da prova</a>
+
+<div id="header"></div>
+
+<main id="main-content">
+
+<div class="prova-hero">
+    <h1>Prova de Reavaliação da 2ª Etapa</h1>
+    <p class="header-subtitle">Leis de Newton, forças e energia mecânica. Versão acessível.</p>
+</div>
+
+<div class="exam-info-box" role="region" aria-label="Informações da prova">
+  <dl class="exam-info-grid">
+    <div class="exam-info-item">
+      <dt>Disciplina</dt>
+      <dd>Física I</dd>
+    </div>
+    <div class="exam-info-item">
+      <dt>Questões</dt>
+      <dd>20</dd>
+    </div>
+    <div class="exam-info-item conteudos">
+      <dt>Conteúdos cobrados</dt>
+      <dd>
+        <div class="conteudo-tags">
+          <span>Leis de Newton</span>
+          <span>Peso e força normal</span>
+          <span>Tração</span>
+          <span>Atrito</span>
+          <span>Plano inclinado</span>
+          <span>Energia mecânica</span>
+        </div>
+      </dd>
+    </div>
+  </dl>
+</div>
+
+<div class="instructions-box" role="region" aria-labelledby="instrucoes-titulo">
+  <h2 id="instrucoes-titulo">Instruções de acessibilidade</h2>
+  <ul>
+    <li>A prova tem <strong>20 questões</strong> de múltipla escolha, todas com o mesmo peso. Cada questão tem cinco alternativas, de A até E, e apenas uma é correta.</li>
+    <li>Marque a letra escolhida em cada questão numa folha, ou da forma combinada com o professor. Nada é marcado nesta página.</li>
+    <li>Cada questão começa com um título "Questão" seguido do número. Pela tecla <strong>H</strong>, o leitor de tela salta de uma questão para a seguinte.</li>
+    <li>As figuras estão descritas em texto, num quadro que começa com "Descrição da figura", logo abaixo do enunciado.</li>
+    <li><strong>Não é permitido o uso de calculadora.</strong> Todas as contas fecham em números simples.</li>
+  </ul>
+
+  <h3>Dados</h3>
+  <ul>
+    <li>Aceleração da gravidade: <strong>g</strong> igual a 10 metros por segundo ao quadrado.</li>
+    <li>Seno de 30 graus igual a um meio; cosseno de 30 graus igual a raiz de 3 dividido por 2.</li>
+    <li>Os fios são ideais, e a resistência do ar é desprezada.</li>
+  </ul>
+
+  <h3>Fórmulas</h3>
+  <ul>
+    <li>Segunda lei de Newton: força resultante, <strong>F R</strong>, igual a <strong>m</strong> vezes <strong>a</strong>.</li>
+    <li>Peso: <strong>P</strong> igual a <strong>m</strong> vezes <strong>g</strong>.</li>
+    <li>Força de atrito: <strong>F at</strong> igual ao coeficiente de atrito, <strong>mi</strong>, vezes a força normal, <strong>N</strong>.</li>
+    <li>Velocidade com aceleração constante: <strong>v</strong> igual a <strong>v zero</strong> mais <strong>a</strong> vezes <strong>t</strong>, em que v zero é a velocidade inicial.</li>
+    <li>Energia cinética: <strong>E c</strong> igual a <strong>m</strong> vezes <strong>v</strong> ao quadrado, dividido por 2.</li>
+    <li>Energia potencial gravitacional: <strong>E p g</strong> igual a <strong>m</strong> vezes <strong>g</strong> vezes <strong>h</strong>, em que h é a altura.</li>
+    <li>Energia mecânica: <strong>E m</strong> igual a <strong>E c</strong> mais <strong>E p g</strong>.</li>
+  </ul>
+</div>
+
+<nav class="question-card indice-questoes" aria-labelledby="indice-titulo">
+  <h2 id="indice-titulo" class="question-number">Índice das questões</h2>
+  <ul><li><a href="#q1" aria-label="Questão 1">1</a></li><li><a href="#q2" aria-label="Questão 2">2</a></li><li><a href="#q3" aria-label="Questão 3">3</a></li><li><a href="#q4" aria-label="Questão 4">4</a></li><li><a href="#q5" aria-label="Questão 5">5</a></li><li><a href="#q6" aria-label="Questão 6">6</a></li><li><a href="#q7" aria-label="Questão 7">7</a></li><li><a href="#q8" aria-label="Questão 8">8</a></li><li><a href="#q9" aria-label="Questão 9">9</a></li><li><a href="#q10" aria-label="Questão 10">10</a></li><li><a href="#q11" aria-label="Questão 11">11</a></li><li><a href="#q12" aria-label="Questão 12">12</a></li><li><a href="#q13" aria-label="Questão 13">13</a></li><li><a href="#q14" aria-label="Questão 14">14</a></li><li><a href="#q15" aria-label="Questão 15">15</a></li><li><a href="#q16" aria-label="Questão 16">16</a></li><li><a href="#q17" aria-label="Questão 17">17</a></li><li><a href="#q18" aria-label="Questão 18">18</a></li><li><a href="#q19" aria-label="Questão 19">19</a></li><li><a href="#q20" aria-label="Questão 20">20</a></li></ul>
+</nav>
+
+    <!-- Q1 -->
+    <section class="question-card" aria-labelledby="q1">
+      <h2 class="question-number" id="q1">Questão 1 de 20</h2>
+      <div class="question-text">Um carro arranca bruscamente, e o motorista sente as costas pressionadas contra o banco. Qual é a melhor explicação para essa sensação?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">Uma força para trás passa a agir sobre o motorista no instante da arrancada.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">O peso do motorista aumenta durante a arrancada.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">O corpo do motorista tende a manter a velocidade que tinha, e é o carro que acelera para a frente.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">O ar de dentro do carro empurra o motorista contra o banco.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">A inércia é uma força que age para trás sempre que o carro acelera.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q2 -->
+    <section class="question-card" aria-labelledby="q2">
+      <h2 class="question-number" id="q2">Questão 2 de 20</h2>
+      <div class="question-text">Uma sonda espacial viaja muito longe de qualquer planeta ou estrela, de modo que nenhuma força age sobre ela. Com os motores desligados, ela se move a 15 mil metros por segundo. Enquanto os motores continuarem desligados, a sonda:</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">vai perdendo velocidade até parar.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">segue em linha reta, sempre a 15 mil metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">para imediatamente, porque não há força para mantê-la em movimento.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">ganha velocidade aos poucos.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">passa a descrever uma trajetória curva.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q3 -->
+    <section class="question-card" aria-labelledby="q3">
+      <h2 class="question-number" id="q3">Questão 3 de 20</h2>
+      <div class="question-text">Sobre um carrinho de 4 quilogramas age uma força resultante de 20 newtons. Qual é o módulo da aceleração do carrinho?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">5 metros por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">80 metros por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">0,2 metro por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">24 metros por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">16 metros por segundo ao quadrado.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q4 -->
+    <section class="question-card" aria-labelledby="q4">
+      <h2 class="question-number" id="q4">Questão 4 de 20</h2>
+      <div class="question-text">Um carro de mil quilogramas acelera a 2 metros por segundo ao quadrado numa estrada reta e horizontal. Qual é o módulo da força resultante sobre o carro?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">500 newtons.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">2 mil newtons.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">1002 newtons.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">20 mil newtons.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">200 newtons.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q5 -->
+    <section class="question-card" aria-labelledby="q5">
+      <h2 class="question-number" id="q5">Questão 5 de 20</h2>
+      <div class="question-text">Sobre um bloco de 5 quilogramas, apoiado numa mesa horizontal sem atrito, agem duas forças horizontais de sentidos opostos, uma de 30 newtons para a direita e outra de 10 newtons para a esquerda, como mostra a figura descrita a seguir. Qual é o módulo da aceleração do bloco?</div>
+      <div class="graph-figure" aria-hidden="true"><svg viewBox="0 0 440 170" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="af-5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs><line x1="20" y1="120" x2="420" y2="120" stroke="#111" stroke-width="2.5"/><path d="M30,120 L19,133 M56,120 L45,133 M82,120 L71,133 M108,120 L97,133 M134,120 L123,133 M160,120 L149,133 M186,120 L175,133 M212,120 L201,133 M238,120 L227,133 M264,120 L253,133 M290,120 L279,133 M316,120 L305,133 M342,120 L331,133 M368,120 L357,133 M394,120 L383,133" stroke="#111" stroke-width="1.6" fill="none" opacity=".7"/><rect x="180" y="70" width="80" height="50" rx="3" fill="#f2f2f2" stroke="#111" stroke-width="2"/><line x1="260" y1="95" x2="360" y2="95" stroke="#111" stroke-width="3" marker-end="url(#af-5)"/><text x="310" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#111">30 N</text><line x1="180" y1="95" x2="100" y2="95" stroke="#111" stroke-width="3" marker-end="url(#af-5)"/><text x="140" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#111">10 N</text><text x="20" y="158" text-anchor="start" font-size="13" font-weight="700" fill="#111">mesa horizontal, sem atrito</text></svg></div>
+      <div class="graphic-notice" role="note" aria-label="Descrição da figura da questão 5">
+        <strong>Descrição da figura:</strong><br>
+        Um bloco sobre uma mesa horizontal sem atrito. Uma seta horizontal, de 30 newtons, sai do lado direito do bloco e aponta para a direita. Outra seta, de 10 newtons, sai do lado esquerdo e aponta para a esquerda.
+      </div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">8 metros por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">6 metros por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">2 metros por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">4 metros por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">20 metros por segundo ao quadrado.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q6 -->
+    <section class="question-card" aria-labelledby="q6">
+      <h2 class="question-number" id="q6">Questão 6 de 20</h2>
+      <div class="question-text">Um bloco de 2 quilogramas, inicialmente em repouso sobre um piso horizontal sem atrito, passa a ser puxado por uma força horizontal constante de 10 newtons. Qual é o módulo da velocidade do bloco 4 segundos depois?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">5 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">40 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">2,5 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">80 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">20 metros por segundo.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q7 -->
+    <section class="question-card" aria-labelledby="q7">
+      <h2 class="question-number" id="q7">Questão 7 de 20</h2>
+      <div class="question-text">Um caminhão bate de frente num carro pequeno. Durante a colisão, comparada com a força que o caminhão exerce sobre o carro, a força que o carro exerce sobre o caminhão é:</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">menor, porque o carro tem massa menor.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">maior, porque o carro sofre mais estragos.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">igual em módulo e de sentido oposto.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">nula, porque o carro é que é empurrado para trás.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">igual em módulo e de mesmo sentido.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q8 -->
+    <section class="question-card" aria-labelledby="q8">
+      <h2 class="question-number" id="q8">Questão 8 de 20</h2>
+      <div class="question-text">Um livro está em repouso sobre uma mesa horizontal. Considere as três afirmações:<ul class="afirmacoes"><li>Afirmação I. O peso do livro e a força normal que a mesa exerce sobre ele formam um par ação e reação.</li><li>Afirmação II. A reação ao peso do livro é a força com que o livro atrai a Terra.</li><li>Afirmação III. As duas forças de um par ação e reação agem sempre em corpos diferentes.</li></ul>Estão <strong>CORRETAS</strong> apenas as afirmações:</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">I.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">II.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">I e II.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">II e III.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">I, II e III.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q9 -->
+    <section class="question-card" aria-labelledby="q9">
+      <h2 class="question-number" id="q9">Questão 9 de 20</h2>
+      <div class="question-text">Um astronauta tem massa de 80 quilogramas na Terra. Ele vai à Lua, onde <strong>g</strong> é igual a 1,6 metros por segundo ao quadrado. Quais são, respectivamente, a massa e o peso do astronauta na Lua?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">80 quilogramas e 800 newtons.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">80 quilogramas e 128 newtons.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">12,8 quilogramas e 128 newtons.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">128 quilogramas e 128 newtons.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">50 quilogramas e 80 newtons.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q10 -->
+    <section class="question-card" aria-labelledby="q10">
+      <h2 class="question-number" id="q10">Questão 10 de 20</h2>
+      <div class="question-text">Uma caixa de 5 quilogramas está apoiada no chão. Uma pessoa puxa a caixa para cima com uma corda vertical, com força de 20 newtons, mas a caixa continua em repouso no chão, como mostra a figura descrita a seguir. Qual é o módulo da força normal que o chão exerce sobre a caixa?</div>
+      <div class="graph-figure" aria-hidden="true"><svg viewBox="0 0 420 220" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="af-10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs><line x1="20" y1="180" x2="400" y2="180" stroke="#111" stroke-width="2.5"/><path d="M30,180 L19,193 M56,180 L45,193 M82,180 L71,193 M108,180 L97,193 M134,180 L123,193 M160,180 L149,193 M186,180 L175,193 M212,180 L201,193 M238,180 L227,193 M264,180 L253,193 M290,180 L279,193 M316,180 L305,193 M342,180 L331,193 M368,180 L357,193 M394,180 L383,193" stroke="#111" stroke-width="1.6" fill="none" opacity=".7"/><rect x="160" y="125" width="100" height="55" rx="3" fill="#f2f2f2" stroke="#111" stroke-width="2"/><line x1="210" y1="125" x2="210" y2="40" stroke="#111" stroke-width="2"/><line x1="230" y1="110" x2="230" y2="45" stroke="#111" stroke-width="3" marker-end="url(#af-10)"/><text x="240" y="85" text-anchor="start" font-size="15" font-weight="700" fill="#111">F = 20 N</text><text x="198" y="60" text-anchor="end" font-size="13" font-weight="700" fill="#111">corda</text></svg></div>
+      <div class="graphic-notice" role="note" aria-label="Descrição da figura da questão 10">
+        <strong>Descrição da figura:</strong><br>
+        Uma caixa apoiada no chão. Uma corda vertical sai do alto da caixa, e uma seta ao lado dela, apontando para cima, indica a força <strong>F</strong> de 20 newtons.
+      </div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">30 newtons.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">50 newtons.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">70 newtons.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">20 newtons.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">zero.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q11 -->
+    <section class="question-card" aria-labelledby="q11">
+      <h2 class="question-number" id="q11">Questão 11 de 20</h2>
+      <div class="question-text">Um balde de 8 quilogramas é erguido de um poço por uma corda vertical, com velocidade constante. Qual é o módulo da tração na corda durante a subida?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">zero.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">8 newtons.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">80 newtons.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">mais de 80 newtons, já que o balde está subindo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">160 newtons.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q12 -->
+    <section class="question-card" aria-labelledby="q12">
+      <h2 class="question-number" id="q12">Questão 12 de 20</h2>
+      <div class="question-text">Os blocos A, de 2 quilogramas, e B, de 3 quilogramas, estão ligados por um fio ideal sobre uma mesa horizontal sem atrito. A força <strong>F</strong>, de 20 newtons, puxa o bloco B, como mostra a figura descrita a seguir. Quais são, respectivamente, o módulo da aceleração do conjunto e a tração no fio que liga os blocos?</div>
+      <div class="graph-figure" aria-hidden="true"><svg viewBox="0 0 460 190" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="af-12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs><line x1="20" y1="140" x2="440" y2="140" stroke="#111" stroke-width="2.5"/><path d="M30,140 L19,153 M56,140 L45,153 M82,140 L71,153 M108,140 L97,153 M134,140 L123,153 M160,140 L149,153 M186,140 L175,153 M212,140 L201,153 M238,140 L227,153 M264,140 L253,153 M290,140 L279,153 M316,140 L305,153 M342,140 L331,153 M368,140 L357,153 M394,140 L383,153 M420,140 L409,153" stroke="#111" stroke-width="1.6" fill="none" opacity=".7"/><rect x="70" y="95" width="62" height="45" rx="3" fill="#f2f2f2" stroke="#111" stroke-width="2"/><text x="101.0" y="122.5" text-anchor="middle" font-size="15" font-weight="700" fill="#111">A</text><line x1="132" y1="118" x2="212" y2="118" stroke="#111" stroke-width="3"/><text x="158" y="108" text-anchor="start" font-size="13" font-weight="700" fill="#111">fio</text><rect x="212" y="88" width="78" height="52" rx="3" fill="#f2f2f2" stroke="#111" stroke-width="2"/><text x="251.0" y="119.0" text-anchor="middle" font-size="15" font-weight="700" fill="#111">B</text><line x1="290" y1="114" x2="380" y2="114" stroke="#111" stroke-width="3" marker-end="url(#af-12)"/><text x="330" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#111">F = 20 N</text><text x="20" y="175" text-anchor="start" font-size="13" font-weight="700" fill="#111">mesa horizontal, sem atrito</text></svg></div>
+      <div class="graphic-notice" role="note" aria-label="Descrição da figura da questão 12">
+        <strong>Descrição da figura:</strong><br>
+        Dois blocos sobre uma mesa horizontal sem atrito, ligados por um fio. O bloco A está à esquerda e o bloco B, à direita. Uma seta presa ao lado direito do bloco B indica a força <strong>F</strong> de 20 newtons, puxando para a direita.
+      </div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">4 metros por segundo ao quadrado e 8 newtons.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">4 metros por segundo ao quadrado e 12 newtons.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">4 metros por segundo ao quadrado e 20 newtons.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">10 metros por segundo ao quadrado e 20 newtons.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">2 metros por segundo ao quadrado e 4 newtons.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q13 -->
+    <section class="question-card" aria-labelledby="q13">
+      <h2 class="question-number" id="q13">Questão 13 de 20</h2>
+      <div class="question-text">Um livro é empurrado sobre uma mesa horizontal e, depois de solto, desliza um pouco e para. Por que o livro para?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">Porque acaba a força da mão, que era o que o mantinha em movimento.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">Porque a força de atrito que a mesa exerce sobre ele tem sentido contrário ao movimento.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">Porque o peso do livro age contra o movimento.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">Porque a força normal empurra o livro para trás.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">Porque a inércia do livro se esgota.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q14 -->
+    <section class="question-card" aria-labelledby="q14">
+      <h2 class="question-number" id="q14">Questão 14 de 20</h2>
+      <div class="question-text">Um armário de 60 quilogramas está em repouso sobre um piso horizontal. O coeficiente de atrito estático entre o armário e o piso vale 0,5. Qual é o maior valor de uma força horizontal que pode ser aplicada ao armário sem que ele comece a deslizar?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">30 newtons.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">120 newtons.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">600 newtons.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">60 newtons.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">300 newtons.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q15 -->
+    <section class="question-card" aria-labelledby="q15">
+      <h2 class="question-number" id="q15">Questão 15 de 20</h2>
+      <div class="question-text">Uma caixa de 4 quilogramas é puxada sobre um piso horizontal por uma força horizontal de 30 newtons. O coeficiente de atrito cinético entre a caixa e o piso vale 0,5. Qual é o módulo da aceleração da caixa?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">7,5 metros por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">5 metros por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">12,5 metros por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">2,5 metros por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">10 metros por segundo ao quadrado.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q16 -->
+    <section class="question-card" aria-labelledby="q16">
+      <h2 class="question-number" id="q16">Questão 16 de 20</h2>
+      <div class="question-text">Uma pessoa empurra horizontalmente uma caixa de 20 quilogramas com uma força de 60 newtons, e a caixa desliza sobre o piso horizontal com velocidade constante. Qual é o coeficiente de atrito cinético entre a caixa e o piso?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">0,3.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">3.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">0,6.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">zero, pois a velocidade é constante.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">0,03.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q17 -->
+    <section class="question-card" aria-labelledby="q17">
+      <h2 class="question-number" id="q17">Questão 17 de 20</h2>
+      <div class="question-text">Um bloco é solto do repouso sobre uma rampa sem atrito que faz 30 graus com a horizontal, como mostra a figura descrita a seguir. Qual é o módulo da aceleração do bloco na descida?</div>
+      <div class="graph-figure" aria-hidden="true"><svg viewBox="0 0 440 260" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="af-17" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs><polygon points="40,220 360,220 360,36" fill="#fafafa" stroke="#111" stroke-width="2.5"/><path d="M50,220 L39,233 M76,220 L65,233 M102,220 L91,233 M128,220 L117,233 M154,220 L143,233 M180,220 L169,233 M206,220 L195,233 M232,220 L221,233 M258,220 L247,233 M284,220 L273,233 M310,220 L299,233 M336,220 L325,233" stroke="#111" stroke-width="1.6" fill="none" opacity=".7"/><path d="M100,220 A60,60 0 0,0 92,190" fill="none" stroke="#111" stroke-width="1.8"/><text x="106" y="213" text-anchor="start" font-size="14" font-weight="700" fill="#111">30°</text><g transform="translate(205,125.1) rotate(-30)"><rect x="-34" y="-28" width="68" height="28" rx="3" fill="#f2f2f2" stroke="#111" stroke-width="2"/></g><text x="40" y="250" text-anchor="start" font-size="13" font-weight="700" fill="#111">rampa sem atrito</text></svg></div>
+      <div class="graphic-notice" role="note" aria-label="Descrição da figura da questão 17">
+        <strong>Descrição da figura:</strong><br>
+        Um plano inclinado sem atrito, em forma de triângulo retângulo, com ângulo de 30 graus entre a rampa e o chão. Um bloco está apoiado sobre a rampa, mais ou menos no meio dela.
+      </div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">10 metros por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">5 vezes raiz de 3 metros por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">depende da massa do bloco.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">20 metros por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">5 metros por segundo ao quadrado.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q18 -->
+    <section class="question-card" aria-labelledby="q18">
+      <h2 class="question-number" id="q18">Questão 18 de 20</h2>
+      <div class="question-text">Um skatista desce uma rampa. Despreze o atrito e a resistência do ar. Durante a descida:</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">a energia potencial gravitacional aumenta e a energia cinética diminui.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">a energia potencial gravitacional e a energia cinética aumentam.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">a energia potencial gravitacional diminui, a energia cinética aumenta e a energia mecânica permanece constante.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">a energia mecânica aumenta, porque o skatista ganha velocidade.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">a energia cinética permanece constante.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q19 -->
+    <section class="question-card" aria-labelledby="q19">
+      <h2 class="question-number" id="q19">Questão 19 de 20</h2>
+      <div class="question-text">Considere as três afirmações sobre energia mecânica:<ul class="afirmacoes"><li>Afirmação I. Desprezados o atrito e a resistência do ar, a energia mecânica de um corpo em queda livre permanece constante.</li><li>Afirmação II. Se a velocidade de um carro dobra, a energia cinética dele também dobra.</li><li>Afirmação III. Quando um carro freia até parar, a energia cinética dele se transforma principalmente em energia térmica nos freios e nos pneus.</li></ul>Estão <strong>CORRETAS</strong> apenas as afirmações:</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">I.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">II.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">I e II.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">I e III.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">I, II e III.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q20 -->
+    <section class="question-card" aria-labelledby="q20">
+      <h2 class="question-number" id="q20">Questão 20 de 20</h2>
+      <div class="question-text">Um carrinho de montanha-russa parte do repouso no alto de uma rampa, a 5 metros de altura em relação à base, e desce sem atrito. Despreze a resistência do ar. Qual é o módulo da velocidade do carrinho ao chegar à base da rampa?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">100 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">50 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">5 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">depende da massa do carrinho.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">10 metros por segundo.</span></div></li>
+      </ul>
+    </section>
+
+    <p class="fim-prova">Fim da prova.</p>
+
+</main>
+
+<footer></footer>
+
+<script src="../../../js/include.js"></script>
+</body>
+</html>

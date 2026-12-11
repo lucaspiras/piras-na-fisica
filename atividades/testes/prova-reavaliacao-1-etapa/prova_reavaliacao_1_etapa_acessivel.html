@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Prova de Reavaliação da 1ª Etapa – Física I (versão acessível)</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../img/icons/favicon-32.png">
+  <script src="../../../js/theme.js"></script>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <link rel="stylesheet" href="../prova.css">
+<!--
+  Versão para aluno cego, lida por leitor de tela ou linha braille. Gerada por
+  not_commit/geradores/reavaliacao-1-etapa/gerar_acessivel.py: corrigir lá, não aqui.
+  Mesmas 20 questões, mesma ordem e mesmas letras da prova impressa. Sem marcação e sem banco.
+  Cada questão é um título de nível 2 (tecla H). A figura fica oculta do leitor de tela
+  (aria-hidden), porque a descrição logo abaixo traz tudo o que ela mostra. Unidades e
+  operações por extenso, porque o leitor de tela lê "m/s²" como "m barra s dois sobrescrito".
+-->
+<style>
+  /* Título da questão: o .question-number de prova.css, agora como h2 para a navegação. */
+  h2.question-number { margin: 0 0 .55rem; line-height: 1.3; font-family: inherit; }
+
+  /* Alternativa sem botão de marcar: mesma caixa da prova de Newton, sem cursor de clique. */
+  .option-item .option-row {
+    display: flex; align-items: flex-start; gap: .8rem;
+    background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px;
+    padding: .8rem 1.05rem; font-size: .98rem; line-height: 1.55;
+  }
+
+  .instructions-box h3 {
+    font-size: .9rem; color: var(--prova-cor); margin: 1rem 0 .4rem;
+    text-transform: uppercase; letter-spacing: .08em;
+  }
+
+  /* Figuras: o desenho da prova impressa, centrado e sem esticar. */
+  .graph-figure { padding: .75rem; }
+  .graph-figure svg { max-width: 520px; margin: 0 auto; }
+
+  .indice-questoes ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .indice-questoes a {
+    display: inline-block; min-width: 2.6rem; text-align: center; padding: .3rem .5rem;
+    border: 1.5px solid var(--border); border-radius: 8px; color: var(--prova-cor);
+    font-weight: 700; text-decoration: none;
+  }
+  .indice-questoes a:hover, .indice-questoes a:focus-visible {
+    border-color: var(--prova-foco); outline: 3px solid var(--prova-foco); outline-offset: 1px;
+  }
+  .fim-prova { text-align: center; font-weight: 700; color: var(--prova-cor); margin-top: 2rem; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Ir para o conteúdo da prova</a>
+
+<div id="header"></div>
+
+<main id="main-content">
+
+<div class="prova-hero">
+    <h1>Prova de Reavaliação da 1ª Etapa</h1>
+    <p class="header-subtitle">Unidades de medida, MRU, MRUV e queda livre. Versão acessível.</p>
+</div>
+
+<div class="exam-info-box" role="region" aria-label="Informações da prova">
+  <dl class="exam-info-grid">
+    <div class="exam-info-item">
+      <dt>Disciplina</dt>
+      <dd>Física I</dd>
+    </div>
+    <div class="exam-info-item">
+      <dt>Questões</dt>
+      <dd>20</dd>
+    </div>
+    <div class="exam-info-item conteudos">
+      <dt>Conteúdos cobrados</dt>
+      <dd>
+        <div class="conteudo-tags">
+          <span>Unidades de medida</span>
+          <span>Posição, deslocamento e velocidade média</span>
+          <span>MRU</span>
+          <span>MRUV</span>
+          <span>Gráficos do movimento</span>
+          <span>Queda livre e lançamento vertical</span>
+        </div>
+      </dd>
+    </div>
+  </dl>
+</div>
+
+<div class="instructions-box" role="region" aria-labelledby="instrucoes-titulo">
+  <h2 id="instrucoes-titulo">Instruções de acessibilidade</h2>
+  <ul>
+    <li>A prova tem <strong>20 questões</strong> de múltipla escolha, todas com o mesmo peso. Cada questão tem cinco alternativas, de A até E, e apenas uma é correta.</li>
+    <li>Marque a letra escolhida em cada questão numa folha, ou da forma combinada com o professor. Nada é marcado nesta página.</li>
+    <li>Cada questão começa com um título "Questão" seguido do número. Pela tecla <strong>H</strong>, o leitor de tela salta de uma questão para a seguinte.</li>
+    <li>As figuras estão descritas em texto, num quadro que começa com "Descrição da figura", logo abaixo do enunciado.</li>
+    <li><strong>Não é permitido o uso de calculadora.</strong> Todas as contas fecham em números simples.</li>
+  </ul>
+
+  <h3>Dados</h3>
+  <ul>
+    <li>Aceleração da gravidade: <strong>g</strong> igual a 10 metros por segundo ao quadrado.</li>
+    <li>A resistência do ar é desprezada.</li>
+  </ul>
+
+  <h3>Fórmulas</h3>
+  <ul>
+    <li>Deslocamento: <strong>d</strong> igual a <strong>x</strong> menos <strong>x zero</strong>, em que x zero é a posição inicial.</li>
+    <li>Velocidade média: <strong>v média</strong> igual a <strong>d</strong> dividido por <strong>t</strong>.</li>
+    <li>Função horária do MRU: <strong>x de t</strong> igual a <strong>x zero</strong> mais <strong>v</strong> vezes <strong>t</strong>.</li>
+    <li>Velocidade no MRUV: <strong>v</strong> igual a <strong>v zero</strong> mais <strong>a</strong> vezes <strong>t</strong>, em que v zero é a velocidade inicial.</li>
+    <li>Função horária do MRUV: <strong>x de t</strong> igual a <strong>x zero</strong> mais <strong>v zero</strong> vezes <strong>t</strong>, mais <strong>a</strong> vezes <strong>t</strong> ao quadrado, dividido por 2.</li>
+    <li>Equação de Torricelli: <strong>v</strong> ao quadrado igual a <strong>v zero</strong> ao quadrado mais 2 vezes <strong>a</strong> vezes <strong>d</strong>.</li>
+  </ul>
+</div>
+
+<nav class="question-card indice-questoes" aria-labelledby="indice-titulo">
+  <h2 id="indice-titulo" class="question-number">Índice das questões</h2>
+  <ul><li><a href="#q1" aria-label="Questão 1">1</a></li><li><a href="#q2" aria-label="Questão 2">2</a></li><li><a href="#q3" aria-label="Questão 3">3</a></li><li><a href="#q4" aria-label="Questão 4">4</a></li><li><a href="#q5" aria-label="Questão 5">5</a></li><li><a href="#q6" aria-label="Questão 6">6</a></li><li><a href="#q7" aria-label="Questão 7">7</a></li><li><a href="#q8" aria-label="Questão 8">8</a></li><li><a href="#q9" aria-label="Questão 9">9</a></li><li><a href="#q10" aria-label="Questão 10">10</a></li><li><a href="#q11" aria-label="Questão 11">11</a></li><li><a href="#q12" aria-label="Questão 12">12</a></li><li><a href="#q13" aria-label="Questão 13">13</a></li><li><a href="#q14" aria-label="Questão 14">14</a></li><li><a href="#q15" aria-label="Questão 15">15</a></li><li><a href="#q16" aria-label="Questão 16">16</a></li><li><a href="#q17" aria-label="Questão 17">17</a></li><li><a href="#q18" aria-label="Questão 18">18</a></li><li><a href="#q19" aria-label="Questão 19">19</a></li><li><a href="#q20" aria-label="Questão 20">20</a></li></ul>
+</nav>
+
+    <!-- Q1 -->
+    <section class="question-card" aria-labelledby="q1">
+      <h2 class="question-number" id="q1">Questão 1 de 20</h2>
+      <div class="question-text">Um ciclista pedala a 36 quilômetros por hora. Essa velocidade, expressa em metros por segundo, é igual a:</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">36 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">3,6 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">10 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">129,6 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">100 metros por segundo.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q2 -->
+    <section class="question-card" aria-labelledby="q2">
+      <h2 class="question-number" id="q2">Questão 2 de 20</h2>
+      <div class="question-text">Considere as quatro afirmações sobre conversão de unidades:<ul class="afirmacoes"><li>Afirmação I. 2,5 quilogramas equivalem a 2500 gramas.</li><li>Afirmação II. 1,5 hora equivale a 90 minutos.</li><li>Afirmação III. 350 centímetros equivalem a 35 metros.</li><li>Afirmação IV. 20 metros por segundo equivalem a 72 quilômetros por hora.</li></ul>Estão <strong>CORRETAS</strong> apenas as afirmações:</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">I e II.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">I, II e IV.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">II e III.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">III e IV.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">I, II, III e IV.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q3 -->
+    <section class="question-card" aria-labelledby="q3">
+      <h2 class="question-number" id="q3">Questão 3 de 20</h2>
+      <div class="question-text">No Sistema Internacional de Unidades, o SI, as unidades de base de comprimento, massa e tempo são, respectivamente:</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">quilômetro, grama e hora.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">centímetro, grama e segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">metro, grama e minuto.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">quilômetro, quilograma e segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">metro, quilograma e segundo.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q4 -->
+    <section class="question-card" aria-labelledby="q4">
+      <h2 class="question-number" id="q4">Questão 4 de 20</h2>
+      <div class="question-text">Uma pessoa caminha 400 metros para o norte, numa rua reta, e depois volta 150 metros para o sul. Quais são, respectivamente, a distância percorrida e o módulo do deslocamento da pessoa?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">550 metros e 250 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">250 metros e 550 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">550 metros e 550 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">400 metros e 150 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">250 metros e 250 metros.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q5 -->
+    <section class="question-card" aria-labelledby="q5">
+      <h2 class="question-number" id="q5">Questão 5 de 20</h2>
+      <div class="question-text">Uma família viaja 300 quilômetros de carro. A viagem dura 4 horas no total, incluindo uma parada de 1 hora para o almoço. Qual é a velocidade média do carro na viagem completa?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">100 quilômetros por hora.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">60 quilômetros por hora.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">1200 quilômetros por hora.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">75 quilômetros por hora.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">50 quilômetros por hora.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q6 -->
+    <section class="question-card" aria-labelledby="q6">
+      <h2 class="question-number" id="q6">Questão 6 de 20</h2>
+      <div class="question-text">A posição de um móvel em MRU é dada pela função <strong>x de t</strong> igual a 20 mais 4<strong>t</strong>, com <strong>x</strong> em metros e <strong>t</strong> em segundos. Quais são, respectivamente, a posição inicial e a velocidade do móvel?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">4 metros e 20 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">20 metros e 4 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">24 metros e 4 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">zero e 4 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">20 metros e 24 metros por segundo.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q7 -->
+    <section class="question-card" aria-labelledby="q7">
+      <h2 class="question-number" id="q7">Questão 7 de 20</h2>
+      <div class="question-text">Um carrinho se move em MRU segundo a função <strong>x de t</strong> igual a 60 menos 4<strong>t</strong>, com <strong>x</strong> em metros e <strong>t</strong> em segundos. Em que instante ele passa pela origem das posições, isto é, por <strong>x</strong> igual a zero?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">60 segundos.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">4 segundos.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">240 segundos.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">56 segundos.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">15 segundos.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q8 -->
+    <section class="question-card" aria-labelledby="q8">
+      <h2 class="question-number" id="q8">Questão 8 de 20</h2>
+      <div class="question-text">Um carro anda em MRU a 90 quilômetros por hora numa estrada reta. Quanto tempo ele leva para percorrer 45 quilômetros?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">2 horas.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">45 minutos.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">30 minutos.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">50 minutos.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">20 minutos.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q9 -->
+    <section class="question-card" aria-labelledby="q9">
+      <h2 class="question-number" id="q9">Questão 9 de 20</h2>
+      <div class="question-text">Dois carros, A e B, estão numa estrada reta, separados por 600 metros, e andam um em direção ao outro em MRU. O carro A anda a 20 metros por segundo, e o carro B, a 10 metros por segundo. Depois de quanto tempo eles se encontram?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">20 segundos.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">60 segundos.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">30 segundos.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">10 segundos.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">40 segundos.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q10 -->
+    <section class="question-card" aria-labelledby="q10">
+      <h2 class="question-number" id="q10">Questão 10 de 20</h2>
+      <div class="question-text">Um trem de 200 metros de comprimento, a 20 metros por segundo constantes, atravessa uma ponte de 400 metros. Quanto tempo se passa entre o instante em que a frente do trem entra na ponte e o instante em que a traseira sai dela?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">20 segundos.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">10 segundos.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">40 segundos.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">30 segundos.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">12 segundos.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q11 -->
+    <section class="question-card" aria-labelledby="q11">
+      <h2 class="question-number" id="q11">Questão 11 de 20</h2>
+      <div class="question-text">Um carro parte do repouso e atinge 30 metros por segundo em 6 segundos, numa pista reta, com aceleração constante. Qual é o módulo da aceleração do carro?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">5 metros por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">180 metros por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">0,2 metro por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">6 metros por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">30 metros por segundo ao quadrado.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q12 -->
+    <section class="question-card" aria-labelledby="q12">
+      <h2 class="question-number" id="q12">Questão 12 de 20</h2>
+      <div class="question-text">Uma moto a 10 metros por segundo passa a acelerar, em linha reta, com aceleração constante de 2 metros por segundo ao quadrado. Qual é a velocidade da moto 5 segundos depois?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">10 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">12 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">20 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">25 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">50 metros por segundo.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q13 -->
+    <section class="question-card" aria-labelledby="q13">
+      <h2 class="question-number" id="q13">Questão 13 de 20</h2>
+      <div class="question-text">A posição de um móvel em MRUV é dada pela função <strong>x de t</strong> igual a 10 mais 4<strong>t</strong> mais 3<strong>t</strong> ao quadrado, com <strong>x</strong> em metros e <strong>t</strong> em segundos. Quais são, respectivamente, a velocidade inicial e a aceleração do móvel?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">10 metros por segundo e 4 metros por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">4 metros por segundo e 3 metros por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">10 metros por segundo e 3 metros por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">4 metros por segundo e 6 metros por segundo ao quadrado.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">3 metros por segundo e 4 metros por segundo ao quadrado.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q14 -->
+    <section class="question-card" aria-labelledby="q14">
+      <h2 class="question-number" id="q14">Questão 14 de 20</h2>
+      <div class="question-text">Um carro a 20 metros por segundo freia em linha reta, com desaceleração constante de 4 metros por segundo ao quadrado, até parar. Que distância ele percorre durante a frenagem?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">100 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">80 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">5 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">25 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">50 metros.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q15 -->
+    <section class="question-card" aria-labelledby="q15">
+      <h2 class="question-number" id="q15">Questão 15 de 20</h2>
+      <div class="question-text">Um bloco parte do repouso e desliza em linha reta com aceleração constante de 2 metros por segundo ao quadrado. Que distância ele percorre nos primeiros 6 segundos?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">12 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">36 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">72 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">6 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">24 metros.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q16 -->
+    <section class="question-card" aria-labelledby="q16">
+      <h2 class="question-number" id="q16">Questão 16 de 20</h2>
+      <div class="question-text">Um carro acelera uniformemente, numa estrada reta, de 10 metros por segundo até 30 metros por segundo em 4 segundos. Que distância ele percorre nesse intervalo?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">120 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">40 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">160 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">20 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">80 metros.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q17 -->
+    <section class="question-card" aria-labelledby="q17">
+      <h2 class="question-number" id="q17">Questão 17 de 20</h2>
+      <div class="question-text">O gráfico descrito a seguir mostra a posição <strong>x</strong> de uma bicicleta em MRU em função do tempo <strong>t</strong>. Qual é a velocidade da bicicleta?</div>
+      <div class="graph-figure" aria-hidden="true"><svg viewBox="0 0 440 210" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="s-17" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+ <line x1="60" y1="170" x2="412" y2="170" stroke="#111" stroke-width="2" marker-end="url(#s-17)"/>
+ <line x1="60" y1="170" x2="60" y2="12" stroke="#111" stroke-width="2" marker-end="url(#s-17)"/>
+ <path d="M60,30 H380 V170" fill="none" stroke="#111" stroke-width="1.3" stroke-dasharray="5 4"/>
+ <polyline points="60,135 380,30" fill="none" stroke="#111" stroke-width="3"/>
+ <g font-size="13" font-weight="700" fill="#111" text-anchor="middle"><text x="60" y="188">0</text><text x="167" y="188">2</text><text x="273" y="188">4</text><text x="380" y="188">6</text></g>
+ <path d="M167,170 v5 M273,170 v5 M380,170 v5 M55,135 h5 M55,100 h5 M55,65 h5 M55,30 h5" stroke="#111" stroke-width="1.6"/>
+ <g font-size="13" font-weight="700" fill="#111" text-anchor="end"><text x="50" y="140">10</text><text x="50" y="105">20</text><text x="50" y="70">30</text><text x="50" y="35">40</text></g>
+ <text x="70" y="22" font-size="14" font-weight="700" fill="#111">x (m)</text>
+ <text x="430" y="200" font-size="14" font-weight="700" fill="#111" text-anchor="end">t (s)</text></svg></div>
+      <div class="graphic-notice" role="note" aria-label="Descrição da figura da questão 17">
+        <strong>Descrição da figura:</strong><br>
+        Gráfico da posição <strong>x</strong>, em metros, no eixo vertical, em função do tempo <strong>t</strong>, em segundos, no eixo horizontal. O gráfico é uma reta crescente. No instante zero, a posição é 10 metros. No instante 6 segundos, a posição é 40 metros.
+      </div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">10 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">6,7 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">5 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">30 metros por segundo.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">4 metros por segundo.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q18 -->
+    <section class="question-card" aria-labelledby="q18">
+      <h2 class="question-number" id="q18">Questão 18 de 20</h2>
+      <div class="question-text">O gráfico descrito a seguir mostra a velocidade <strong>v</strong> de um carro em função do tempo <strong>t</strong>, nos 4 primeiros segundos do movimento. Que distância o carro percorre nesse intervalo?</div>
+      <div class="graph-figure" aria-hidden="true"><svg viewBox="0 0 440 210" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="s-18" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+ <line x1="60" y1="170" x2="412" y2="170" stroke="#111" stroke-width="2" marker-end="url(#s-18)"/>
+ <line x1="60" y1="170" x2="60" y2="12" stroke="#111" stroke-width="2" marker-end="url(#s-18)"/>
+ <path d="M60,40 H380 V170" fill="none" stroke="#111" stroke-width="1.3" stroke-dasharray="5 4"/>
+ <polyline points="60,170 380,40" fill="none" stroke="#111" stroke-width="3"/>
+ <g font-size="13" font-weight="700" fill="#111" text-anchor="middle"><text x="60" y="188">0</text><text x="140" y="188">1</text><text x="220" y="188">2</text><text x="300" y="188">3</text><text x="380" y="188">4</text></g>
+ <path d="M140,170 v5 M220,170 v5 M300,170 v5 M380,170 v5 M55,137.5 h5 M55,105 h5 M55,72.5 h5 M55,40 h5" stroke="#111" stroke-width="1.6"/>
+ <g font-size="13" font-weight="700" fill="#111" text-anchor="end"><text x="50" y="142.5">5</text><text x="50" y="110">10</text><text x="50" y="77.5">15</text><text x="50" y="45">20</text></g>
+ <text x="70" y="22" font-size="14" font-weight="700" fill="#111">v (m/s)</text>
+ <text x="430" y="200" font-size="14" font-weight="700" fill="#111" text-anchor="end">t (s)</text></svg></div>
+      <div class="graphic-notice" role="note" aria-label="Descrição da figura da questão 18">
+        <strong>Descrição da figura:</strong><br>
+        Gráfico da velocidade <strong>v</strong>, em metros por segundo, no eixo vertical, em função do tempo <strong>t</strong>, em segundos, no eixo horizontal. O gráfico é uma reta crescente. No instante zero, a velocidade é zero. No instante 4 segundos, a velocidade é 20 metros por segundo.
+      </div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">40 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">80 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">5 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">20 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">24 metros.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q19 -->
+    <section class="question-card" aria-labelledby="q19">
+      <h2 class="question-number" id="q19">Questão 19 de 20</h2>
+      <div class="question-text">Uma pedra é solta, a partir do repouso, do alto de um prédio de 45 metros de altura. Despreze a resistência do ar. Quanto tempo a pedra leva para chegar ao chão?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">4,5 segundos.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">9 segundos.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">2 segundos.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">3 segundos.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">1,5 segundo.</span></div></li>
+      </ul>
+    </section>
+    <!-- Q20 -->
+    <section class="question-card" aria-labelledby="q20">
+      <h2 class="question-number" id="q20">Questão 20 de 20</h2>
+      <div class="question-text">Uma bola é lançada verticalmente para cima, a 20 metros por segundo. Despreze a resistência do ar. Qual é a altura máxima atingida pela bola, medida a partir do ponto de lançamento?</div>
+      <ul class="options-list">
+        <li class="option-item"><div class="option-row"><span class="option-letter">A)</span> <span class="option-label">40 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">B)</span> <span class="option-label">20 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">C)</span> <span class="option-label">10 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">D)</span> <span class="option-label">2 metros.</span></div></li>
+        <li class="option-item"><div class="option-row"><span class="option-letter">E)</span> <span class="option-label">200 metros.</span></div></li>
+      </ul>
+    </section>
+
+    <p class="fim-prova">Fim da prova.</p>
+
+</main>
+
+<footer></footer>
+
+<script src="../../../js/include.js"></script>
+</body>
+</html>

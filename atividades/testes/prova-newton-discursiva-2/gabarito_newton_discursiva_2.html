@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabarito — Prova de Física, Leis de Newton (discursiva, 19/10/2026)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #000;
+    background: #e9e9ec;
+  }
+
+  .folha {
+    width: 210mm;
+    margin: 0 auto;
+    padding: 12mm 14mm 16mm;
+    background: #fff;
+  }
+
+  /* ── cabeçalho ── */
+  .cabecalho { text-align: center; border-bottom: 1.6px solid #000; padding-bottom: 3mm; }
+  .cabecalho h1 { font-size: 13pt; text-transform: uppercase; letter-spacing: .05em; }
+  .cabecalho h2 { font-size: 9.5pt; font-weight: normal; margin-top: 1.2mm; }
+
+  .campos { display: flex; gap: 5mm; margin: 4mm 0; }
+  .campo { display: flex; flex-direction: column; flex: 1; }
+  .campo.curto { flex: 0 0 26mm; }
+  .campo.nota  { flex: 0 0 24mm; }
+  .campo label { font-size: 7pt; font-weight: bold; text-transform: uppercase; letter-spacing: .05em; }
+  .campo .linha-campo { border-bottom: 1px solid #000; height: 6mm; }
+  .campo.nota .linha-campo { border: 1.4px solid #000; height: 11mm; }
+
+  .instrucoes {
+    border: 1.2px solid #000;
+    padding: 2.5mm 3mm;
+    font-size: 8.6pt;
+    line-height: 1.5;
+    margin-bottom: 5mm;
+  }
+  .instrucoes h3 { font-size: 8.6pt; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 1.2mm; }
+  .instrucoes ol { margin: 0 0 0 4.5mm; }
+  .instrucoes li { margin-bottom: 0.8mm; }
+  .dados { margin-top: 1.8mm; padding-top: 1.8mm; border-top: 1px dashed #777; }
+
+  /* ── figuras ── */
+  .fig svg { display: block; width: 100%; height: auto; }
+
+  .botao {
+    display: block; margin: 6mm auto; padding: 9px 30px;
+    background: #1a56db; color: #fff; border: none; border-radius: 6px;
+    font: bold 14px Arial, sans-serif; cursor: pointer;
+  }
+
+  @page { size: A4; margin: 18mm 14mm 18mm; }
+
+  @media print {
+    body { background: #fff; }
+    .folha { width: auto; padding: 0; }
+    .nao-imprime { display: none !important; }
+  }
+
+  body { font-size: 10.5pt; line-height: 1.45; }
+
+  /* ── questões ──
+     O que não pode se partir é o SUBITEM: pergunta separada do seu espaço de resposta,
+     ou metade das pautas numa folha e metade na outra, atrapalha quem escreve. Proibir
+     a questão inteira de se partir, por outro lado, custa caro: cada uma passa de
+     200 mm, duas nunca cabem na mesma página e a prova vai a 8 folhas, com um terço de
+     papel em branco no pé de cada uma. Com a trava no subitem, a prova fecha em menos
+     páginas e nenhum item fica cortado ao meio. */
+  .questao {
+    margin-bottom: 7mm;
+    padding-top: 2mm;
+  }
+  /* questão que começa folha nova e não se parte; cabe inteira, conferido na geração */
+  .questao.propria {
+    break-before: page;      page-break-before: always;
+    break-inside: avoid;     page-break-inside: avoid;
+  }
+  .questao h2 {
+    font-size: 10.5pt;
+    border-bottom: 1px solid #000;
+    padding-bottom: 1.2mm;
+    margin-bottom: 2.4mm;
+    break-after: avoid;               /* o título não fica sozinho no pé da página */
+    page-break-after: avoid;
+  }
+  /* enunciado e figura andam juntos com o que vem depois */
+  .enunciado, .questao > .fig { break-after: avoid; page-break-after: avoid; }
+  .questao h2 .num { text-transform: uppercase; letter-spacing: .04em; }
+  .questao h2 .tema { font-weight: normal; font-style: italic; }
+  .vale { font-weight: normal; font-size: 8.4pt; color: #444; white-space: nowrap; }
+  .vale.total { float: right; font-weight: bold; color: #000; }
+
+  .enunciado { text-align: justify; margin-bottom: 2mm; }
+
+  .fig { margin: 2.5mm auto 3mm; width: 92mm; border: 1px solid #999; }
+
+  .item { margin-top: 3mm; break-inside: avoid; page-break-inside: avoid; }
+  .pergunta { display: flex; gap: 2mm; text-align: justify; }
+  .letra { font-weight: bold; flex: 0 0 auto; }
+
+  /* espaço de resposta */
+  .pauta { margin: 1.5mm 0 0 6mm; }
+  .linha { height: 8.5mm; border-bottom: 1px solid #b9b9b9; }
+  .caixa { margin: 1.5mm 0 0 6mm; border: 1px solid #b9b9b9; }
+
+  /* resolução, só no gabarito: recuada e com barra à esquerda, para não se confundir
+     com a continuação do enunciado quando o professor corrige de relance */
+  .resolucao {
+    margin: 1.5mm 0 0 6mm;
+    padding: 1.6mm 0 1.6mm 3mm;
+    border-left: 2.5px solid #000;
+    background: #f4f4f4;
+    font-size: 9.6pt;
+    text-align: justify;
+  }
+  /* SEM realce de fundo no <strong>.
+     A tarja cinza foi pensada para a resposta final saltar aos olhos, mas ela pega
+     qualquer <strong>, e numa resolução de texto, como a da questão 1b, pinta "peso",
+     "normal", "na Terra" e "na mesa", que são ênfase e não resposta. O resultado fica
+     salpicado, e o retângulo ainda se parte ao fim da linha. O negrito sozinho já
+     destaca o que precisa, e não mente sobre o que é resposta. */
+
+  /* ── resposta ilustrada, só no gabarito ──────────────────────────────────
+     Cor por força, e a mesma paleta em todos os diagramas: quem folheia o
+     gabarito aprende a paleta uma vez e depois lê a figura sem consultar a
+     legenda. A reação de um par ação–reação leva a cor da ação, tracejada,
+     que é o que torna visível que as duas são a mesma interação. O gabarito
+     não é para imprimir, então a cor pode trabalhar. */
+  .resolucao p { margin: 0 0 1.4mm; }
+  .resolucao p:last-child { margin-bottom: 0; }
+  .resolucao .obs { color: #333; font-size: 9.2pt; }
+  .resolucao .eq {
+    margin: 0.6mm 0 0.6mm 3mm;
+    font-family: "Cambria Math", Cambria, Georgia, serif;
+    font-size: 10.4pt;
+    line-height: 1.5;
+  }
+  .dgm {
+    margin: 2.2mm 0 1mm; width: 100%; max-width: 128mm;
+    border: 1px solid #ccd; border-radius: 2mm; background: #fff;
+    padding: 1.5mm;
+  }
+  .dgm svg { display: block; width: 100%; height: auto; }
+  .legenda {
+    display: flex; flex-wrap: wrap; gap: 0.6mm 4mm;
+    font-size: 8.4pt; color: #333; margin: 0 0 2mm;
+  }
+  .legenda i {
+    display: inline-block; width: 9px; height: 9px; border-radius: 2px;
+    margin-right: 1.6mm; vertical-align: -1px;
+  }
+
+  /* === CORES DAS FIGURAS === */
+  /* Mesma paleta do catálogo em img/animacoes/. Em classe, e não em atributo, para o
+     .svg avulso poder carregar a versão noturna junto. */
+  /* `:root` serve aos dois destinos de uma vez: na página HTML ele é o elemento html,
+     e as variáveis descem para o SVG embutido E para a legenda ao lado dele; no
+     arquivo .svg avulso, o elemento raiz é o próprio svg. Preso num seletor `svg`, o
+     bloco pintava o desenho e deixava as bolinhas da legenda sem cor. */
+  :root {
+    --fig-superficie-2:#f8fafc;
+    --fig-corpo:       #f1f5f9;
+    --fig-corpo-b:     #334155;
+    --fig-apoio:       #64748b;
+    --fig-guia:        #cbd5e1;
+    --fig-divisor:     #e2e8f0;
+    --fig-texto:       #334155;
+    --fig-rotulo:      #64748b;
+    --fig-peso:        #9333ea;
+    --fig-normal:      #16a34a;
+    --fig-atrito:      #ea580c;
+    --fig-aplicada:    #ef4444;
+    --fig-tracao:      #0e7490;
+    --fig-cinza:       #94a3b8;
+  }
+  .fig-chao      { fill: none; stroke: var(--fig-apoio); stroke-width: 2.6; }
+  .fig-chao-fino { fill: none; stroke: var(--fig-guia);  stroke-width: 1.4; }
+  .fig-corpo     { fill: var(--fig-corpo);   stroke: var(--fig-corpo-b); stroke-width: 1.8; }
+  .fig-corpo-2   { fill: var(--fig-divisor); stroke: var(--fig-apoio);   stroke-width: 1.6; }
+  .fig-rampa     { fill: var(--fig-superficie-2); stroke: var(--fig-corpo-b); stroke-width: 2; }
+  .fig-haste     { fill: none; stroke: var(--fig-corpo-b); stroke-width: 2; }
+  .fig-divisor   { fill: none; stroke: var(--fig-divisor); stroke-width: 1.4; stroke-dasharray: 5 4; }
+  .fig-cabine    { fill: none; stroke: var(--fig-apoio); stroke-width: 1.6; stroke-dasharray: 6 4; }
+  .fig-terra     { fill: none; stroke: var(--fig-apoio); stroke-width: 2; }
+  .fig-tarja     { fill: var(--fig-superficie-2); opacity: .9; }
+  .fig-texto     { fill: var(--fig-texto); }
+  .fig-rotulo    { fill: var(--fig-rotulo); }
+  .fig-v-peso     { fill: none; stroke: var(--fig-peso);     stroke-width: 2.8; }
+  .fig-v-normal   { fill: none; stroke: var(--fig-normal);   stroke-width: 2.8; }
+  .fig-v-atrito   { fill: none; stroke: var(--fig-atrito);   stroke-width: 2.8; }
+  .fig-v-aplicada { fill: none; stroke: var(--fig-aplicada); stroke-width: 2.8; }
+  .fig-v-tracao   { fill: none; stroke: var(--fig-tracao);   stroke-width: 2.8; }
+  .fig-v-fantasma { fill: none; stroke: var(--fig-cinza);    stroke-width: 2.2; }
+  .fig-trac       { stroke-dasharray: 5 3; }
+  .fig-fina       { stroke-width: 2.2; }
+  .fig-p-peso     { fill: var(--fig-peso); }
+  .fig-p-normal   { fill: var(--fig-normal); }
+  .fig-p-atrito   { fill: var(--fig-atrito); }
+  .fig-p-aplicada { fill: var(--fig-aplicada); }
+  .fig-p-tracao   { fill: var(--fig-tracao); }
+  .fig-p-fantasma { fill: var(--fig-cinza); }
+  .fig-r-peso     { fill: var(--fig-peso); }
+  .fig-r-normal   { fill: var(--fig-normal); }
+  .fig-r-atrito   { fill: var(--fig-atrito); }
+  .fig-r-aplicada { fill: var(--fig-aplicada); }
+  .fig-r-tracao   { fill: var(--fig-tracao); }
+  .fig-r-cinza    { fill: var(--fig-cinza); }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fig-superficie-2:#172033;
+      --fig-corpo:       #1e293b;
+      --fig-corpo-b:     #cbd5e1;
+      --fig-apoio:       #94a3b8;
+      --fig-guia:        #475569;
+      --fig-divisor:     #334155;
+      --fig-texto:       #e2e8f0;
+      --fig-rotulo:      #94a3b8;
+      --fig-peso:        #c084fc;
+      --fig-normal:      #4ade80;
+      --fig-atrito:      #fb923c;
+      --fig-aplicada:    #f87171;
+      --fig-tracao:      #22d3ee;
+      --fig-cinza:       #64748b;
+    }
+  }
+  /* === FIM DAS CORES DAS FIGURAS === */
+</style>
+</head>
+<body>
+<div class="folha">
+
+  <div style="border:2px solid #000;background:#ececec;padding:2.5mm 3mm;margin-bottom:4mm;text-align:center;font-weight:bold;text-transform:uppercase;letter-spacing:.08em">
+    Gabarito e resolução comentada — uso do professor
+  </div>
+
+  <div class="cabecalho">
+    <h1>Gabarito — Prova de Física</h1>
+    <h2>Leis de Newton e Forças &nbsp;|&nbsp; Questões discursivas &nbsp;|&nbsp; Física I — Mecânica</h2>
+  </div>
+
+  <div class="instrucoes">
+    <h3>Instruções</h3>
+    <ol>
+      <li>Toda questão exige <strong>desenvolvimento completo</strong>. Resposta solta, sem as
+          contas e sem o raciocínio que levou até ela, não recebe a pontuação do item.</li>
+      <li><strong>O desenvolvimento e a resposta final pontuam separadamente</strong>: um
+          desenvolvimento correto que termine em erro de conta ainda vale parte dos pontos, e
+          uma resposta certa sem desenvolvimento, não.</li>
+      <li>É <strong>proibido</strong> o uso de calculadora, celular, relógio inteligente ou
+          qualquer outro dispositivo eletrônico. Todas as contas fecham em números simples.</li>
+      <li>Use caneta esferográfica preta ou azul. Diagramas podem ser feitos a lápis.</li>
+      <li>Nos itens que pedem representação das forças, <strong>nomeie cada vetor</strong>
+          (peso, normal, tração, atrito) e desenhe-o aplicado no corpo a que se refere.</li>
+      <li>A prova tem <strong>5 questões</strong> e <strong>20 itens</strong>, cada item
+          valendo <strong>0,5</strong>, num total de <strong>10,0</strong>.</li>
+    </ol>
+    <div class="dados"><strong>Dados:</strong> g = 10 m/s² &nbsp;·&nbsp;
+      sen 37° = 0,6 &nbsp;·&nbsp; cos 37° = 0,8 &nbsp;·&nbsp;
+      sen 53° = 0,8 &nbsp;·&nbsp; cos 53° = 0,6 &nbsp;·&nbsp;
+      fios, cabos e polias ideais &nbsp;·&nbsp; resistência do ar desprezada.</div>
+  </div>
+
+    <section class="questao">
+      <h2><span class="num">Questão 1</span> <span class="tema">As leis de Newton na prática</span>
+        <span class="vale total">(1,5)</span></h2>
+      <p class="enunciado">Os itens a seguir tratam de situações em que a intuição costuma discordar da Física. Em cada um, responda e <strong>justifique</strong>.</p>
+      <div class="item">
+        <div class="pergunta"><span class="letra">a)</span> <span>Um skatista parado encosta as mãos na parede do ginásio, empurra a parede e sai deslizando para trás. Qual força o põe em movimento, sobre que corpo ela age e <strong>quais leis de Newton</strong> explicam isso?
+          <span class="vale">(0,5)</span></span></div>
+      </div>
+        <div class="resolucao"><p>As mãos empurram a parede; pela <strong>terceira lei</strong>, a parede empurra as mãos com uma força de mesmo módulo e sentido oposto. É essa força, que age <strong>sobre o skatista</strong>, que o põe em movimento.</p><p>Pela <strong>segunda lei</strong>, essa força é a resultante sobre ele e produz a aceleração que o tira do repouso.</p><p class="obs">São duas leis, e é isso que o item cobra: a terceira explica <em>por que existe</em> a força sobre o skatista, e a segunda explica <em>o que ela faz</em>. A primeira ainda aparece depois: terminado o empurrão, nenhuma força horizontal age nele, e ele segue deslizando. Erro frequente: dizer que o skatista se move porque “empurrou a parede”, sem perceber que a força que o acelera é a que a parede faz <strong>nele</strong>.</p></div>
+      <div class="item">
+        <div class="pergunta"><span class="letra">b)</span> <span>Um paraquedista salta. No início da queda a sua velocidade aumenta, até que, em certo instante, ele passa a cair com <strong>velocidade constante</strong>. Identifique as forças que agem sobre ele nesse segundo momento, compare os módulos dessas forças e justifique a sua resposta <strong>com as leis de Newton</strong>.
+          <span class="vale">(0,5)</span></span></div>
+      </div>
+        <div class="resolucao"><p>Agem duas forças: o <strong>peso</strong>, para baixo, e a <strong>resistência do ar</strong>, para cima.</p><p>No início, o peso é maior que a resistência do ar. A resultante aponta para baixo e, pela <strong>segunda lei</strong>, ele acelera. À medida que a velocidade aumenta, a resistência do ar também aumenta.</p><p>Quando a resistência do ar <strong>iguala o peso em módulo</strong>, a resultante fica nula. Pela <strong>primeira lei</strong>, a velocidade deixa de mudar: é a velocidade constante do enunciado.</p><p class="eq">P = R<sub>ar</sub> &nbsp;&nbsp;(em módulo, com sentidos opostos)</p><p class="obs">Cabe perceber que velocidade constante não significa ausência de forças, e sim forças que se cancelam. O paraquedista continua pesando o mesmo o tempo todo; o que mudou foi a resistência do ar, que cresceu com a velocidade até empatar.</p></div>
+      <div class="item">
+        <div class="pergunta"><span class="letra">c)</span> <span>Um estudante dá um empurrão no estojo sobre a carteira e solta. O estojo desliza um pouco e para. Um colega conclui: <em>“ele parou porque a força acabou”</em>. Corrija a afirmação, dizendo o que de fato faz o estojo parar.
+          <span class="vale">(0,5)</span></span></div>
+      </div>
+        <div class="resolucao"><p>A afirmação está errada porque <strong>força não é algo que o corpo carrega</strong>. O empurrão existiu só enquanto a mão esteve em contato com o estojo, e terminou ali.</p><p>Depois disso, nenhuma força horizontal o empurra para a frente. O que age é a <strong>força de atrito</strong> entre o estojo e a carteira, contrária ao movimento. Pela <strong>segunda lei</strong>, ela produz uma desaceleração, e o estojo para.</p><p class="obs">Sem atrito, pela <strong>primeira lei</strong>, o estojo seguiria em linha reta e com velocidade constante indefinidamente. O estojo não para por falta de força: ele para por <em>causa</em> de uma força.</p></div>
+    </section>
+
+    <section class="questao">
+      <h2><span class="num">Questão 2</span> <span class="tema">Força inclinada, sem atrito</span>
+        <span class="vale total">(2,5)</span></h2>
+      <p class="enunciado">Um engradado de <strong>20 kg</strong>, inicialmente em repouso, é puxado sobre um piso horizontal <strong>sem atrito</strong> por uma corda que forma <strong>53° acima da horizontal</strong>, com força de <strong>100 N</strong>, como mostra a figura.</p>
+      <figure class="fig" style="width:92mm" role="img" aria-label="Engradado sobre um piso horizontal sem atrito, puxado por uma corda que forma 53 graus acima da horizontal, com força de 100 newtons.">
+        <svg data-avulso="prova-newton-discursiva-2/2-corda-53" viewBox="0 0 440 240" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="p4-corda" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs><line x1="20" y1="200" x2="420" y2="200" stroke="#111" stroke-width="2.2"/><path d="M30,200 L20,212 M54,200 L44,212 M78,200 L68,212 M102,200 L92,212 M126,200 L116,212 M150,200 L140,212 M174,200 L164,212 M198,200 L188,212 M222,200 L212,212 M246,200 L236,212 M270,200 L260,212 M294,200 L284,212 M318,200 L308,212 M342,200 L332,212 M366,200 L356,212 M390,200 L380,212 M414,200 L404,212" stroke="#111" stroke-width="1.3" fill="none" opacity=".75"/><rect x="110" y="134" width="100" height="66" rx="3" fill="#f2f2f2" stroke="#111" stroke-width="2"/><text x="160" y="173" text-anchor="middle" font-size="16" font-weight="700" fill="#111">engradado</text><line x1="210" y1="134" x2="288" y2="30" stroke="#111" stroke-width="2.6" marker-end="url(#p4-corda)"/><line x1="210" y1="134" x2="300" y2="134" stroke="#111" stroke-width="1.1" stroke-dasharray="5 4"/><path d="M258,134 A48,48 0 0,0 238.8,95.6" fill="none" stroke="#111" stroke-width="1.4"/><text x="298" y="26" font-size="15" font-weight="700" fill="#111">F = 100 N</text><text x="258" y="114" font-size="14" font-weight="700" fill="#111">53°</text><text x="20" y="230" font-size="13" font-weight="400" fill="#111">piso horizontal, sem atrito</text></svg>
+      </figure>
+      <div class="item">
+        <div class="pergunta"><span class="letra">a)</span> <span>Decomponha a força da corda nas direções <strong>horizontal e vertical</strong>, indicando o valor de cada componente.
+          <span class="vale">(0,5)</span></span></div>
+      </div>
+        <div class="resolucao"><figure class="fig" style="width:82mm" role="img" aria-label="Engradado com a força da corda decomposta nas direções horizontal e vertical, além do peso e da normal."><svg data-avulso="prova-newton-discursiva-2/r2a-decomposicao-da-forca" viewBox="0 0 440 250" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="g2-r2a-peso" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-peso"/></marker><marker id="g2-r2a-normal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-normal"/></marker><marker id="g2-r2a-atrito" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-atrito"/></marker><marker id="g2-r2a-aplicada" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-aplicada"/></marker><marker id="g2-r2a-tracao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-tracao"/></marker><marker id="g2-r2a-fantasma" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-fantasma"/></marker></defs><line x1="20" y1="200" x2="420" y2="200" class="fig-chao"/><path d="M29,200 L20,211 M51,200 L42,211 M73,200 L64,211 M95,200 L86,211 M117,200 L108,211 M139,200 L130,211 M161,200 L152,211 M183,200 L174,211 M205,200 L196,211 M227,200 L218,211 M249,200 L240,211 M271,200 L262,211 M293,200 L284,211 M315,200 L306,211 M337,200 L328,211 M359,200 L350,211 M381,200 L372,211 M403,200 L394,211" class="fig-chao-fino"/><rect x="110" y="134" width="100" height="66" rx="3" class="fig-corpo"/><line x1="210" y1="134" x2="288" y2="30" class="fig-v-aplicada " marker-end="url(#g2-r2a-aplicada)"/><text x="292" y="30" class="fig-r-aplicada" font-size="14" font-weight="700" text-anchor="start">F = 100 N</text><line x1="210" y1="134" x2="257" y2="134" class="fig-v-aplicada fig-trac fig-fina" marker-end="url(#g2-r2a-aplicada)"/><text x="216" y="126" class="fig-r-aplicada" font-size="12" font-weight="700" text-anchor="start">F cos 53° = 60 N</text><line x1="210" y1="134" x2="210" y2="72" class="fig-v-aplicada fig-trac fig-fina" marker-end="url(#g2-r2a-aplicada)"/><text x="118" y="66" class="fig-r-aplicada" font-size="12" font-weight="700" text-anchor="start">F sen 53° = 80 N</text><path d="M257,134 L257,72 L210,72" class="fig-divisor"/><line x1="160" y1="167" x2="160" y2="236" class="fig-v-peso " marker-end="url(#g2-r2a-peso)"/><text x="166" y="232" class="fig-r-peso" font-size="14" font-weight="700" text-anchor="start">P = 200 N</text><line x1="160" y1="167" x2="160" y2="100" class="fig-v-normal " marker-end="url(#g2-r2a-normal)"/><text x="166" y="104" class="fig-r-normal" font-size="14" font-weight="700" text-anchor="start">N = 120 N</text><text x="20" y="240" class="fig-rotulo" font-size="12" font-weight="700" text-anchor="start">a normal cai de 200 para 120 N: a corda alivia o apoio</text></svg></figure><p>A componente horizontal usa o cosseno, e a vertical, o seno:</p><p class="eq">F<sub>x</sub> = F · cos 53°</p><p class="eq">F<sub>x</sub> = 100 · 0,6</p><p class="eq">F<sub>x</sub> = <strong>60 N</strong></p><p class="eq">F<sub>y</sub> = F · sen 53°</p><p class="eq">F<sub>y</sub> = 100 · 0,8</p><p class="eq">F<sub>y</sub> = <strong>80 N</strong></p><p class="obs">A componente vertical é a maior porque 53° passa de 45°: quanto mais em pé a corda, mais ela levanta e menos ela arrasta.</p></div>
+      <div class="item">
+        <div class="pergunta"><span class="letra">b)</span> <span>Determine o módulo da <strong>força normal</strong> que o piso exerce sobre o engradado.
+          <span class="vale">(0,5)</span></span></div>
+      </div>
+        <div class="resolucao"><p>Na vertical agem a normal e a componente vertical da força, para cima, e o peso, para baixo. O engradado não sobe nem afunda, então a aceleração vertical é nula:</p><p class="eq">P = m · g</p><p class="eq">P = 20 · 10 = 200 N</p><p class="eq">F<sub>Ry</sub> = m · a</p><p class="eq">N + F<sub>y</sub> − P = 0</p><p class="eq">N = 200 − 80</p><p class="eq">N = <strong>120 N</strong></p><p class="obs">A corda <strong>alivia</strong> o apoio: a normal cai de 200 N para 120 N. Esse é o ponto da questão. Se a força apertasse o engradado para baixo, a normal <em>passaria</em> do peso. A normal não é “igual ao peso”: ela é o que sobra do equilíbrio vertical.</p></div>
+      <div class="item">
+        <div class="pergunta"><span class="letra">c)</span> <span>Determine o módulo da <strong>aceleração</strong> do engradado.
+          <span class="vale">(0,5)</span></span></div>
+      </div>
+        <div class="resolucao"><p>Na horizontal, a única força é a componente F<sub>x</sub>, porque o piso não tem atrito:</p><p class="eq">F<sub>Rx</sub> = m · a</p><p class="eq">F<sub>x</sub> = m · a</p><p class="eq">60 = 20 · a</p><p class="eq">a = <strong>3 m/s²</strong></p><p class="obs">A componente vertical não entra nesta conta: ela é perpendicular ao movimento e já foi usada no item anterior, para achar a normal.</p></div>
+      <div class="item">
+        <div class="pergunta"><span class="letra">d)</span> <span>Determine o módulo da <strong>velocidade</strong> do engradado depois de 4 s.
+          <span class="vale">(0,5)</span></span></div>
+      </div>
+        <div class="resolucao"><p>O engradado parte do repouso, com aceleração constante:</p><p class="eq">v = v<sub>0</sub> + a · t</p><p class="eq">v = 0 + 3 · 4</p><p class="eq">v = <strong>12 m/s</strong></p></div>
+      <div class="item">
+        <div class="pergunta"><span class="letra">e)</span> <span>Determine a <strong>distância</strong> percorrida pelo engradado nesses mesmos 4 s.
+          <span class="vale">(0,5)</span></span></div>
+      </div>
+        <div class="resolucao"><p>Com v<sub>0</sub> = 0 e aceleração constante:</p><p class="eq">d = v<sub>0</sub> · t + a · t² / 2</p><p class="eq">d = 0 + 3 · 4² / 2</p><p class="eq">d = 3 · 16 / 2</p><p class="eq">d = <strong>24 m</strong></p><p class="obs">Também fecha pela velocidade média: a velocidade vai de 0 a 12 m/s, então a média é 6 m/s, e 6 · 4 = 24 m.</p></div>
+    </section>
+
+    <section class="questao">
+      <h2><span class="num">Questão 3</span> <span class="tema">Bloco lançado rampa acima</span>
+        <span class="vale total">(2,0)</span></h2>
+      <p class="enunciado">Um bloco de <strong>5 kg</strong> é lançado <strong>para cima</strong> ao longo de uma rampa de 37°, com velocidade inicial de <strong>16 m/s</strong>. O coeficiente de atrito cinético entre o bloco e a rampa vale <strong>0,25</strong>.</p>
+      <figure class="fig" style="width:66mm" role="img" aria-label="Bloco de 5 kg sobre uma rampa de 37 graus, subindo com velocidade inicial de 16 metros por segundo.">
+        <svg data-avulso="prova-newton-discursiva-2/3-rampa-subindo" viewBox="0 0 360 260" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="p4-rampa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs><path d="M40,40 L40,224 L292,224 Z" fill="#f7f7f7" stroke="#111" stroke-width="2.2"/><line x1="40" y1="224" x2="340" y2="224" stroke="#111" stroke-width="2.2"/><path d="M50,224 L40,236 M74,224 L64,236 M98,224 L88,236 M122,224 L112,236 M146,224 L136,236 M170,224 L160,236 M194,224 L184,236 M218,224 L208,236 M242,224 L232,236 M266,224 L256,236 M290,224 L280,236 M314,224 L304,236 M338,224 L328,236" stroke="#111" stroke-width="1.3" fill="none" opacity=".75"/><g transform="translate(176,142) rotate(36.87)"><rect x="-27" y="-36" width="54" height="36" rx="3" fill="#f2f2f2" stroke="#111" stroke-width="2"/><text x="0" y="-12" text-anchor="middle" font-size="15" font-weight="700" fill="#111">5 kg</text></g><line x1="150" y1="104" x2="92" y2="60" stroke="#111" stroke-width="2.6" marker-end="url(#p4-rampa)"/><path d="M250,224 A42,42 0 0,0 258.6,199.2" fill="none" stroke="#111" stroke-width="1.4"/><text x="96" y="48" font-size="15" font-weight="700" fill="#111">v₀ = 16 m/s</text><text x="226" y="217" font-size="14" font-weight="700" fill="#111">37°</text><text x="170" y="250" font-size="13" font-weight="400" fill="#111">rampa com atrito</text></svg>
+      </figure>
+      <div class="item">
+        <div class="pergunta"><span class="letra">a)</span> <span>Represente no quadro abaixo <strong>todas as forças</strong> que agem sobre o bloco <strong>enquanto ele sobe</strong>, nomeando cada uma. Preste atenção ao <strong>sentido da força de atrito</strong>.
+          <span class="vale">(0,5)</span></span></div>
+      </div>
+        <div class="resolucao"><figure class="fig" style="width:86mm" role="img" aria-label="Bloco subindo a rampa, com o peso decomposto, a normal perpendicular à rampa e a força de atrito apontando rampa abaixo."><svg data-avulso="prova-newton-discursiva-2/r3a-subindo-a-rampa" viewBox="0 0 400 284" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="g2-r3a-peso" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-peso"/></marker><marker id="g2-r3a-normal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-normal"/></marker><marker id="g2-r3a-atrito" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-atrito"/></marker><marker id="g2-r3a-aplicada" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-aplicada"/></marker><marker id="g2-r3a-tracao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-tracao"/></marker><marker id="g2-r3a-fantasma" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-fantasma"/></marker></defs><path d="M40,40 L40,224 L292,224 Z" class="fig-rampa"/><line x1="40" y1="224" x2="340" y2="224" class="fig-chao"/><path d="M49,224 L40,235 M71,224 L62,235 M93,224 L84,235 M115,224 L106,235 M137,224 L128,235 M159,224 L150,235 M181,224 L172,235 M203,224 L194,235 M225,224 L216,235 M247,224 L238,235 M269,224 L260,235 M291,224 L282,235 M313,224 L304,235 M335,224 L326,235" class="fig-chao-fino"/><g transform="translate(182,142) rotate(36.87)"><rect x="-24" y="-30" width="48" height="30" rx="3" class="fig-corpo"/></g><line x1="176" y1="130" x2="176" y2="190" class="fig-v-peso " marker-end="url(#g2-r3a-peso)"/><text x="182" y="194" class="fig-r-peso" font-size="13" font-weight="700" text-anchor="start">P = 50 N</text><line x1="176" y1="130" x2="204.8" y2="151.6" class="fig-v-peso fig-trac fig-fina" marker-end="url(#g2-r3a-peso)"/><text x="209.8" y="167.6" class="fig-r-peso" font-size="11" font-weight="700" text-anchor="start">P sen 37° = 30 N</text><line x1="176" y1="130" x2="147.2" y2="168.4" class="fig-v-peso fig-trac fig-fina" marker-end="url(#g2-r3a-peso)"/><text x="43.2" y="182.4" class="fig-r-peso" font-size="11" font-weight="700" text-anchor="start">P cos 37° = 40 N</text><line x1="176" y1="130" x2="204.8" y2="91.6" class="fig-v-normal " marker-end="url(#g2-r3a-normal)"/><text x="209.8" y="88.6" class="fig-r-normal" font-size="13" font-weight="700" text-anchor="start">N = 40 N</text><line x1="185" y1="118" x2="209" y2="136" class="fig-v-atrito " marker-end="url(#g2-r3a-atrito)"/><text x="215" y="128" class="fig-r-atrito" font-size="13" font-weight="700" text-anchor="start">Fat = 10 N</text><line x1="176" y1="130" x2="132.8" y2="97.6" class="fig-v-fantasma " marker-end="url(#g2-r3a-fantasma)"/><text x="122.8" y="91.6" class="fig-rotulo" font-size="13" font-weight="700" text-anchor="start">v</text><text x="20" y="258" class="fig-rotulo" font-size="12" font-weight="700" text-anchor="start">o bloco SOBE, então o atrito aponta rampa abaixo,</text><text x="20" y="272" class="fig-rotulo" font-size="12" font-weight="700" text-anchor="start">no mesmo sentido de P sen 37°: as duas somam, 30 + 10 = 40 N</text></svg></figure><p>Agem três forças: o <strong>peso</strong>, vertical para baixo; a <strong>normal</strong>, perpendicular à rampa; e o <strong>atrito</strong>.</p><p>O ponto decisivo é o sentido do atrito. O atrito se opõe <strong>ao movimento</strong>, e o bloco está subindo, logo o atrito aponta <strong>rampa abaixo</strong>, no mesmo sentido da componente do peso.</p><p class="obs">Este é o erro mais comum de quem decorou a rampa de descida: lá o atrito aponta rampa acima e <em>subtrai</em>; aqui ele aponta rampa abaixo e <strong>soma</strong>. Quem representa o atrito para cima erra o item a e, em seguida, erra o item c.</p></div>
+      <div class="item">
+        <div class="pergunta"><span class="letra">b)</span> <span>Determine o módulo da <strong>força de atrito</strong> sobre o bloco.
+          <span class="vale">(0,5)</span></span></div>
+      </div>
+        <div class="resolucao"><p>A normal equilibra a componente do peso perpendicular à rampa:</p><p class="eq">P = m · g = 5 · 10 = 50 N</p><p class="eq">F<sub>R⊥</sub> = m · a</p><p class="eq">N − P · cos 37° = 0</p><p class="eq">N = 50 · 0,8</p><p class="eq">N = 40 N</p><p class="eq">F<sub>at</sub> = μ · N</p><p class="eq">F<sub>at</sub> = 0,25 · 40</p><p class="eq">F<sub>at</sub> = <strong>10 N</strong></p><p class="obs">Na rampa a normal <strong>não</strong> é igual ao peso: ela vale P · cos 37°, porque só a componente perpendicular aperta a superfície.</p></div>
+      <div class="item">
+        <div class="pergunta"><span class="letra">c)</span> <span>Determine o módulo da <strong>desaceleração</strong> do bloco durante a subida.
+          <span class="vale">(0,5)</span></span></div>
+      </div>
+        <div class="resolucao"><p>Subindo, as duas forças ao longo da rampa apontam para baixo e se somam contra o movimento:</p><p class="eq">P<sub>x</sub> = P · sen 37° = 50 · 0,6 = 30 N</p><p class="eq">F<sub>R∥</sub> = m · a</p><p class="eq">P<sub>x</sub> + F<sub>at</sub> = m · a</p><p class="eq">30 + 10 = 5 · a</p><p class="eq">40 = 5 · a</p><p class="eq">a = <strong>8 m/s²</strong></p><p class="obs">Compare com a descida, em que a conta seria 30 − 10 = 20 N e a aceleração, 4 m/s². Subindo, a desaceleração é o dobro. É o mesmo bloco, a mesma rampa e o mesmo coeficiente: o que mudou foi o sentido do movimento.</p></div>
+      <div class="item">
+        <div class="pergunta"><span class="letra">d)</span> <span>Determine <strong>quanto tempo</strong> o bloco leva para parar.
+          <span class="vale">(0,5)</span></span></div>
+      </div>
+        <div class="resolucao"><p>O bloco desacelera de 16 m/s até parar:</p><p class="eq">v = v<sub>0</sub> − a · t</p><p class="eq">0 = 16 − 8 · t</p><p class="eq">t = <strong>2 s</strong></p></div>
+    </section>
+
+    <section class="questao">
+      <h2><span class="num">Questão 4</span> <span class="tema">Máquina de Atwood</span>
+        <span class="vale total">(2,0)</span></h2>
+      <p class="enunciado">Os blocos <strong>A</strong>, de 7 kg, e <strong>B</strong>, de 3 kg, estão ligados por um fio ideal que passa por uma <strong>polia ideal</strong> presa ao teto, como mostra a figura. O sistema é abandonado do repouso.</p>
+      <figure class="fig" style="width:52mm" role="img" aria-label="Dois blocos pendurados nas pontas de um fio que passa por uma polia presa ao teto. O bloco A, de 7 quilogramas, está de um lado, e o bloco B, de 3 quilogramas, do outro.">
+        <svg data-avulso="prova-newton-discursiva-2/4-atwood" viewBox="0 0 280 300" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="p4-atwood" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs><line x1="56" y1="22" x2="224" y2="22" stroke="#111" stroke-width="3"/><path d="M60,22 L50,34 M78,22 L68,34 M96,22 L86,34 M114,22 L104,34 M132,22 L122,34 M150,22 L140,34 M168,22 L158,34 M186,22 L176,34 M204,22 L194,34" stroke="#111" stroke-width="1.2" fill="none" opacity=".7"/><line x1="140" y1="22" x2="140" y2="36" stroke="#111" stroke-width="2.2"/><circle cx="140" cy="56" r="20" fill="#f2f2f2" stroke="#111" stroke-width="2"/><circle cx="140" cy="56" r="3" fill="#111"/><text x="168" y="46" font-size="12" font-weight="400" fill="#111">polia ideal</text><line x1="120" y1="56" x2="120" y2="118" stroke="#111" stroke-width="2.2"/><line x1="160" y1="56" x2="160" y2="198" stroke="#111" stroke-width="2.2"/><rect x="90" y="118" width="60" height="52" rx="3" fill="#f2f2f2" stroke="#111" stroke-width="2"/><text x="120" y="150" text-anchor="middle" font-size="16" font-weight="700" fill="#111">A</text><text x="120" y="184" text-anchor="middle" font-size="13" font-weight="400" fill="#111">7 kg</text><rect x="134" y="198" width="52" height="44" rx="3" fill="#f2f2f2" stroke="#111" stroke-width="2"/><text x="160" y="226" text-anchor="middle" font-size="16" font-weight="700" fill="#111">B</text><text x="160" y="258" text-anchor="middle" font-size="13" font-weight="400" fill="#111">3 kg</text></svg>
+      </figure>
+      <div class="item">
+        <div class="pergunta"><span class="letra">a)</span> <span>Faça <strong>dois desenhos separados</strong> e represente as forças que agem sobre o bloco A e as que agem sobre o bloco B, nomeando cada uma.
+          <span class="vale">(0,5)</span></span></div>
+      </div>
+        <div class="resolucao"><figure class="fig" style="width:92mm" role="img" aria-label="Dois diagramas separados: no bloco A, a tração para cima e o peso de 70 newtons para baixo; no bloco B, a tração para cima e o peso de 30 newtons para baixo."><svg data-avulso="prova-newton-discursiva-2/r4a-dois-diagramas" viewBox="0 0 440 240" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="g2-r4a-peso" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-peso"/></marker><marker id="g2-r4a-normal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-normal"/></marker><marker id="g2-r4a-atrito" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-atrito"/></marker><marker id="g2-r4a-aplicada" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-aplicada"/></marker><marker id="g2-r4a-tracao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-tracao"/></marker><marker id="g2-r4a-fantasma" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-fantasma"/></marker></defs><line x1="220" y1="22" x2="220" y2="218" class="fig-divisor"/><rect x="78" y="96" width="74" height="54" rx="3" class="fig-corpo"/><text x="115" y="128" class="fig-texto" font-size="17" font-weight="700" text-anchor="middle">A</text><line x1="115" y1="96" x2="115" y2="36" class="fig-v-tracao " marker-end="url(#g2-r4a-tracao)"/><text x="115" y="28" class="fig-r-tracao" font-size="14" font-weight="700" text-anchor="middle">T</text><line x1="115" y1="150" x2="115" y2="208" class="fig-v-peso " marker-end="url(#g2-r4a-peso)"/><text x="115" y="224" class="fig-r-peso" font-size="13" font-weight="700" text-anchor="middle">P = 70 N</text><text x="115" y="76" class="fig-rotulo" font-size="12" font-weight="700" text-anchor="middle">desce</text><rect x="294" y="110" width="66" height="48" rx="3" class="fig-corpo"/><text x="327" y="140" class="fig-texto" font-size="17" font-weight="700" text-anchor="middle">B</text><line x1="327" y1="110" x2="327" y2="36" class="fig-v-tracao " marker-end="url(#g2-r4a-tracao)"/><text x="327" y="28" class="fig-r-tracao" font-size="14" font-weight="700" text-anchor="middle">T</text><line x1="327" y1="158" x2="327" y2="200" class="fig-v-peso " marker-end="url(#g2-r4a-peso)"/><text x="327" y="224" class="fig-r-peso" font-size="13" font-weight="700" text-anchor="middle">P = 30 N</text><text x="327" y="90" class="fig-rotulo" font-size="12" font-weight="700" text-anchor="middle">sobe</text></svg></figure><p>Em cada bloco agem duas forças: a <strong>tração</strong> do fio, para cima, e o <strong>peso</strong>, para baixo.</p><p class="eq">P<sub>A</sub> = 7 · 10 = 70 N</p><p class="eq">P<sub>B</sub> = 3 · 10 = 30 N</p><p class="obs">A tração é <strong>a mesma nos dois ramos</strong>, porque o fio e a polia são ideais. O que difere é o peso: A é mais pesado, desce, e B sobe.</p></div>
+      <div class="item">
+        <div class="pergunta"><span class="letra">b)</span> <span>Determine o módulo da <strong>aceleração</strong> do sistema.
+          <span class="vale">(0,5)</span></span></div>
+      </div>
+        <div class="resolucao"><p>Escreve-se a segunda lei para cada bloco, adotando como positivo o sentido do movimento de cada um. A desce, B sobe:</p><p class="eq">F<sub>R</sub> = m · a</p><p class="eq">bloco A:&nbsp; P<sub>A</sub> − T = m<sub>A</sub> · a &nbsp;→&nbsp; 70 − T = 7a</p><p class="eq">bloco B:&nbsp; T − P<sub>B</sub> = m<sub>B</sub> · a &nbsp;→&nbsp; T − 30 = 3a</p><p>Somando as duas, a tração desaparece:</p><p class="eq">70 − 30 = 7a + 3a</p><p class="eq">40 = 10a</p><p class="eq">a = <strong>4 m/s²</strong></p><p class="obs">Somar as equações é o que faz a tração sumir, porque ela entra com sinais opostos nos dois blocos. É o mesmo método de qualquer sistema de corpos ligados.</p></div>
+      <div class="item">
+        <div class="pergunta"><span class="letra">c)</span> <span>Determine o módulo da <strong>tração no fio</strong>.
+          <span class="vale">(0,5)</span></span></div>
+      </div>
+        <div class="resolucao"><p>Com a aceleração conhecida, basta voltar a uma das equações:</p><p class="eq">T − 30 = 3 · 4</p><p class="eq">T = 30 + 12</p><p class="eq">T = <strong>42 N</strong></p><p>Conferindo pelo outro bloco:</p><p class="eq">70 − T = 7 · 4</p><p class="eq">T = 70 − 28 = 42 N &nbsp;✓</p><p class="obs">Conferir pelo bloco que não foi usado custa uma linha e pega erro de sinal, que é o engano mais frequente nestes sistemas.</p></div>
+      <div class="item">
+        <div class="pergunta"><span class="letra">d)</span> <span>Explique, aplicando a <strong>segunda lei a cada bloco</strong>, por que a tração no fio <strong>não pode ser igual ao peso de A nem ao peso de B</strong>.
+          <span class="vale">(0,5)</span></span></div>
+      </div>
+        <div class="resolucao"><p>Suponha que a tração fosse igual ao peso de <strong>B</strong>, 30 N. A resultante sobre B seria:</p><p class="eq">T − P<sub>B</sub> = 30 − 30 = 0</p><p>Com resultante nula, B não aceleraria. Mas o sistema acelera, porque A é mais pesado. Contradição.</p><p>Suponha agora que fosse igual ao peso de <strong>A</strong>, 70 N:</p><p class="eq">P<sub>A</sub> − T = 70 − 70 = 0</p><p>Com resultante nula, A não aceleraria, e de novo contradiz o movimento do sistema.</p><p class="obs">Logo a tração tem de ficar <strong>entre</strong> os dois pesos. Ela só valeria exatamente o peso de um bloco se o sistema estivesse em repouso ou em velocidade constante, e isso exigiria massas iguais.</p></div>
+    </section>
+
+    <section class="questao">
+      <h2><span class="num">Questão 5</span> <span class="tema">Caminhão rebocando um carro</span>
+        <span class="vale total">(2,0)</span></h2>
+      <p class="enunciado">Um caminhão de <strong>2000 kg</strong> reboca, por um cabo ideal, um carro quebrado de <strong>1000 kg</strong>, numa estrada horizontal. O motor aplica ao caminhão uma força de <strong>6000 N</strong> no sentido do movimento, e o conjunto parte do repouso. Despreze o atrito.</p>
+      <figure class="fig" style="width:92mm" role="img" aria-label="Caminhão rebocando por um cabo um carro quebrado, numa estrada horizontal, com uma força de 6000 newtons aplicada ao caminhão.">
+        <svg data-avulso="prova-newton-discursiva-2/5-reboque" viewBox="0 0 450 180" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="p4-reboque" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs><line x1="20" y1="146" x2="430" y2="146" stroke="#111" stroke-width="2.2"/><path d="M30,146 L20,158 M54,146 L44,158 M78,146 L68,158 M102,146 L92,158 M126,146 L116,158 M150,146 L140,158 M174,146 L164,158 M198,146 L188,158 M222,146 L212,158 M246,146 L236,158 M270,146 L260,158 M294,146 L284,158 M318,146 L308,158 M342,146 L332,158 M366,146 L356,158 M390,146 L380,158 M414,146 L404,158" stroke="#111" stroke-width="1.3" fill="none" opacity=".75"/><rect x="64" y="104" width="86" height="42" rx="3" fill="#f2f2f2" stroke="#111" stroke-width="2"/><text x="107" y="131" text-anchor="middle" font-size="14" font-weight="700" fill="#111">carro</text><rect x="196" y="88" width="126" height="58" rx="3" fill="#f2f2f2" stroke="#111" stroke-width="2"/><text x="259" y="123" text-anchor="middle" font-size="14" font-weight="700" fill="#111">caminhão</text><line x1="150" y1="122" x2="196" y2="122" stroke="#111" stroke-width="2.2"/><text x="156" y="113" font-size="12" font-weight="400" fill="#111">cabo</text><line x1="322" y1="116" x2="418" y2="116" stroke="#111" stroke-width="2.6" marker-end="url(#p4-reboque)"/><text x="330" y="106" font-size="15" font-weight="700" fill="#111">F = 6000 N</text><text x="20" y="170" font-size="13" font-weight="400" fill="#111">estrada horizontal</text></svg>
+      </figure>
+      <div class="item">
+        <div class="pergunta"><span class="letra">a)</span> <span>Determine o módulo da <strong>aceleração do conjunto</strong>.
+          <span class="vale">(0,5)</span></span></div>
+      </div>
+        <div class="resolucao"><p>A força do motor acelera o conjunto inteiro, caminhão mais carro:</p><p class="eq">F<sub>R</sub> = m · a</p><p class="eq">F = (m<sub>caminhão</sub> + m<sub>carro</sub>) · a</p><p class="eq">6000 = (2000 + 1000) · a</p><p class="eq">6000 = 3000 · a</p><p class="eq">a = <strong>2 m/s²</strong></p><p class="obs">Trata-se o conjunto como um corpo só porque os dois andam juntos, com a mesma aceleração. A tração não aparece aqui: ela é interna ao conjunto.</p></div>
+      <div class="item">
+        <div class="pergunta"><span class="letra">b)</span> <span>Determine o módulo da <strong>tração no cabo</strong>.
+          <span class="vale">(0,5)</span></span></div>
+      </div>
+        <div class="resolucao"><figure class="fig" style="width:88mm" role="img" aria-label="O cabo puxa o carro para a frente com 2000 newtons e, pela terceira lei, puxa o caminhão para trás com a mesma intensidade."><svg data-avulso="prova-newton-discursiva-2/r5b-tracao-no-cabo" viewBox="0 0 450 190" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="g2-r5b-peso" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-peso"/></marker><marker id="g2-r5b-normal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-normal"/></marker><marker id="g2-r5b-atrito" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-atrito"/></marker><marker id="g2-r5b-aplicada" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-aplicada"/></marker><marker id="g2-r5b-tracao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-tracao"/></marker><marker id="g2-r5b-fantasma" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fig-p-fantasma"/></marker></defs><line x1="20" y1="150" x2="430" y2="150" class="fig-chao"/><path d="M29,150 L20,161 M51,150 L42,161 M73,150 L64,161 M95,150 L86,161 M117,150 L108,161 M139,150 L130,161 M161,150 L152,161 M183,150 L174,161 M205,150 L196,161 M227,150 L218,161 M249,150 L240,161 M271,150 L262,161 M293,150 L284,161 M315,150 L306,161 M337,150 L328,161 M359,150 L350,161 M381,150 L372,161 M403,150 L394,161 M425,150 L416,161" class="fig-chao-fino"/><rect x="64" y="108" width="86" height="42" rx="3" class="fig-corpo"/><text x="107" y="135" class="fig-texto" font-size="13" font-weight="700" text-anchor="middle">carro</text><rect x="206" y="92" width="126" height="58" rx="3" class="fig-corpo"/><text x="269" y="127" class="fig-texto" font-size="13" font-weight="700" text-anchor="middle">caminhão</text><line x1="150" y1="126" x2="206" y2="126" class="fig-haste"/><line x1="150" y1="112" x2="198" y2="112" class="fig-v-tracao " marker-end="url(#g2-r5b-tracao)"/><text x="152" y="104" class="fig-r-tracao" font-size="12" font-weight="700" text-anchor="start">T = 2000 N</text><line x1="206" y1="140" x2="158" y2="140" class="fig-v-tracao " marker-end="url(#g2-r5b-tracao)"/><text x="160" y="160" class="fig-r-tracao" font-size="12" font-weight="700" text-anchor="start">T = 2000 N, para trás</text><line x1="332" y1="112" x2="418" y2="112" class="fig-v-aplicada " marker-end="url(#g2-r5b-aplicada)"/><text x="336" y="104" class="fig-r-aplicada" font-size="12" font-weight="700" text-anchor="start">F = 6000 N</text><text x="20" y="182" class="fig-rotulo" font-size="12" font-weight="700" text-anchor="start">o mesmo cabo puxa o carro para a frente e o caminhão para trás</text></svg></figure><p>Agora se isola cada veículo. Sobre o <strong>carro</strong>, a única força horizontal é a tração do cabo:</p><p class="eq">F<sub>R</sub> = m · a</p><p class="eq">T = m<sub>carro</sub> · a</p><p class="eq">T = 1000 · 2</p><p class="eq">T = <strong>2000 N</strong></p><p>Conferindo pelo caminhão, em que o cabo puxa para trás:</p><p class="eq">F − T = m<sub>caminhão</sub> · a</p><p class="eq">6000 − T = 2000 · 2</p><p class="eq">T = 6000 − 4000 = 2000 N &nbsp;✓</p><p class="obs">O mesmo cabo puxa o carro para a frente e o caminhão para trás, com o mesmo módulo: é a terceira lei, e é por isso que a tração some quando se soma as duas equações.</p></div>
+      <div class="item">
+        <div class="pergunta"><span class="letra">c)</span> <span>Se o carro rebocado tivesse <strong>2000 kg</strong> em vez de 1000 kg, a tração no cabo seria maior ou menor? Justifique apresentando o novo valor.
+          <span class="vale">(0,5)</span></span></div>
+      </div>
+        <div class="resolucao"><p>Com o carro mais pesado, a massa total sobe e a aceleração cai:</p><p class="eq">a = 6000 / (2000 + 2000)</p><p class="eq">a = 1,5 m/s²</p><p>A tração, porém, passa a acelerar uma massa maior:</p><p class="eq">T = m<sub>carro</sub> · a</p><p class="eq">T = 2000 · 1,5</p><p class="eq">T = <strong>3000 N</strong></p><p>A tração seria <strong>maior</strong>: 3000 N contra 2000 N.</p><p class="obs">Cabe perceber o que há de contraintuitivo aqui: a <em>aceleração diminui</em> e mesmo assim a <em>tração aumenta</em>. Quem responde “menor, porque acelera menos” olhou só para um dos dois fatores do produto m · a.</p></div>
+      <div class="item">
+        <div class="pergunta"><span class="letra">d)</span> <span>Suponha que o cabo <strong>se rompa</strong> no instante em que o conjunto está a 10 m/s. Descreva o que acontece com o movimento do caminhão e com o do carro, justificando cada um.
+          <span class="vale">(0,5)</span></span></div>
+      </div>
+        <div class="resolucao"><p><strong>O caminhão</strong> deixa de arrastar o carro, e a força do motor passa a acelerar só a massa dele:</p><p class="eq">a = 6000 / 2000</p><p class="eq">a = 3 m/s²</p><p>Ele <strong>acelera mais do que antes</strong>, e segue ganhando velocidade.</p><p><strong>O carro</strong> fica sem nenhuma força horizontal, já que o atrito é desprezado e o cabo não puxa mais. A resultante sobre ele é nula, e pela <strong>primeira lei</strong> ele mantém a velocidade que tinha:</p><p class="eq">v = 10 m/s, em linha reta, indefinidamente</p><p class="obs">Este é o item que separa quem entendeu de quem decorou. A intuição diz que o carro “vai parando”, e isso só aconteceria se houvesse atrito. O enunciado manda desprezá-lo, e então a primeira lei vale sem concorrência.</p></div>
+    </section>
+
+
+  <button class="botao nao-imprime" onclick="window.print()">Imprimir / salvar em PDF</button>
+</div>
+</body>
+</html>
